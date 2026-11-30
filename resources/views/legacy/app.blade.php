@@ -114,14 +114,14 @@
 
           <div class="hero-action-cards">
             <!-- KARTU 1: MULAI BELAJAR (学) -->
-            <div class="hero-act-card card-learn" onclick="showPage('materi')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('materi');}" role="button" tabindex="0" aria-label="Mulai Belajar 16 Modul Terstruktur">
+            <div class="hero-act-card card-learn" onclick="showPage('materi')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('materi');}" role="button" tabindex="0" aria-label="Mulai Belajar 19 Modul Terstruktur">
               <div class="act-card-top">
                 <span class="act-kanji-badge">学</span>
                 <span class="act-pill-tag">Kurikulum</span>
               </div>
               <div class="act-card-body">
                 <h3 class="act-card-title">Mulai Belajar</h3>
-                <p class="act-card-desc">16 Modul Terstruktur &amp; Budaya</p>
+                <p class="act-card-desc">19 Modul Terstruktur &amp; Budaya</p>
               </div>
               <div class="act-card-footer">
                 <span>Buka Modul</span>
@@ -241,10 +241,10 @@
             </div>
             <div class="module-flat-center">
               <h3 class="module-flat-title">Materi Pembelajaran</h3>
-              <p class="module-flat-desc">16 modul tematik tata bahasa, percakapan, dan budaya.</p>
+              <p class="module-flat-desc">19 modul tematik tata bahasa, percakapan, dan budaya.</p>
             </div>
             <div class="module-flat-right">
-              <span class="module-flat-meta">16 Modul</span>
+              <span class="module-flat-meta">19 Modul</span>
               <svg viewBox="0 0 24 24" class="svg-flat-arrow" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </div>
@@ -319,7 +319,7 @@
               <div class="footer-col">
                 <h4 class="footer-col-title">Kurikulum Materi</h4>
                 <ul class="footer-nav-list">
-                  <li><a href="javascript:void(0)" onclick="showPage('materi')">16 Modul Terstruktur</a></li>
+                  <li><a href="javascript:void(0)" onclick="showPage('materi')">19 Modul Terstruktur</a></li>
                   <li><a href="javascript:void(0)" onclick="showPage('hiragana')">104 Aksara Hiragana</a></li>
                   <li><a href="javascript:void(0)" onclick="showPage('katakana')">104 Aksara Katakana</a></li>
                   <li><a href="javascript:void(0)" onclick="showPage('vocabulary')">Bank Kosakata Tematik</a></li>
@@ -920,7 +920,7 @@
               <div class="irodori-overview-top">
                 <div>
                   <h2 class="irodori-curriculum-heading" id="materi-group-name">Pengetahuan Umum Jepang</h2>
-                  <p class="irodori-curriculum-desc">16 modul tematik terstruktur berorientasi kemampuan komunikasi praktis (Can-do) di Jepang.</p>
+                  <p class="irodori-curriculum-desc">19 modul tematik terstruktur berorientasi kemampuan komunikasi praktis (Can-do) di Jepang.</p>
                 </div>
                 <div class="irodori-progress-stat">
                   <span>Progres: <strong id="materi-progress-count">0</strong> / 16 Selesai (<span id="materi-progress-pct">0</span>%)</span>

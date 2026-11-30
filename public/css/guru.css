@@ -1586,13 +1586,13 @@
       border-radius: 8px;
     }
     .status-active {
-      background: #F0F6F2;
-      color: #5A8F69;
-      border: 1px solid #D4E5D9;
+      background: #EDF5EF;
+      color: #2B5B38;
+      border: 1px solid #C6DEC9;
     }
     .status-inactive {
       background: #FAF8F5;
-      color: var(--guru-text-muted);
+      color: #5C524C !important;
       border: 1px solid var(--guru-border);
     }
 
@@ -2966,14 +2966,28 @@ body[data-page="guru"] {
 
 .kpi-sub {
   font-size: 11.5px !important;
-  color: var(--guru-text-muted) !important;
+  color: #5C524C !important;
   font-weight: 500 !important;
+}
+
+.kpi-value span {
+  color: #5C524C !important;
+}
+
+.btn-guru-primary,
+.guru-navbar .btn-guru-primary {
+  background: #B33E2B !important;
+  color: #FFFFFF !important;
 }
 
 /* Accent Colors on KPI */
 .kpi-card.kpi-red .kpi-label,
 .kpi-card.kpi-red .kpi-value {
-  color: var(--guru-primary) !important;
+  color: #B33E2B !important;
+}
+.kpi-card.kpi-yellow .kpi-label,
+.kpi-card.kpi-yellow .kpi-value {
+  color: #7A5714 !important;
 }
 .kpi-card.kpi-blue .kpi-label,
 .kpi-card.kpi-blue .kpi-value {

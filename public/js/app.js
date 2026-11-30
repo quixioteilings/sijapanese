@@ -364,12 +364,16 @@ function speakJapanese(text) {
     } catch (e) {}
     activeJapaneseAudio = null;
   }
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
 
   // Tier 1: Local / Same-Origin Cached TTS Proxy (No CORS, Zero Blocking, Instant)
   try {
     const encoded = encodeURIComponent(cleanText);
     const audioUrl = '/api/tts?q=' + encoded;
     const audio = new Audio(audioUrl);
+    audio.preload = 'auto';
     activeJapaneseAudio = audio;
 
     let fallbackTriggered = false;
@@ -380,13 +384,15 @@ function speakJapanese(text) {
     };
 
     audio.onerror = triggerFallback;
+    audio.onplaying = () => clearTimeout(timeoutTimer);
+    audio.oncanplaythrough = () => clearTimeout(timeoutTimer);
 
     // Timeout if audio stream is blocked or slow
     const timeoutTimer = setTimeout(() => {
       if (audio.readyState === 0 && !audio.ended) {
         triggerFallback();
       }
-    }, 1800);
+    }, 3500);
 
     const playPromise = audio.play();
     if (playPromise !== undefined) {
@@ -1127,11 +1133,10 @@ function toggleRomajiVisibility(type) {
   const container = document.getElementById(type + '-learn-mode');
   if (container) {
     container.classList.toggle('hide-romaji', !romajiVisibility[type]);
-  if (container.children.length > 0 && container.querySelector('.kana-section-panel')) {
-    initKanaScrollSpy(type);
-    syncKanaActionBar(type, 'Dasar');
-    return;
-  }
+    if (container.children.length > 0 && container.querySelector('.kana-section-panel')) {
+      initKanaScrollSpy(type);
+      syncKanaActionBar(type, 'Dasar');
+    }
   }
   const toggleBtn = document.getElementById(type + '-romaji-toggle');
   if (toggleBtn) {
@@ -1145,16 +1150,6 @@ function toggleRomajiVisibility(type) {
 }
 
 function handleKanaCellClick(btn, char, type) {
-  if (typeof speakJapanese === 'function') {
-    speakJapanese(char);
-  }
-  if (btn) {
-    btn.classList.add('is-speaking');
-    clearTimeout(btn._speakTimer);
-    btn._speakTimer = setTimeout(() => {
-      btn.classList.remove('is-speaking');
-    }, 650);
-  }
   if (typeof openModal === 'function') {
     openModal(char, type);
   }
@@ -1477,9 +1472,6 @@ function openModal(charOrObj, type) {
     markBtn.className = 'modal-btn ' + (isLearned ? 'secondary' : 'primary');
   }
 
-  // Auto speak character when modal opens for auditory feedback
-  speakJapanese(charObj.char);
-
   document.getElementById('char-modal').classList.remove('hidden');
 }
 
@@ -1752,8 +1744,6 @@ function renderKanaFullscreenQuestion(type) {
       </div>
     </div>
   `;
-
-  speakJapanese(q.char);
 }
 
 function answerKanaFullscreenQuiz(type, chosen, correct, btnId) {
@@ -2726,10 +2716,6 @@ function renderCurrentFlashcard() {
 
   const backExample = document.getElementById('flashcard-back-example');
   if (backExample) backExample.textContent = card.example || '';
-
-  if (typeof speakJapanese === 'function') {
-    speakJapanese(mainWord);
-  }
 }
 
 function flipFlashcard() {
@@ -4619,8 +4605,6 @@ function renderFlashCard() {
       </div>
     </div>
   `;
-
-  speakJapanese(card.speech);
 }
 
 
@@ -5496,8 +5480,6 @@ function renderSpeedQuiz() {
       `).join('')}
     </div>
   `;
-
-  speakJapanese(q.char);
 }
 
 function updateTimerDisplay() {
@@ -5707,8 +5689,6 @@ function renderWordBuilder() {
   wbState.currentAnswer = new Array(word.answer.length).fill(null);
   wbState.usedChoices = {};
   wbState.shuffledChars = shuffledChars;
-
-  speakJapanese(word.answer.join(''));
 }
 
 function addToSlot(choiceIdx, char) {

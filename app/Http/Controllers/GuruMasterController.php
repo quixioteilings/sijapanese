@@ -277,6 +277,7 @@ class GuruMasterController extends Controller
             'audio_text' => ['nullable', 'string'],
             'audio_label' => ['nullable', 'string', 'max:100'],
             'mascot_tip' => ['nullable', 'string'],
+            'completion_summary' => ['nullable', 'string', 'max:2000'],
         ]);
 
         $level = MateriLevel::findOrFail($validated['level_id']);
@@ -302,6 +303,7 @@ class GuruMasterController extends Controller
             'audio_text' => ! empty($validated['audio_text']) ? trim($validated['audio_text']) : null,
             'audio_label' => ! empty($validated['audio_label']) ? trim($validated['audio_label']) : null,
             'mascot_tip' => $validated['mascot_tip'] ?? '',
+            'completion_summary' => ! empty($validated['completion_summary']) ? trim($validated['completion_summary']) : null,
             'num_bg' => '#EFF6FF',
             'order' => $validated['lesson_number'],
             'is_published' => true,
@@ -345,6 +347,7 @@ class GuruMasterController extends Controller
             'audio_text' => ['nullable', 'string'],
             'audio_label' => ['nullable', 'string', 'max:100'],
             'mascot_tip' => ['nullable', 'string'],
+            'completion_summary' => ['nullable', 'string', 'max:2000'],
             'is_published' => ['nullable', 'boolean'],
         ]);
 
@@ -356,6 +359,7 @@ class GuruMasterController extends Controller
             'audio_text' => ! empty($validated['audio_text']) ? trim($validated['audio_text']) : null,
             'audio_label' => ! empty($validated['audio_label']) ? trim($validated['audio_label']) : null,
             'mascot_tip' => $validated['mascot_tip'] ?? '',
+            'completion_summary' => ! empty($validated['completion_summary']) ? trim($validated['completion_summary']) : null,
         ];
 
         if (isset($validated['accent_color'])) {

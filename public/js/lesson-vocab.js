@@ -71,9 +71,7 @@
           const meaningHtml = v.meaning ? `<div class="lesson-vocab-meaning">${typeof window.escapeHtml === 'function' ? window.escapeHtml(v.meaning) : v.meaning}</div>` : '';
 
           return `
-            <div class="lesson-vocab-card" role="button" tabindex="0"
-                 onclick="playLessonVocabAudio(this, event, '${safeAudioAttr}')"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playLessonVocabAudio(this, event, '${safeAudioAttr}');}">
+            <div class="lesson-vocab-card">
               <div class="lesson-vocab-body">
                 <div class="lesson-vocab-jp">${jpHtml}</div>
                 ${romajiHtml}

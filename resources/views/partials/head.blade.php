@@ -9,10 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Shippori+Mincho:wght@500;700&family=Klee+One:wght@400;600&display=swap" media="print" onload="this.media='all'" />
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Shippori+Mincho:wght@500;700&family=Klee+One:wght@400;600&display=swap" /></noscript>
-<link rel="preload" href="{{ asset('css/bundle.min.css') }}?v=3" as="style" />
-<link rel="stylesheet" href="{{ asset('css/bundle.min.css') }}?v=3" />
-<link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=25" />
-<link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=25" />
+<link rel="preload" href="{{ asset('css/bundle.min.css') }}?v=6" as="style" />
+<link rel="stylesheet" href="{{ asset('css/bundle.min.css') }}?v=6" />
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <style>
   .sij-modal-backdrop, .sij-loading-overlay {
@@ -46,6 +44,16 @@
     flex-direction: column;
     background-color: #FAF4EE;
     margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  #page-home {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  @media (max-width: 900px) {
+    #page-home .site-footer {
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+    }
   }
 </style>
 @stack('head')

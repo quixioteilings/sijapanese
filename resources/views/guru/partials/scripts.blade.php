@@ -422,10 +422,12 @@
       const audLabel = document.getElementById('edit-lesson-audio-label');
       const audText = document.getElementById('edit-lesson-audio-text');
       const tipText = document.getElementById('edit-lesson-mascot-tip');
+      const compText = document.getElementById('edit-lesson-completion-summary');
 
       if (audLabel) audLabel.value = les.audio_label || '';
       if (audText) audText.value = les.audio_text || '';
       if (tipText) tipText.value = les.mascot_tip || '';
+      if (compText) compText.value = les.completion_summary || '';
 
       openModal('modal-edit-lesson');
     }

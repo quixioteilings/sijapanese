@@ -174,11 +174,13 @@
     }
     .btn-toggle-pass {
       position: absolute;
-      right: 10px;
+      right: 6px;
       top: 50%;
       transform: translateY(-50%);
       background: transparent;
       border: none;
+      min-width: 44px;
+      min-height: 44px;
       padding: 6px;
       cursor: pointer;
       color: var(--text-soft);
@@ -253,6 +255,8 @@
       color: var(--blue);
       font-weight: 700;
       text-decoration: none;
+      display: inline-block;
+      padding: 10px 6px;
       transition: color 0.15s ease;
     }
     .bottom-links a:hover {

@@ -2923,3 +2923,340 @@ button, input, select, textarea {
   align-items: center;
   gap: 0.75rem;
 }
+
+/* Step Selesai: Ringkasan Status & Tombol Aksi */
+.celebrate-reward-pill {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 14px;
+  padding: 14px 12px;
+  margin-bottom: 22px;
+}
+
+.celebrate-reward-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 6px;
+}
+
+.celebrate-reward-item + .celebrate-reward-item {
+  border-left: 1px solid var(--surface-border, #E8DEC8);
+}
+
+.celebrate-reward-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #5C524C;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.celebrate-reward-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2B211E;
+}
+
+.celebrate-reward-val.highlight {
+  color: #216147;
+}
+
+.celebrate-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.celebrate-actions .btn-celebrate-primary {
+  width: 100%;
+  min-height: 46px;
+  justify-content: center;
+}
+
+.celebrate-sub-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.celebrate-sub-actions .btn-celebrate-secondary {
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .celebrate-card {
+    padding: 24px 16px;
+  }
+
+  .celebrate-reward-pill {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .celebrate-reward-item {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 6px 4px;
+  }
+
+  .celebrate-reward-item + .celebrate-reward-item {
+    border-left: none;
+    border-top: 1px solid var(--surface-border, #E8DEC8);
+    padding-top: 10px;
+  }
+
+  .celebrate-sub-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.celebrate-learned-box {
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.celebrate-learned-heading {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #782315;
+  margin-bottom: 12px;
+}
+
+.celebrate-learned-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.celebrate-learned-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #F0EAE0;
+}
+
+.celebrate-learned-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.celebrate-learned-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: #5C524C;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.celebrate-learned-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2B211E;
+}
+
+.celebrate-learned-sub {
+  font-size: 12.5px;
+  color: #5C524C;
+  line-height: 1.45;
+}
+
+/* Lesson Reader Kosakata Step */
+.lesson-vocab-card-shell {
+  padding: 20px;
+}
+
+.lesson-vocab-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #ECE5DC;
+  flex-wrap: wrap;
+}
+
+.lesson-vocab-count {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #782315;
+  background: #FAF0EE;
+  border: 1px solid #F0D5CF;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.lesson-vocab-switch {
+  min-height: 40px;
+  padding: 0 6px 0 12px;
+  border-radius: 9999px;
+  border: 1px solid #E8DEC8;
+  background: #FAF7F2;
+  color: #2B211E;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.lesson-vocab-switch-track {
+  width: 36px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #D8CEBE;
+  position: relative;
+  transition: background 160ms ease;
+  flex-shrink: 0;
+}
+
+.lesson-vocab-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(43, 33, 30, 0.2);
+  transition: transform 160ms ease;
+}
+
+.lesson-vocab-switch[aria-checked="true"] .lesson-vocab-switch-track {
+  background: #B33E2B;
+}
+
+.lesson-vocab-switch[aria-checked="true"] .lesson-vocab-switch-thumb {
+  transform: translateX(16px);
+}
+
+.lesson-vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lesson-vocab-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  background: #FAF7F2;
+  border: 1px solid #E8DEC8;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+.lesson-vocab-card.is-playing {
+  background: #FAF0EE;
+  border-color: #B33E2B;
+}
+
+.lesson-vocab-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-vocab-jp {
+  font-family: 'Shippori Mincho', 'Klee One', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #2B211E;
+  line-height: 1.75;
+  word-break: break-word;
+}
+
+.lesson-vocab-jp ruby rt {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.54em;
+  font-weight: 600;
+  color: #5C524C;
+}
+
+.lesson-vocab-romaji {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #5C524C;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.lesson-vocab-grid.is-romaji-hidden .lesson-vocab-romaji {
+  display: none;
+}
+
+.lesson-vocab-meaning {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #2B211E;
+  margin-top: 6px;
+  line-height: 1.48;
+}
+
+.lesson-vocab-audio-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #E8DEC8;
+  background: #FFFFFF;
+  color: #2B211E;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.lesson-vocab-audio-btn:hover,
+.lesson-vocab-card.is-playing .lesson-vocab-audio-btn {
+  border-color: #B33E2B;
+  background: #FAF0EE;
+  color: #782315;
+}
+
+@media (max-width: 640px) {
+  .lesson-vocab-card-shell {
+    padding: 16px;
+  }
+
+  .lesson-vocab-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .lesson-vocab-card {
+    padding: 14px;
+    gap: 12px;
+  }
+}

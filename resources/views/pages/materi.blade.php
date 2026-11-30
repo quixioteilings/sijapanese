@@ -2,14 +2,6 @@
 
 @section('title', 'Materi Pembelajaran - SIJapanese')
 
-@push('head')
-  <link rel="stylesheet" href="{{ asset('css/lesson-vocab.css') }}?v=1" />
-@endpush
-
-@push('scripts')
-  <script src="{{ asset('js/lesson-vocab.js') }}?v=1" defer></script>
-@endpush
-
 @section('content')
 <script>
   window.LARAVEL_LEVELS = @json($levels->values());

@@ -93,14 +93,14 @@
 
             <!-- KARTU AKSI DI BAWAH SVG -->
             <div class="hero-action-cards">
-            <a href="{{ route('materi') }}" class="hero-act-card card-learn" role="button" aria-label="Mulai Belajar 16 Modul Terstruktur">
+            <a href="{{ route('materi') }}" class="hero-act-card card-learn" role="button" aria-label="Mulai Belajar 19 Modul Terstruktur">
               <div class="act-card-top">
                 <span class="act-kanji-badge">学</span>
                 <span class="act-pill-tag">Kurikulum</span>
               </div>
               <div class="act-card-body">
                 <h3 class="act-card-title">Mulai Belajar</h3>
-                <p class="act-card-desc">16 Modul Terstruktur &amp; Budaya</p>
+                <p class="act-card-desc">19 Modul Terstruktur &amp; Budaya</p>
               </div>
               <div class="act-card-footer">
                 <span>Buka Modul</span>
@@ -141,10 +141,10 @@
             </div>
             <div class="module-flat-center">
               <h3 class="module-flat-title">Materi Pembelajaran</h3>
-              <p class="module-flat-desc">16 modul tematik tata bahasa, percakapan, dan budaya.</p>
+              <p class="module-flat-desc">19 modul tematik tata bahasa, percakapan, dan budaya.</p>
             </div>
             <div class="module-flat-right">
-              <span class="module-flat-meta">16 Modul</span>
+              <span class="module-flat-meta">19 Modul</span>
               <svg viewBox="0 0 24 24" class="svg-flat-arrow" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </a>

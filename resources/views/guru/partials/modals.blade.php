@@ -429,6 +429,15 @@
           <textarea style="border:1px solid #EDDEC8; background:#FFFFFF; color:#2B211E;" name="mascot_tip" id="edit-lesson-mascot-tip" class="form-control" rows="3" placeholder="Tuliskan tips belajar, penjelasan tata bahasa, atau trik mengingat dari Sensei Tanaka..."></textarea>
         </div>
 
+        <!-- Ringkasan Selesai Modul (Edit oleh Guru) -->
+        <div style="background:#FDF9F5; border:1px solid #EDDEC8; border-radius:12px; padding:1.25rem; margin-bottom:1.25rem;">
+          <label for="edit-lesson-completion-summary" style="font-weight:700; color:#8C4728; display:block; margin-bottom:0.4rem; font-size:0.95rem;">
+            Ringkasan Selesai Modul (Tampil di Halaman Selesai Penutup Topik):
+          </label>
+          <p style="font-size:0.78rem; color:#5C524C; margin:0 0 0.6rem 0;">Kosongkan untuk memakai ringkasan otomatis dari daftar pelajaran pada topik ini.</p>
+          <textarea style="border:1px solid #EDDEC8; background:#FFFFFF; color:#2B211E;" name="completion_summary" id="edit-lesson-completion-summary" class="form-control" rows="3" placeholder="Contoh: Kamu telah menguasai etika membungkuk (Ojigi), 3 aksara Jepang, dan salam harian dasar (Aisatsu)..."></textarea>
+        </div>
+
         <div class="modal-btn-row">
           <button type="button" class="btn-cancel" onclick="closeModal('modal-edit-lesson')">Batal</button>
           <button type="submit" class="btn-guru-primary">Perbarui Modul &amp; Komik</button>

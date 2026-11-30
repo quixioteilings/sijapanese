@@ -25,7 +25,7 @@ const DEMO_ACCOUNTS = {
     email: 'kenji@sijapanese.sch.id',
     password: 'password',
     role: 'siswa',
-    avatar: 'img/avatar_anggata.svg',
+    avatar: '/img/avatar_anggata.svg',
     reg_no: 'JFT-2026-51720',
     gender: 'Laki-laki (MALE)',
     birthdate: '2007/09/16',
@@ -39,7 +39,7 @@ const DEMO_ACCOUNTS = {
     email: 'aoi@sijapanese.sch.id',
     password: 'password',
     role: 'siswa',
-    avatar: 'img/avatar_aoi.svg',
+    avatar: '/img/avatar_aoi.svg',
     reg_no: 'JFT-2026-51721',
     gender: 'Perempuan (FEMALE)',
     birthdate: '2008/01/20',
@@ -120,21 +120,32 @@ function initAuthSystem() {
   renderUserWidget();
 }
 
+function normalizeAvatarSrc(avatar) {
+  if (!avatar || typeof avatar !== 'string') return '/img/avatar_default.svg';
+  const trimmed = avatar.trim();
+  if (trimmed.startsWith('/') || trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:')) {
+    return trimmed;
+  }
+  if (trimmed.startsWith('img/') || trimmed.startsWith('uploads/')) {
+    return '/' + trimmed;
+  }
+  return trimmed;
+}
+
 // Helper untuk render elemen avatar (Mendukung SVG / PNG / JPG / WebP gambar, Base64 maupun teks)
 function renderAvatarHtml(avatar, altText = 'Avatar', extraClass = '') {
   if (!avatar) {
     return `<img src="/img/avatar_default.svg" alt="${escapeHtml(altText)}" class="${extraClass}" width="40" height="40" style="object-fit:cover;" />`;
   }
-  const isImage = avatar.startsWith('img/') || 
-                  avatar.startsWith('uploads/') || 
-                  avatar.startsWith('/') || 
-                  avatar.startsWith('http://') || 
-                  avatar.startsWith('https://') || 
-                  avatar.startsWith('data:image/') || 
-                  /\.(svg|png|jpg|jpeg|webp|gif)(\?.*)?$/i.test(avatar);
+  const resolved = normalizeAvatarSrc(avatar);
+  const isImage = resolved.startsWith('/') || 
+                  resolved.startsWith('http://') || 
+                  resolved.startsWith('https://') || 
+                  resolved.startsWith('data:image/') || 
+                  /\.(svg|png|jpg|jpeg|webp|gif)(\?.*)?$/i.test(resolved);
 
   if (isImage) {
-    return `<img src="${avatar}" alt="${escapeHtml(altText)}" class="${extraClass}" width="40" height="40" style="object-fit:cover;" onerror="this.onerror=null;this.src='/img/avatar_default.svg';" />`;
+    return `<img src="${resolved}" alt="${escapeHtml(altText)}" class="${extraClass}" width="40" height="40" style="object-fit:cover;" onerror="this.onerror=null;this.src='/img/avatar_default.svg';" />`;
   }
   return `<span class="${extraClass}">${escapeHtml(avatar)}</span>`;
 }
@@ -289,8 +300,8 @@ function showLoadingOverlay(title, sub, avatar, duration = 650) {
   
   const avatarContainer = document.getElementById('sij-loading-avatar');
   if (avatarContainer) {
-    if (avatar && (avatar.startsWith('img/') || avatar.startsWith('/') || avatar.endsWith('.svg') || avatar.endsWith('.png'))) {
-      avatarContainer.innerHTML = `<img src="${avatar}" alt="Avatar" style="width:38px;height:38px;border-radius:50%;object-fit:cover;display:block;" />`;
+    if (avatar && (avatar.startsWith('img/') || avatar.startsWith('uploads/') || avatar.startsWith('/') || avatar.endsWith('.svg') || avatar.endsWith('.png'))) {
+      avatarContainer.innerHTML = `<img src="${normalizeAvatarSrc(avatar)}" alt="Avatar" style="width:38px;height:38px;border-radius:50%;object-fit:cover;display:block;" onerror="this.onerror=null;this.src='/img/avatar_default.svg';" />`;
     } else {
       avatarContainer.innerHTML = `<svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:#D9383A;"><circle cx="12" cy="12" r="10"/></svg>`;
     }
@@ -429,9 +440,9 @@ function injectAuthModals() {
 // ====================================================
 const AVATAR_PRESETS = [
   '/img/avatar_default.svg',
-  'img/avatar_anggata.svg',
-  'img/avatar_aoi.svg',
-  'img/avatar_tanaka.svg'
+  '/img/avatar_anggata.svg',
+  '/img/avatar_aoi.svg',
+  '/img/avatar_tanaka.svg'
 ];
 let currentAvatarIdx = 0;
 

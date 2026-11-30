@@ -3386,6 +3386,7 @@ function applyDbLessons(dbLessons) {
       LESSON_DETAIL_DATA[lesId].comic_image = dbLes.comic_image;
       LESSON_DETAIL_DATA[lesId].audio_text = dbLes.audio_text;
       LESSON_DETAIL_DATA[lesId].audio_label = dbLes.audio_label;
+      LESSON_DETAIL_DATA[lesId].completion_summary = dbLes.completion_summary || '';
       if (dbLes.title) LESSON_DETAIL_DATA[lesId].title = dbLes.title;
       if (dbLes.subtitle) LESSON_DETAIL_DATA[lesId].subtitle = dbLes.subtitle;
       LESSON_DETAIL_DATA[lesId].level = lvlCode.toUpperCase();
@@ -3397,6 +3398,7 @@ function applyDbLessons(dbLessons) {
         comic_image: dbLes.comic_image,
         audio_text: dbLes.audio_text,
         audio_label: dbLes.audio_label,
+        completion_summary: dbLes.completion_summary || '',
         level: lvlCode.toUpperCase(),
         overview: [],
         sections: []
@@ -3549,7 +3551,7 @@ function renderLessonCatalogList() {
   if (progActionWrap) {
     if (currentNextLesson) {
       const nextNum = currentNextLesson.lesson_number || currentNextLesson.num || currentNextLesson.id;
-      const heroBtnText = completedCount === 0 ? `Mulai Pelajaran ${nextNum}` : `Lanjutkan Pelajaran ${nextNum}`;
+      const heroBtnText = (completedCount === 0 && !lastVisitedId) ? `Mulai Pelajaran ${nextNum}` : `Lanjutkan Pelajaran ${nextNum}`;
       progActionWrap.innerHTML = `<button type="button" class="materi-hero-action-btn" id="materi-hero-action-btn" onclick="openLesson(${currentNextLesson.id})"><span>${heroBtnText}</span></button>`;
     } else {
       progActionWrap.innerHTML = `<span class="badge-all-done"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Semua pelajaran selesai</span>`;
@@ -3841,10 +3843,38 @@ function getLessonSteps(lesson) {
   const nextStepNum3 = steps.length + 1;
   steps.push({ id: 'tambahan', name: 'Budaya', label: `Langkah ${nextStepNum3} • Wawasan Budaya` });
 
-  const nextStepNum4 = steps.length + 1;
-  steps.push({ id: 'selesai', name: 'Selesai', label: `Langkah ${nextStepNum4} • Selesai` });
+  const modInfo = getLessonModuleInfo(lesson.id);
+  if (modInfo.isModuleEnd) {
+    const nextStepNum4 = steps.length + 1;
+    steps.push({ id: 'selesai', name: 'Selesai', label: `Langkah ${nextStepNum4} • Selesai Modul` });
+  }
 
   return steps;
+}
+
+const MODULE_TOPIC_CONFIG = [
+  { num: 1, title: 'Fondasi Bahasa & Budaya Jepang', lessonIds: [1, 2, 3] },
+  { num: 2, title: 'Perkenalan Diri & Lingkungan Belajar', lessonIds: [4, 5, 6] },
+  { num: 3, title: 'Karakter, Minat & Satuan Waktu', lessonIds: [7, 8, 9] },
+  { num: 4, title: 'Aktivitas Harian & Navigasi Praktis', lessonIds: [10, 11, 12] },
+  { num: 5, title: 'Eksplorasi Kehidupan & Budaya Jepang', lessonIds: [13, 14, 15, 16] },
+  { num: 6, title: 'Tingkat Lanjutan: Geografi & Etika Budaya', lessonIds: [17, 18, 19] }
+];
+
+function getLessonModuleInfo(lessonId) {
+  const idNum = Number(lessonId);
+  const found = MODULE_TOPIC_CONFIG.find(t => t.lessonIds.includes(idNum));
+  if (found) {
+    const lastId = found.lessonIds[found.lessonIds.length - 1];
+    return {
+      topic: found,
+      isModuleEnd: idNum === lastId
+    };
+  }
+  return {
+    topic: { num: null, title: (LESSON_DETAIL_DATA[idNum] && LESSON_DETAIL_DATA[idNum].title) || 'Modul Tambahan', lessonIds: [idNum] },
+    isModuleEnd: true
+  };
 }
 
 let currentLessonStepIndex = 0;
@@ -5552,32 +5582,116 @@ function renderLessonSectionStep(lesson, sec, stepNum, fallbackTitle) {
 }
 
 // ----------------------------------------------------
-// STEP 6: LATIHAN
+// STEP 6: LATIHAN KOSAKATA MODUL
 // ----------------------------------------------------
+const LESSON_VOCAB_ROMAJI_KEY = 'lesson_vocab_romaji_visible';
+
+function getLessonVocabRomajiVisible() {
+  try {
+    const saved = localStorage.getItem(LESSON_VOCAB_ROMAJI_KEY);
+    return saved === null ? true : saved === 'true';
+  } catch (e) {
+    return true;
+  }
+}
+
+function toggleLessonVocabRomaji() {
+  const nextVisible = !getLessonVocabRomajiVisible();
+  try {
+    localStorage.setItem(LESSON_VOCAB_ROMAJI_KEY, nextVisible ? 'true' : 'false');
+  } catch (e) {}
+
+  const btn = document.getElementById('lesson-vocab-romaji-switch');
+  if (btn) {
+    btn.setAttribute('aria-checked', nextVisible ? 'true' : 'false');
+  }
+
+  const grid = document.getElementById('lesson-vocab-grid');
+  if (grid) {
+    grid.classList.toggle('is-romaji-hidden', !nextVisible);
+  }
+}
+window.toggleLessonVocabRomaji = toggleLessonVocabRomaji;
+
+function playLessonVocabAudio(cardOrBtn, event, audioText) {
+  if (event && typeof event.stopPropagation === 'function') {
+    event.stopPropagation();
+  }
+  const card = cardOrBtn && cardOrBtn.closest ? cardOrBtn.closest('.lesson-vocab-card') : null;
+  if (card) {
+    document.querySelectorAll('.lesson-vocab-card.is-playing').forEach(function (el) {
+      el.classList.remove('is-playing');
+    });
+    card.classList.add('is-playing');
+    setTimeout(function () {
+      card.classList.remove('is-playing');
+    }, 900);
+  }
+  if (typeof window.speakJapanese === 'function' && audioText) {
+    window.speakJapanese(audioText);
+  }
+}
+window.playLessonVocabAudio = playLessonVocabAudio;
+
 function renderStepLatihan(lesson) {
-  const vocabList = lesson.vocabList || [];
-  const cardsHtml = vocabList.map(v => {
-    return `
-      <div class="latihan-vocab-card" onclick="speakJapanese('${escapeHtml(v.audio || stripRubyForAudio(v.jp))}')">
-        <div>
-          <div class="latihan-vocab-jp">${renderRubyHtml(v.jp)}</div>
-          <div class="latihan-vocab-romaji">${escapeHtml(v.romaji)}</div>
-          <div class="latihan-vocab-meaning">${escapeHtml(v.meaning)}</div>
-        </div>
-        <button type="button" class="btn-latihan-speaker">Audio</button>
-      </div>
-    `;
-  }).join('');
+  const vocabList = (lesson && Array.isArray(lesson.vocabList)) ? lesson.vocabList : [];
+  const showRomaji = getLessonVocabRomajiVisible();
+
+  const cardsHtml = vocabList.length > 0
+    ? vocabList.map(function (v) {
+        const rawJp = v.jp || '';
+        const audioRaw = v.audio || stripRubyForAudio(rawJp);
+        const safeAudioAttr = escapeHtml(audioRaw).replace(/'/g, '&#39;');
+        const jpHtml = renderRubyHtml(rawJp);
+        const romajiHtml = v.romaji ? `<div class="lesson-vocab-romaji">${escapeHtml(v.romaji)}</div>` : '';
+        const meaningHtml = v.meaning ? `<div class="lesson-vocab-meaning">${escapeHtml(v.meaning)}</div>` : '';
+
+        return `
+          <div class="lesson-vocab-card">
+            <div class="lesson-vocab-body">
+              <div class="lesson-vocab-jp">${jpHtml}</div>
+              ${romajiHtml}
+              ${meaningHtml}
+            </div>
+            <button type="button" class="lesson-vocab-audio-btn"
+                    aria-label="Dengarkan pelafalan ${safeAudioAttr}"
+                    onclick="playLessonVocabAudio(this, event, '${safeAudioAttr}')">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span>Audio</span>
+            </button>
+          </div>
+        `;
+      }).join('')
+    : `<div class="lesson-vocab-empty">Belum ada daftar kosakata pada modul ini.</div>`;
 
   return `
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah • Latihan Kosakata</span>
       <h2 class="step-main-title">Latihan Interaktif Kosakata Modul Ini</h2>
-      <p class="step-desc-text">Daftar kosakata modul. Klik kartu untuk mendengar audio:</p>
+      <p class="step-desc-text">Daftar kosakata modul. Tekan tombol Audio untuk mendengarkan pelafalan:</p>
     </div>
 
-    <div class="nihongo-study-card">
-      <div class="latihan-vocab-grid">
+    <div class="nihongo-study-card lesson-vocab-card-shell">
+      <div class="lesson-vocab-toolbar">
+        <span class="lesson-vocab-count">${vocabList.length} Kosakata Modul</span>
+        <button type="button"
+                id="lesson-vocab-romaji-switch"
+                class="lesson-vocab-switch"
+                role="switch"
+                aria-checked="${showRomaji ? 'true' : 'false'}"
+                onclick="toggleLessonVocabRomaji()"
+                title="Tampilkan atau sembunyikan Romaji">
+          <span>Romaji</span>
+          <span class="lesson-vocab-switch-track" aria-hidden="true">
+            <span class="lesson-vocab-switch-thumb"></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="lesson-vocab-grid ${showRomaji ? '' : 'is-romaji-hidden'}" id="lesson-vocab-grid">
         ${cardsHtml}
       </div>
     </div>
@@ -6217,22 +6331,69 @@ function renderStepTambahan(lesson) {
 // STEP 9: SELESAI (CELEBRATION & POIN)
 // ----------------------------------------------------
 function renderStepSelesai(lesson) {
+  const steps = typeof getLessonSteps === 'function' ? getLessonSteps(lesson) : [];
+  const totalSteps = steps.length || 9;
+  const stepNum = (typeof currentLessonStepIndex === 'number' ? currentLessonStepIndex + 1 : totalSteps);
   const nextId = lesson.nextLessonId || (lesson.id + 1);
+  const hasNext = Array.isArray(window.LARAVEL_LESSONS)
+    ? window.LARAVEL_LESSONS.some(l => l.id === nextId)
+    : (nextId <= 19);
+
+  const modInfo = getLessonModuleInfo(lesson.id);
+  const topic = modInfo.topic;
+  const moduleHeading = topic.num
+    ? `Modul ${topic.num} Tuntas: ${topic.title}`
+    : `Modul Selesai: ${lesson.title}`;
+
+  // Ambil ringkasan yang diedit Guru dari database (jika ada), atau buat ringkasan spesifik modul
+  const dbLesson = (Array.isArray(window.LARAVEL_LESSONS)
+    ? window.LARAVEL_LESSONS.find(l => Number(l.id) === Number(lesson.id))
+    : null) || lesson;
+  const customSummary = (dbLesson.completion_summary || lesson.completion_summary || '').trim();
+  const summaryText = customSummary || (
+    topic.num
+      ? `Kamu telah menyelesaikan seluruh ${topic.lessonIds.length} pelajaran dalam Modul ${topic.num} (${topic.title}) beserta latihan kosakata dan kuis evaluasinya.`
+      : `Kamu telah menuntaskan modul ${lesson.title} beserta latihan kosakata dan kuis evaluasinya.`
+  );
+
+  // Daftar pelajaran & materi yang sudah dipelajari dalam modul ini
+  const learnedRowsHtml = topic.lessonIds.map(id => {
+    const det = LESSON_DETAIL_DATA[id] || {};
+    const cat = (typeof LESSON_CATALOG_DATA !== 'undefined' ? LESSON_CATALOG_DATA.find(c => Number(c.id) === Number(id)) : null) || {};
+    const lesTitle = det.title || cat.title || `Pelajaran ${id}`;
+    const lesHighlight = (Array.isArray(det.overview) && det.overview.length > 0)
+      ? det.overview.slice(0, 2).join(' · ')
+      : (det.subtitle || cat.subtitle || 'Tata bahasa, kosakata, dan kuis pemahaman.');
+    return `
+      <li class="celebrate-learned-item">
+        <span class="celebrate-learned-num">Pelajaran ${id}</span>
+        <div class="celebrate-learned-body">
+          <div class="celebrate-learned-title">${escapeHtml(lesTitle)}</div>
+          <div class="celebrate-learned-sub">${escapeHtml(lesHighlight)}</div>
+        </div>
+      </li>
+    `;
+  }).join('');
 
   return `
     <div class="step-header-banner">
-      <span class="step-label-pill">Langkah 9 • Selesai</span>
-      <h2 class="step-main-title">Pelajaran Telah Selesai Dikuasai!</h2>
-      <p class="step-desc-text">Kerja luar biasa! Kamu telah menuntaskan seluruh 9 langkah pembelajaran pada modul ini.</p>
+      <span class="step-label-pill">Langkah ${stepNum} • Selesai Modul</span>
+      <h2 class="step-main-title">${escapeHtml(moduleHeading)}</h2>
+      <p class="step-desc-text">Kerja luar biasa! Kamu telah menuntaskan seluruh ${totalSteps} langkah pembelajaran pada penutup modul ini.</p>
     </div>
 
     <div class="celebrate-card">
-      <div class="celebrate-badge-tag">Pencapaian Modul</div>
-      <h2 class="celebrate-title">Modul Berhasil Dituntaskan</h2>
+      <div class="celebrate-badge-tag">Pencapaian ${topic.num ? 'Modul ' + topic.num : 'Modul'}</div>
+      <h2 class="celebrate-title">${escapeHtml(topic.title || 'Modul Berhasil Dituntaskan')}</h2>
       <div class="celebrate-module-name">${escapeHtml(lesson.title)}</div>
-      <p class="celebrate-desc">
-        Kamu telah menyelesaikan seluruh tahapan: membaca komik interaktif, mempelajari materi inti berbasis kartu, menguasai kosakata terapan, menuntaskan kuis evaluasi pemahaman, serta mengeksplorasi wawasan budaya Jepang.
-      </p>
+      <p class="celebrate-desc">${escapeHtml(summaryText)}</p>
+
+      <div class="celebrate-learned-box">
+        <div class="celebrate-learned-heading">Yang Sudah Kamu Pelajari di Modul Ini</div>
+        <ul class="celebrate-learned-list">
+          ${learnedRowsHtml}
+        </ul>
+      </div>
 
       <div class="celebrate-reward-pill">
         <div class="celebrate-reward-item">
@@ -6240,19 +6401,21 @@ function renderStepSelesai(lesson) {
           <span class="celebrate-reward-val">Tuntas 100%</span>
         </div>
         <div class="celebrate-reward-item">
-          <span class="celebrate-reward-label">Bonus Poin</span>
-          <span class="celebrate-reward-val highlight">+${lesson.rewardPoints || 50} Poin</span>
+          <span class="celebrate-reward-label">Cakupan</span>
+          <span class="celebrate-reward-val highlight">${topic.lessonIds.length} Pelajaran</span>
         </div>
         <div class="celebrate-reward-item">
           <span class="celebrate-reward-label">Tingkat</span>
-          <span class="celebrate-reward-val">${escapeHtml(lesson.level || 'Dasar')}</span>
+          <span class="celebrate-reward-val">${escapeHtml(lesson.level || 'N5')}</span>
         </div>
       </div>
 
       <div class="celebrate-actions">
-        <button type="button" class="btn-celebrate-primary" onclick="openLesson(${nextId})">
-          <span>Lanjut ke Pelajaran ${nextId} &rarr;</span>
-        </button>
+        ${hasNext ? `
+          <button type="button" class="btn-celebrate-primary" onclick="openLesson(${nextId})">
+            <span>Lanjut ke Pelajaran ${nextId} &rarr;</span>
+          </button>
+        ` : ''}
 
         <div class="celebrate-sub-actions">
           <button type="button" class="btn-celebrate-secondary" onclick="goToLessonStep(currentLessonStepIndex - 2)">
@@ -6439,7 +6602,7 @@ function checkMiniChallenge(buttonEl, isCorrect, feedbackMsg) {
 // ====================================================
 // TTS PELAFALAN AUDIO BAHASA JEPANG
 // ====================================================
-function speakJapanese(text, rate = 0.85) {
+function materiSpeakJapaneseFallback(text, rate = 0.85) {
   if (!text || typeof window.speechSynthesis === 'undefined') return;
 
   try {
@@ -6447,7 +6610,7 @@ function speakJapanese(text, rate = 0.85) {
     const cleanText = stripRubyForAudio(text);
     const utterance = new SpeechSynthesisUtterance(cleanText);
     utterance.lang = 'ja-JP';
-    utterance.rate = rate; // Sedikit santai agar pelafalan pemula jelas
+    utterance.rate = rate;
     utterance.pitch = 1.0;
 
     const voices = window.speechSynthesis.getVoices();
@@ -6458,6 +6621,9 @@ function speakJapanese(text, rate = 0.85) {
 
     window.speechSynthesis.speak(utterance);
   } catch (e) { }
+}
+if (typeof window.speakJapanese !== 'function') {
+  window.speakJapanese = materiSpeakJapaneseFallback;
 }
 
 function escapeHtml(text) {
@@ -6558,7 +6724,9 @@ window.handleMiniChallengeOption = handleMiniChallengeOption;
 window.toggleInsightAccordion = toggleInsightAccordion;
 window.renderStepTambahan = renderStepTambahan;
 window.renderStepSelesai = renderStepSelesai;
-window.speakJapanese = speakJapanese;
+if (typeof window.speakJapanese !== 'function') {
+  window.speakJapanese = materiSpeakJapaneseFallback;
+}
 window.LESSON_DETAIL_DATA = LESSON_DETAIL_DATA;
 window.LESSON_CATALOG_DATA = LESSON_CATALOG_DATA;
 

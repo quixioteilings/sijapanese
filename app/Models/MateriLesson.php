@@ -23,6 +23,7 @@ class MateriLesson extends Model
         'audio_text',
         'audio_label',
         'mascot_tip',
+        'completion_summary',
         'intro_content',
         'order',
         'is_published',

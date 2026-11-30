@@ -192,11 +192,13 @@
     }
     .btn-toggle-pass {
       position: absolute;
-      right: 10px;
+      right: 6px;
       top: 50%;
       transform: translateY(-50%);
       background: transparent;
       border: none;
+      min-width: 44px;
+      min-height: 44px;
       padding: 6px;
       cursor: pointer;
       color: var(--text-soft);
@@ -327,7 +329,8 @@
       gap: 0.5rem;
     }
     .btn-choose-file {
-      padding: 0.35rem 0.75rem;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
       border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 700;
@@ -413,6 +416,8 @@
       color: var(--blue);
       font-weight: 700;
       text-decoration: none;
+      display: inline-block;
+      padding: 10px 6px;
       transition: color 0.15s ease;
     }
     .bottom-links a:hover {

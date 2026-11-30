@@ -3188,3 +3188,109 @@ body.in-vocab-exercise .navbar {
 .vocab-prompt-jp {
   font-size: 64px !important;
 }
+
+/* ====================================================
+   ACCESSIBILITY, CONTRAST & TOUCH TARGET FIXES
+   ==================================================== */
+/* 1. Contrast fixes (>= 4.5:1) */
+#page-home .seamless-rubi,
+#page-home .seamless-kana-link .s-kana-sub,
+#page-home .module-flat-meta,
+#page-home .footer-plain-note,
+#page-home .footer-sub-note,
+#page-home .footer-copy,
+.seamless-rubi,
+.seamless-kana-link .s-kana-sub,
+.module-flat-meta,
+.footer-plain-note,
+.footer-sub-note,
+.footer-copy,
+.kana-section-panel .shell-section-count,
+.kana-section-panel .gojuon-head-col,
+.vocab-info-meta,
+.vocab-acc-meta,
+.vocab-action-meta,
+.meta-dot,
+.empty-dash {
+  color: #5C524C !important;
+  opacity: 1 !important;
+}
+
+#page-home .hero-act-card.card-learn .act-pill-tag,
+.hero-act-card.card-learn .act-pill-tag {
+  background: #FAF0EE !important;
+  color: #782315 !important;
+}
+
+#page-materi .topic-hue-2 .topic-kanji-badge {
+  background: #8C6214 !important;
+  color: #FFFFFF !important;
+}
+
+#page-hiragana .char-romaji,
+#page-hiragana .char-card .char-romaji {
+  color: #365E42 !important;
+}
+
+#page-katakana .char-romaji,
+#page-katakana .char-card .char-romaji {
+  color: #2B5666 !important;
+}
+
+#page-games .game-badge-tag.tag-yellow {
+  background: #FAF0D7 !important;
+  color: #6B4B0C !important;
+}
+
+/* 2. Sky Attack Sound Button & Pill Contrast + Gameplay Bottom Nav */
+#page-monster .page-header .btn-icon,
+#ms-sound-btn {
+  background: #FFFFFF !important;
+  border: 1px solid #D6CCC0 !important;
+  color: #2B211E !important;
+  min-height: 44px !important;
+}
+
+#page-monster .page-header .btn-icon:hover,
+#ms-sound-btn:hover {
+  background: #FAF0EE !important;
+  border-color: #B33E2B !important;
+  color: #782315 !important;
+}
+
+#page-monster .ms-pill-badge {
+  color: #5C524C !important;
+}
+
+#page-monster .ms-pill.active .ms-pill-badge {
+  color: #FFFFFF !important;
+}
+
+#page-monster .btn-start-battle {
+  min-height: 44px !important;
+}
+
+body.game-locked .mobile-bottom-nav,
+body.game-active .mobile-bottom-nav {
+  display: none !important;
+}
+
+/* 3. Mobile Touch Targets (>= 44px) */
+@media (max-width: 900px) {
+  .btn-nav-masuk,
+  .btn-nav-daftar {
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .vocab-search-clear-btn-compact {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+
+  #page-monster .ms-pill {
+    min-height: 44px !important;
+  }
+}
