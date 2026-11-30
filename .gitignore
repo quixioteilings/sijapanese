@@ -4,6 +4,8 @@
 /node_modules
 /public/hot
 /public/storage
+/bootstrap/cache/*.php
+!/bootstrap/cache/.gitignore
 /storage/*.key
 /storage/framework/cache/*
 /storage/framework/sessions/*

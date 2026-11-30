@@ -6,15 +6,16 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: Deploy to Production VM
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
       - name: Execute deployment commands via SSH
         uses: appleboy/ssh-action@v1.2.0
         with:
@@ -24,38 +25,65 @@ jobs:
           port: ${{ secrets.SSH_PORT || 22 }}
           script_stop: true
           script: |
+            set -euo pipefail
             echo "Starting deployment..."
-            
-            # Cari path direktori project di VM
+
             PROJECT_PATH="/var/www/sijapanese"
             if [ -n "${{ secrets.DEPLOY_PATH }}" ]; then
               PROJECT_PATH="${{ secrets.DEPLOY_PATH }}"
             elif [ ! -d "$PROJECT_PATH" ] && [ -d "/var/www/html" ]; then
               PROJECT_PATH="/var/www/html"
             fi
-            
+
             echo "Target directory: $PROJECT_PATH"
             cd "$PROJECT_PATH"
-            
-            # Tarik commit terbaru
-            sudo git fetch origin main
-            sudo git reset --hard origin/main
-            
-            # Izin direktori Laravel storage & cache jika ada
-            if [ -d "storage" ] && [ -d "bootstrap/cache" ]; then
-              sudo chown -R www-data:www-data storage bootstrap/cache 2>/dev/null || true
-              sudo chmod -R 775 storage bootstrap/cache 2>/dev/null || true
+
+            # Backup live SQLite DB before git reset overwrites tracked files
+            DB_BACKUP=""
+            if [ -f "database/database.sqlite" ]; then
+              DB_BACKUP="/tmp/sijapanese_db_backup_$(date +%Y%m%d_%H%M%S).sqlite"
+              sudo cp -a "database/database.sqlite" "$DB_BACKUP"
             fi
-            
-            # Bersihkan dan optimasi cache Laravel jika php & artisan ada
+
+            # Pull latest commit safely as root against www-data owned repo
+            sudo git -c safe.directory="$PROJECT_PATH" -c core.fileMode=false fetch origin main
+            sudo git -c safe.directory="$PROJECT_PATH" -c core.fileMode=false reset --hard origin/main
+
+            # Restore live SQLite DB so user/teacher data is never wiped
+            if [ -n "$DB_BACKUP" ] && [ -f "$DB_BACKUP" ]; then
+              sudo mv "$DB_BACKUP" "database/database.sqlite"
+            fi
+
+            # Remove stale cached bootstrap/provider manifests before composer discovery
+            sudo rm -f bootstrap/cache/*.php
+
+            # Ensure writable runtime directories exist with www-data ownership
+            sudo mkdir -p storage/app/tts_cache storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs public/uploads/avatars
+            sudo chown -R www-data:www-data "$PROJECT_PATH"
+            sudo chmod -R 775 storage bootstrap/cache database public/uploads/avatars
+
+            # Install production PHP dependencies & regenerate package discovery as www-data
+            if command -v composer >/dev/null 2>&1 && [ -f "composer.json" ]; then
+              sudo -u www-data COMPOSER_CACHE_DIR=/tmp/composer-cache composer install --no-dev --optimize-autoloader --no-interaction
+            fi
+
+            # Run migrations and rebuild Laravel caches as www-data
             if command -v php >/dev/null 2>&1 && [ -f "artisan" ]; then
-              sudo php artisan optimize:clear || true
-              sudo php artisan config:cache || true
-              sudo php artisan route:cache || true
-              sudo php artisan view:cache || true
+              sudo -u www-data php artisan migrate --force
+              sudo -u www-data php artisan optimize:clear
+              sudo -u www-data php artisan config:cache
+              sudo -u www-data php artisan route:cache
+              sudo -u www-data php artisan view:cache
             fi
-            
-            # Reload web server (Nginx atau Apache) jika ada
+
+            # Reload active PHP-FPM (clear OPcache) and web server
+            for fpm in php8.5-fpm php8.4-fpm php8.3-fpm php8.2-fpm; do
+              if systemctl is-active --quiet "$fpm"; then
+                sudo systemctl reload "$fpm"
+                echo "$fpm reloaded."
+              fi
+            done
+
             if systemctl is-active --quiet nginx; then
               sudo systemctl reload nginx
               echo "Nginx reloaded."
@@ -63,5 +91,7 @@ jobs:
               sudo systemctl reload apache2
               echo "Apache reloaded."
             fi
-            
+
+            # Smoke check HTTPS endpoint on origin with SNI
+            curl -fsSk --resolve japanese.my.id:443:127.0.0.1 https://japanese.my.id/api/auth/status >/dev/null
             echo "Deployment completed successfully!"
