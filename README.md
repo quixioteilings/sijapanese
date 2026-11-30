@@ -153,6 +153,12 @@ PlatformPembalajaranBahasaJepang/
 
 ---
 
+## Deployment Produksi
+
+Aplikasi dideploy di domain aktif `https://japanese.my.id` (Nginx + PHP-FPM + SSL Let's Encrypt) dan otomatis terbarui setiap push ke branch `main` melalui workflow GitHub Actions [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
+
+---
+
 ## Lisensi dan Penggunaan
 
 Proyek ini dikembangkan untuk kebutuhan media edukasi dan platform evaluasi pembelajaran bahasa Jepang di lingkungan sekolah dan pembelajaran mandiri.
