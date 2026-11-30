@@ -45,9 +45,11 @@ jobs:
               sudo cp -a "database/database.sqlite" "$DB_BACKUP"
             fi
 
-            # Pull latest commit safely as root against www-data owned repo
+            # Sync remote origin URL with the triggering GitHub repository & pull latest commit
+            REPO_URL="https://github.com/${{ github.repository }}.git"
+            sudo git -c safe.directory="$PROJECT_PATH" remote set-url origin "$REPO_URL"
             sudo git -c safe.directory="$PROJECT_PATH" -c core.fileMode=false fetch origin main
-            sudo git -c safe.directory="$PROJECT_PATH" -c core.fileMode=false reset --hard origin/main
+            sudo git -c safe.directory="$PROJECT_PATH" -c core.fileMode=false reset --hard FETCH_HEAD
 
             # Restore live SQLite DB so user/teacher data is never wiped
             if [ -n "$DB_BACKUP" ] && [ -f "$DB_BACKUP" ]; then
