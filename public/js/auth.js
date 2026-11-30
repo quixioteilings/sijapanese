@@ -469,11 +469,12 @@ function handleModalPhotoSelected(event) {
 }
 
 function openProfileModal() {
+  injectAuthModals();
   if (!document.getElementById("auth-css-link")) {
     const link = document.createElement("link");
     link.id = "auth-css-link";
     link.rel = "stylesheet";
-    link.href = "/css/auth.css?v=18";
+    link.href = "/css/auth.css?v=25";
     document.head.appendChild(link);
   }
   if (!currentUser) {
@@ -547,12 +548,16 @@ function openProfileModal() {
     acadBox.style.display = 'none';
   }
 
+  modal.style.display = 'flex';
   modal.classList.add('show');
 }
 
 function closeProfileModal() {
   const modal = document.getElementById('modal-user-profile');
-  if (modal) modal.classList.remove('show');
+  if (modal) {
+    modal.classList.remove('show');
+    modal.style.display = 'none';
+  }
   const oldModal = document.getElementById('profile-edit-modal');
   if (oldModal) oldModal.classList.add('hidden');
 }
@@ -922,7 +927,11 @@ function saveUser(user) {
 
 function handleBackdropClick(e, modalId) {
   if (e.target.id === modalId) {
-    document.getElementById(modalId).classList.remove('show');
+    const el = document.getElementById(modalId);
+    if (el) {
+      el.classList.remove('show');
+      el.style.display = 'none';
+    }
   }
 }
 

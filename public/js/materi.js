@@ -5686,19 +5686,19 @@ function renderStepKuis(lesson) {
           ) : ''}
         </div>
 
-        <div class="quiz-action-bar" id="quiz-action-bar-${qIdx}" style="display: ${!isAlreadyDone ? 'flex' : 'none'};">
+        <div class="quiz-action-bar" id="quiz-action-bar-${qIdx}" style="display: ${!isAlreadyDone ? 'flex' : 'none'}; justify-content: space-between; align-items: center; gap: 0.75rem; width: 100%; margin-top: 1.5rem;">
           ${qIdx > 0 ? `
-            <button type="button" class="btn-quiz-prev-question" onclick="goToNextQuizQuestion(${qIdx - 1})">
+            <button type="button" class="btn-quiz-prev-question" onclick="goToNextQuizQuestion(${qIdx - 1})" style="background:#FFFFFF; color:#2B211E; border:1px solid #E8DEC8; border-radius:10px; padding:0.75rem 1.25rem; font-size:0.92rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.5rem;">
               <span>&larr; Soal Sebelumnya</span>
             </button>
           ` : '<div></div>'}
           
           ${qIdx < totalQuestions - 1 ? `
-            <button type="button" class="btn-quiz-next-question" onclick="goToNextQuizQuestion(${qIdx + 1})">
+            <button type="button" class="btn-quiz-next-question" onclick="goToNextQuizQuestion(${qIdx + 1})" style="background:#B33E2B; color:#FFFFFF; border:none; border-radius:10px; padding:0.75rem 1.35rem; font-size:0.92rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.5rem;">
               <span>Soal Berikutnya (${qIdx + 2}/${totalQuestions}) &rarr;</span>
             </button>
           ` : `
-            <button type="button" class="btn-quiz-next-question btn-quiz-submit-final" onclick="showQuizSummaryCard(${lesson.id})">
+            <button type="button" class="btn-quiz-next-question btn-quiz-submit-final" onclick="showQuizSummaryCard(${lesson.id})" style="background:#B33E2B; color:#FFFFFF; border:none; border-radius:10px; padding:0.75rem 1.35rem; font-size:0.92rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.5rem;">
               <span>Selesai & Kumpulkan Kuis &rarr;</span>
             </button>
           `}
@@ -5726,11 +5726,11 @@ function renderStepKuis(lesson) {
         <div class="quiz-progress-track">
           <div class="quiz-progress-fill" id="quiz-progress-fill-bar" style="width: ${Math.round((1 / totalQuestions) * 100)}%;"></div>
         </div>
-        <div class="quiz-question-number-pills" id="quiz-question-number-pills">
+        <div class="quiz-question-number-pills" id="quiz-question-number-pills" style="display:flex; gap:0.5rem; margin-top:0.85rem; padding-top:0.85rem; border-top:1px dashed #E8DEC8; flex-wrap:wrap;">
           ${quizList.map((_, pIdx) => {
             const isAns = currentLessonQuizAnswers[pIdx] !== undefined;
             const isCur = pIdx === currentActiveQuizIndex;
-            return `<button type="button" class="quiz-q-pill-btn ${isCur ? 'active' : ''} ${isAns ? 'answered' : ''}" id="quiz-q-pill-${pIdx}" onclick="goToNextQuizQuestion(${pIdx})" aria-label="Buka Soal ${pIdx + 1}">${pIdx + 1}</button>`;
+            return `<button type="button" class="quiz-q-pill-btn ${isCur ? 'active' : ''} ${isAns ? 'answered' : ''}" id="quiz-q-pill-${pIdx}" onclick="goToNextQuizQuestion(${pIdx})" aria-label="Buka Soal ${pIdx + 1}" style="width:34px; height:34px; border-radius:8px; border:1px solid ${isCur ? '#B33E2B' : (isAns ? '#86EFAC' : '#E8DEC8')}; background:${isCur ? '#B33E2B' : (isAns ? '#F0FDF4' : '#FAF7F2')}; color:${isCur ? '#FFFFFF' : (isAns ? '#166534' : '#5C554E')}; font-size:0.85rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box;">${pIdx + 1}</button>`;
           }).join('')}
         </div>
       </div>
