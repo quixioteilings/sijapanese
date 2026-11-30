@@ -1,0 +1,225 @@
+/* ============================================================================
+   SIJapanese - Lesson Reader Kosakata Step (Scoped exclusively to /materi)
+   All selectors use .lesson-vocab-* prefix to stay isolated from /kosakata.
+   ============================================================================ */
+
+.lesson-vocab-card-shell {
+  padding: 20px;
+}
+
+.lesson-vocab-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #ECE5DC;
+  flex-wrap: wrap;
+}
+
+.lesson-vocab-count {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #5C554E;
+  letter-spacing: 0.01em;
+}
+
+.lesson-vocab-switch {
+  min-height: 40px;
+  padding: 0 6px 0 12px;
+  border-radius: 9999px;
+  border: 1px solid #E8DEC8;
+  background: #FAF7F2;
+  color: #2B211E;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 140ms ease, background 140ms ease;
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+}
+
+.lesson-vocab-switch:hover {
+  border-color: #B33E2B;
+  background: #FFFFFF;
+}
+
+.lesson-vocab-switch:focus-visible {
+  outline: 2px solid #B33E2B;
+  outline-offset: 2px;
+}
+
+.lesson-vocab-switch-track {
+  width: 36px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #D8CEBE;
+  position: relative;
+  transition: background 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  flex-shrink: 0;
+}
+
+.lesson-vocab-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(43, 33, 30, 0.2);
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.lesson-vocab-switch[aria-checked="true"] .lesson-vocab-switch-track {
+  background: #B33E2B;
+}
+
+.lesson-vocab-switch[aria-checked="true"] .lesson-vocab-switch-thumb {
+  transform: translateX(16px);
+}
+
+.lesson-vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lesson-vocab-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  background: #FAF7F2;
+  border: 1px solid #E8DEC8;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  box-sizing: border-box;
+}
+
+.lesson-vocab-card:hover {
+  background: #FFFFFF;
+  border-color: #C9B9A2;
+  box-shadow: 0 4px 12px rgba(43, 33, 30, 0.06);
+  transform: translateY(-1px);
+}
+
+.lesson-vocab-card:focus-visible {
+  outline: 2px solid #B33E2B;
+  outline-offset: 2px;
+}
+
+.lesson-vocab-card.is-playing {
+  background: #FFFFFF;
+  border-color: #B33E2B;
+  box-shadow: 0 0 0 2px rgba(179, 62, 43, 0.14);
+}
+
+.lesson-vocab-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-vocab-jp {
+  font-family: 'Shippori Mincho', 'Klee One', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #2B211E;
+  line-height: 1.75;
+  word-break: break-word;
+}
+
+.lesson-vocab-jp ruby rt {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.54em;
+  font-weight: 600;
+  color: #6E6157;
+}
+
+.lesson-vocab-romaji {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #6E6157;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.lesson-vocab-grid.is-romaji-hidden .lesson-vocab-romaji {
+  display: none;
+}
+
+.lesson-vocab-meaning {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #3F3733;
+  margin-top: 6px;
+  line-height: 1.48;
+}
+
+.lesson-vocab-audio-btn {
+  flex-shrink: 0;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #E8DEC8;
+  background: #FFFFFF;
+  color: #2B211E;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.lesson-vocab-audio-btn:hover,
+.lesson-vocab-card.is-playing .lesson-vocab-audio-btn {
+  border-color: #B33E2B;
+  background: #FAF0ED;
+  color: #B33E2B;
+}
+
+.lesson-vocab-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: #7D7267;
+  font-size: 0.92rem;
+  background: #FAF7F2;
+  border: 1px dashed #E8DEC8;
+  border-radius: 12px;
+}
+
+@media (max-width: 640px) {
+  .lesson-vocab-card-shell {
+    padding: 16px;
+  }
+
+  .lesson-vocab-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .lesson-vocab-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .lesson-vocab-jp {
+    font-size: 1.22rem;
+  }
+}
