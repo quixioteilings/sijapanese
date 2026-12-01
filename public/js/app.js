@@ -3433,7 +3433,7 @@ const DEFAULT_GAME_CONFIG = {
     customQuestions: buildDefaultQuestions('flash-card')
   },
   'memory-match': {
-    title: 'Karakuri Kotodama',
+    title: 'Pasangkan Kata',
     duration: 60,
     subModes: [
       { id: 'all', name: 'Semua', active: true },
@@ -3444,7 +3444,7 @@ const DEFAULT_GAME_CONFIG = {
     customQuestions: buildDefaultQuestions('memory-match')
   },
   'sushi-conveyor': {
-    title: 'Karakuri Kotodama',
+    title: 'Pasangkan Kata',
     duration: 60,
     subModes: [
       { id: 'all', name: 'Semua', active: true },
@@ -3943,7 +3943,7 @@ async function exitSushiGameImpl() {
   if (typeof sushiState !== 'undefined' && sushiState && sushiState.running) {
     const confirmed = await showCustomConfirm({
       title: 'Keluar Permainan',
-      message: 'Sesi latihan Karakuri Kotodama sedang berlangsung. Yakin ingin keluar ke menu mini games?',
+      message: 'Sesi latihan Pasangkan Kata sedang berlangsung. Yakin ingin keluar ke menu mini games?',
       confirmText: 'Keluar',
       cancelText: 'Lanjut Main',
       isDanger: false
@@ -4747,12 +4747,433 @@ function startMemoryMatch(mode = null) {
 }
 
 function startKarakuriKotodama(mode = null) {
-  startSushiConveyorImpl(mode);
+  startPairMatchGame(mode);
 }
 function startSushiConveyor(mode = null) {
-  startKarakuriKotodama(mode);
+  startPairMatchGame(mode);
 }
+
+let pairMatchState = {
+  cards: [],
+  selectedIdx: null,
+  locked: false,
+  matchedPairsInRound: 0,
+  totalPairsInRound: 6,
+  round: 1,
+  poolOffset: 0
+};
+
+function startPairMatchGame(mode = null) {
+  stopSushiConveyor();
+
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+
+  const title = document.getElementById('game-page-title');
+  if (title) title.innerHTML = 'Pasangkan Kata <span class="sub-title">Cocok Pasangan</span>';
+
+  if (mode) sushiState.mode = mode;
+  else if (!sushiState.mode) sushiState.mode = 'all';
+
+  const m = sushiState.mode;
+  let pool = [];
+
+  if (typeof GameConfigManager !== 'undefined') {
+    const q = GameConfigManager.getQuestions('memory-match', m);
+    if (q && q.length > 0) {
+      pool = q.map(item => ({
+        char: item.char,
+        romaji: item.romaji,
+        mean: item.mean || item.meaning || item.romaji
+      }));
+    }
+  }
+
+  if (!pool || pool.length === 0) {
+    if (m === 'vocab-hiragana' || m === 'hiragana') {
+      pool = PRESET_VOCAB_HIRAGANA.map(item => ({ char: item.char, romaji: item.romaji, mean: item.mean }));
+    } else if (m === 'vocab-katakana' || m === 'katakana') {
+      pool = PRESET_VOCAB_KATAKANA.map(item => ({ char: item.char, romaji: item.romaji, mean: item.mean }));
+    } else if (m === 'kanji-n5' || m.includes('kanji')) {
+      pool = PRESET_KANJI_N5.map(item => ({ char: item.char, romaji: item.romaji, mean: item.mean }));
+    } else {
+      pool = [
+        ...PRESET_VOCAB_HIRAGANA.map(item => ({ char: item.char, romaji: item.romaji, mean: item.mean })),
+        ...PRESET_VOCAB_KATAKANA.map(item => ({ char: item.char, romaji: item.romaji, mean: item.mean })),
+        ...PRESET_KANJI_N5.map(item => ({ char: item.char, romaji: item.romaji, mean: item.mean }))
+      ];
+    }
+  }
+
+  pool = shuffle(pool);
+  while (pool.length < 6) {
+    pool = [...pool, ...PRESET_VOCAB_HIRAGANA.map(item => ({ char: item.char, romaji: item.romaji, mean: item.mean }))];
+  }
+
+  const duration = (typeof GameConfigManager !== 'undefined')
+    ? GameConfigManager.getDuration('memory-match', 60)
+    : 60;
+
+  sushiState = {
+    running: true,
+    timer: duration,
+    intervalId: null,
+    animId: null,
+    mode: m,
+    score: 0,
+    served: 0,
+    wrongCount: 0,
+    streak: 0,
+    maxStreak: 0,
+    pool: pool
+  };
+
+  pairMatchState = {
+    cards: [],
+    selectedIdx: null,
+    locked: false,
+    matchedPairsInRound: 0,
+    totalPairsInRound: 6,
+    round: 1,
+    poolOffset: 0
+  };
+
+  dealPairMatchRound();
+  renderPairMatchScreen();
+
+  sushiState.intervalId = setInterval(() => {
+    if (!sushiState.running) return;
+    sushiState.timer--;
+    updatePairMatchHud();
+    if (sushiState.timer <= 0) {
+      endPairMatchGame();
+    }
+  }, 1000);
+}
+
+function dealPairMatchRound() {
+  const pool = sushiState.pool || [];
+  const count = Math.min(6, pool.length);
+  const picked = [];
+  for (let i = 0; i < count; i++) {
+    const idx = (pairMatchState.poolOffset + i) % pool.length;
+    picked.push(pool[idx]);
+  }
+  pairMatchState.poolOffset = (pairMatchState.poolOffset + count) % pool.length;
+  if (pairMatchState.poolOffset === 0 && pool.length > count) {
+    sushiState.pool = shuffle(pool);
+  }
+
+  const cards = [];
+  picked.forEach((item, idx) => {
+    cards.push({
+      pairId: idx,
+      side: 'jp',
+      char: item.char,
+      romaji: item.romaji,
+      mean: item.mean,
+      matched: false
+    });
+    cards.push({
+      pairId: idx,
+      side: 'id',
+      char: item.char,
+      romaji: item.romaji,
+      mean: item.mean,
+      matched: false
+    });
+  });
+
+  pairMatchState.cards = shuffle(cards);
+  pairMatchState.selectedIdx = null;
+  pairMatchState.locked = false;
+  pairMatchState.matchedPairsInRound = 0;
+  pairMatchState.totalPairsInRound = count;
+}
+
+function renderPairMatchScreen() {
+  const screen = document.getElementById('game-screen');
+  if (!screen) return;
+
+  const activeSubModes = (typeof GameConfigManager !== 'undefined')
+    ? GameConfigManager.getSubModes('memory-match')
+    : [
+        { id: 'all', name: 'Semua' },
+        { id: 'vocab-hiragana', name: 'Hiragana' },
+        { id: 'vocab-katakana', name: 'Katakana' },
+        { id: 'kanji-n5', name: 'Kanji N5' }
+      ];
+
+  const topBarHtml = `
+    <div class="game-top-bar">
+      <button class="btn-game-back" onclick="exitSushiGame()">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Kembali ke Menu Game</span>
+      </button>
+      <span class="game-top-title">Pasangkan Kata</span>
+    </div>
+  `;
+
+  const subChipsHtml = `
+    <div class="flash-filter-container" style="margin-bottom:14px;">
+      <div class="flash-filter-scroll">
+        ${activeSubModes.map(sm => `
+          <button class="flash-filter-chip ${sushiState.mode === sm.id ? 'active' : ''}" onclick="startPairMatchGame('${sm.id}')" title="${sm.name}">
+            <span>${formatShortSubModeName(sm.name)}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  const cardsHtml = pairMatchState.cards.map((c, idx) => {
+    const isJp = c.side === 'jp';
+    const showRomaji = c.romaji && c.romaji.toLowerCase() !== (c.mean || '').toLowerCase();
+    return `
+      <button type="button"
+              class="pair-match-card ${isJp ? 'is-jp' : 'is-meaning'} ${c.matched ? 'is-matched' : ''}"
+              id="pm-card-${idx}"
+              onclick="onPairMatchCardClick(${idx})"
+              ${c.matched ? 'disabled' : ''}>
+        ${isJp
+          ? `<span class="pm-jp-text" lang="ja">${escapeSushiHtml(c.char)}</span>`
+          : `<span class="pm-mean-text">${escapeSushiHtml(c.mean)}</span>${showRomaji ? `<span class="pm-romaji-text">${escapeSushiHtml(c.romaji)}</span>` : ''}`
+        }
+      </button>
+    `;
+  }).join('');
+
+  screen.innerHTML = `
+    ${topBarHtml}
+    ${subChipsHtml}
+    <div class="pair-match-wrap">
+      <div class="pair-match-hud">
+        <div class="pair-hud-item">
+          <span class="pair-hud-label">Sisa Waktu</span>
+          <strong class="pair-hud-val" id="pm-timer-val">${sushiState.timer}d</strong>
+        </div>
+        <div class="pair-hud-item">
+          <span class="pair-hud-label">Ronde</span>
+          <strong class="pair-hud-val" id="pm-round-val">${pairMatchState.round}</strong>
+        </div>
+        <div class="pair-hud-item">
+          <span class="pair-hud-label">Cocok</span>
+          <strong class="pair-hud-val" id="pm-served-val">${sushiState.served}</strong>
+        </div>
+        <div class="pair-hud-item">
+          <span class="pair-hud-label">Skor</span>
+          <strong class="pair-hud-val" id="pm-score-val">${sushiState.score}</strong>
+        </div>
+      </div>
+
+      <p class="pair-match-hint">Pilih 1 kartu aksara Jepang dan 1 kartu arti yang sesuai.</p>
+
+      <div class="pair-match-grid" id="pair-match-grid">
+        ${cardsHtml}
+      </div>
+    </div>
+  `;
+}
+
+function updatePairMatchHud() {
+  const timerEl = document.getElementById('pm-timer-val');
+  const roundEl = document.getElementById('pm-round-val');
+  const servedEl = document.getElementById('pm-served-val');
+  const scoreEl = document.getElementById('pm-score-val');
+  if (timerEl) timerEl.textContent = `${sushiState.timer}d`;
+  if (roundEl) roundEl.textContent = pairMatchState.round;
+  if (servedEl) servedEl.textContent = sushiState.served;
+  if (scoreEl) scoreEl.textContent = sushiState.score;
+}
+
+function onPairMatchCardClick(idx) {
+  if (!sushiState.running || pairMatchState.locked) return;
+  const card = pairMatchState.cards[idx];
+  if (!card || card.matched) return;
+
+  const el = document.getElementById(`pm-card-${idx}`);
+  if (pairMatchState.selectedIdx === idx) {
+    pairMatchState.selectedIdx = null;
+    if (el) el.classList.remove('is-selected');
+    return;
+  }
+
+  if (pairMatchState.selectedIdx === null) {
+    pairMatchState.selectedIdx = idx;
+    if (el) el.classList.add('is-selected');
+    return;
+  }
+
+  const firstIdx = pairMatchState.selectedIdx;
+  const firstCard = pairMatchState.cards[firstIdx];
+  const firstEl = document.getElementById(`pm-card-${firstIdx}`);
+
+  if (firstCard.side === card.side) {
+    if (firstEl) firstEl.classList.remove('is-selected');
+    pairMatchState.selectedIdx = idx;
+    if (el) el.classList.add('is-selected');
+    return;
+  }
+
+  pairMatchState.selectedIdx = null;
+
+  if (firstCard.pairId === card.pairId) {
+    firstCard.matched = true;
+    card.matched = true;
+    pairMatchState.matchedPairsInRound++;
+    sushiState.served++;
+    sushiState.streak++;
+    if (sushiState.streak > sushiState.maxStreak) sushiState.maxStreak = sushiState.streak;
+    sushiState.score += 15 + Math.min(sushiState.streak * 3, 15);
+    gameState.score = (gameState.score || 0) + 15;
+    if (typeof updateScoreDisplay === 'function') updateScoreDisplay();
+    if (typeof saveState === 'function') saveState();
+    if (typeof playSound === 'function') playSound('correct');
+    if (typeof speakJapanese === 'function') speakJapanese(card.char);
+
+    if (firstEl) {
+      firstEl.classList.remove('is-selected');
+      firstEl.classList.add('is-matched');
+      firstEl.disabled = true;
+    }
+    if (el) {
+      el.classList.remove('is-selected');
+      el.classList.add('is-matched');
+      el.disabled = true;
+    }
+    updatePairMatchHud();
+
+    if (pairMatchState.matchedPairsInRound >= pairMatchState.totalPairsInRound) {
+      pairMatchState.locked = true;
+      setTimeout(() => {
+        if (!sushiState.running) return;
+        pairMatchState.round++;
+        dealPairMatchRound();
+        renderPairMatchScreen();
+      }, 380);
+    }
+  } else {
+    pairMatchState.locked = true;
+    sushiState.wrongCount++;
+    sushiState.streak = 0;
+    if (typeof playSound === 'function') playSound('wrong');
+    if (firstEl) {
+      firstEl.classList.remove('is-selected');
+      firstEl.classList.add('is-wrong');
+    }
+    if (el) el.classList.add('is-wrong');
+
+    setTimeout(() => {
+      if (firstEl) firstEl.classList.remove('is-wrong');
+      if (el) el.classList.remove('is-wrong');
+      pairMatchState.locked = false;
+    }, 340);
+  }
+}
+
+function endPairMatchGame() {
+  stopSushiConveyor();
+
+  const screen = document.getElementById('game-screen');
+  if (!screen) return;
+
+  const served = sushiState.served;
+  const totalAttempts = served + (sushiState.wrongCount || 0);
+  const accuracyPct = totalAttempts > 0 ? Math.round((served / totalAttempts) * 100) : (served > 0 ? 100 : 0);
+  const earnedScore = sushiState.score;
+  const modeLabel = sushiState.mode === 'all' ? 'Semua Aksara' : sushiState.mode;
+
+  try {
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+    fetch('/api/auth/assessment', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {})
+      },
+      body: JSON.stringify({
+        lesson_id: 996,
+        exercise_title: 'Mini Game: Pasangkan Kata (' + modeLabel + ')',
+        exercise_type: 'minigame',
+        total_questions: Math.max(totalAttempts, served, 1),
+        correct_count: served,
+        wrong_count: sushiState.wrongCount || 0,
+        score: accuracyPct,
+        points: earnedScore
+      })
+    }).catch(e => console.warn('Gagal sync assessment minigame ke server:', e));
+  } catch (e) {}
+
+  try {
+    const localAssessments = JSON.parse(localStorage.getItem('sijapanese_student_assessments') || '[]');
+    const activeUser = JSON.parse(localStorage.getItem('sijapanese_active_user') || '{}');
+    localAssessments.unshift({
+      id: Date.now(),
+      user_name: activeUser.name || 'Siswa',
+      user_avatar: activeUser.avatar || 'img/avatar_anggata.svg',
+      lesson_id: 996,
+      exercise_title: 'Mini Game: Pasangkan Kata (' + modeLabel + ')',
+      exercise_type: 'minigame',
+      total_questions: Math.max(totalAttempts, served, 1),
+      correct_count: served,
+      wrong_count: sushiState.wrongCount || 0,
+      score: accuracyPct,
+      grade: accuracyPct >= 85 ? 'A' : (accuracyPct >= 70 ? 'B' : (accuracyPct >= 60 ? 'C' : 'D')),
+      status: accuracyPct >= 60 ? 'lulus' : 'remedial',
+      created_at: new Date().toISOString()
+    });
+    localStorage.setItem('sijapanese_student_assessments', JSON.stringify(localAssessments.slice(0, 50)));
+  } catch (e) {}
+
+  if (typeof window.recordStudentEvaluation === 'function') {
+    window.recordStudentEvaluation(accuracyPct, 996, 'Mini Game: Pasangkan Kata (' + modeLabel + ')');
+  }
+
+  screen.innerHTML = `
+    <div class="game-top-bar">
+      <button class="btn-game-back" onclick="showGameMenu()">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Kembali ke Menu Game</span>
+      </button>
+      <span class="game-top-title">Sesi Selesai</span>
+    </div>
+
+    <div class="pair-match-result-card">
+      <h2>Sesi Pasangkan Kata Selesai</h2>
+      <p>Latihan mencocokkan aksara dan kosakata telah tuntas.</p>
+
+      <div class="pair-match-hud" style="margin:20px 0;">
+        <div class="pair-hud-item">
+          <span class="pair-hud-label">Pasangan Cocok</span>
+          <strong class="pair-hud-val">${served}</strong>
+        </div>
+        <div class="pair-hud-item">
+          <span class="pair-hud-label">Akurasi</span>
+          <strong class="pair-hud-val">${accuracyPct}%</strong>
+        </div>
+        <div class="pair-hud-item">
+          <span class="pair-hud-label">Beruntun Terbaik</span>
+          <strong class="pair-hud-val">${sushiState.maxStreak}x</strong>
+        </div>
+        <div class="pair-hud-item">
+          <span class="pair-hud-label">Total Skor</span>
+          <strong class="pair-hud-val">${earnedScore}</strong>
+        </div>
+      </div>
+
+      <div class="pair-result-actions">
+        <button type="button" class="btn-pair-primary" onclick="startPairMatchGame('${sushiState.mode}')">Main Lagi</button>
+        <button type="button" class="btn-pair-secondary" onclick="showGameMenu()">Kembali ke Menu</button>
+      </div>
+    </div>
+  `;
+}
+
 function startSushiConveyorImpl(mode = null) {
+  startPairMatchGame(mode);
+  return;
   stopSushiConveyor();
 
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });

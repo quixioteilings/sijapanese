@@ -84,18 +84,19 @@
         </div>
 
         <div class="game-card game-card-karakuri" onclick="startGame('karakuri-kotodama')" data-game-category="action">
-          <span class="game-watermark-kanji" aria-hidden="true">機</span>
+          <span class="game-watermark-kanji" aria-hidden="true">対</span>
           <div class="game-card-header-row">
             <div class="game-icon-wrap icon-terracotta">
               <svg viewBox="0 0 24 24" class="svg-icon-large" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                <rect x="3" y="4" width="8" height="11" rx="2"/>
+                <rect x="13" y="9" width="8" height="11" rx="2"/>
+                <path d="M11 9h2"/>
               </svg>
             </div>
-            <span class="game-badge-tag tag-red">Lintasan Aksara</span>
+            <span class="game-badge-tag tag-red">Cocok Pasangan</span>
           </div>
-          <h2>Karakuri Kotodama</h2>
-          <p>Tangkap tablet aksara yang sesuai pada lintasan mekanik bergerak.</p>
+          <h2>Pasangkan Kata</h2>
+          <p>Pasangkan aksara atau kosakata Jepang dengan arti dan bacaannya secara tepat.</p>
           <div class="game-card-action">
             <span>Mulai Main</span>
             <svg viewBox="0 0 24 24" class="svg-act-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>

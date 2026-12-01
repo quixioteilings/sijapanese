@@ -552,10 +552,22 @@ button:active,
     padding: 8px 4px;
   }
 
-  .kana-bottom-action-bar {
-    bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
-    padding-left: max(12px, env(safe-area-inset-left, 12px));
-    padding-right: max(12px, env(safe-area-inset-right, 12px));
+  .kana-bottom-action-bar,
+  .vocab-bottom-action-bar {
+    position: fixed !important;
+    left: max(12px, env(safe-area-inset-left, 12px)) !important;
+    right: max(12px, env(safe-area-inset-right, 12px)) !important;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important;
+    padding: 10px 12px 10px 16px !important;
+    border-radius: 16px !important;
+    background: rgba(255, 253, 250, 0.96) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid #DFD7C8 !important;
+    box-shadow: 0 8px 24px rgba(43, 33, 30, 0.10) !important;
+    gap: 12px !important;
+    z-index: 950 !important;
   }
 
   .kana-sheet-panel {
@@ -663,40 +675,7 @@ button:active,
     gap: 10px !important;
   }
 
-.page.active {
-  animation: none !important;
-  transform: none !important;
-}
-
-.kana-quiz-fullscreen,
-#hiragana-quiz-mode.quiz-container,
-#katakana-quiz-mode.quiz-container,
-.exercise-fullscreen-overlay {
-  position: fixed !important;
-  inset: 0 !important;
-  width: 100vw !important;
-  max-width: none !important;
-  height: 100vh !important;
-  height: 100dvh !important;
-  margin: 0 !important;
-  z-index: 3000 !important;
-  background: #FAF4EE !important;
-  overflow-y: auto !important;
-  overscroll-behavior: contain !important;
-}
-
-.kana-quiz-fullscreen .quiz-card-wrap {
-  width: 100% !important;
-  max-width: 560px !important;
-  margin: 0 auto !important;
-}
-
-body.in-quiz-mode .kana-bottom-action-bar,
-body.in-vocab-exercise .vocab-bottom-action-bar {
-  display: none !important;
-}
-
-.kana-bottom-action-bar,
+  .kana-bottom-action-bar,
   .vocab-bottom-action-bar {
     position: fixed !important;
     left: 50% !important;
@@ -737,7 +716,40 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
   }
 }
 
-/* 6. KOSAKATA & AKSARA SWITCH — Restrained Washi & Ink controls (zero neon / zero colored pills) */
+.page.active {
+  animation: none !important;
+  transform: none !important;
+}
+
+.kana-quiz-fullscreen,
+#hiragana-quiz-mode.quiz-container,
+#katakana-quiz-mode.quiz-container,
+.exercise-fullscreen-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  max-width: none !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  margin: 0 !important;
+  z-index: 3000 !important;
+  background: #FAF4EE !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+}
+
+.kana-quiz-fullscreen .quiz-card-wrap {
+  width: 100% !important;
+  max-width: 560px !important;
+  margin: 0 auto !important;
+}
+
+body.in-quiz-mode .kana-bottom-action-bar,
+body.in-vocab-exercise .vocab-bottom-action-bar {
+  display: none !important;
+}
+
+/* 6. KOSAKATA & AKSARA SWITCH — Inline editorial tanpa kotak pembungkus */
 .kana-header-switch-wrap .shell-switch-btn,
 #page-vocabulary .vocab-header-switch-wrap .shell-switch-btn,
 #page-vocabulary .vocab-hide-mastered-wrap .shell-switch-btn {
@@ -745,42 +757,33 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
   align-items: center !important;
   gap: 8px !important;
   min-height: 36px !important;
-  padding: 6px 12px !important;
-  border-radius: 8px !important;
-  border: 1px solid #DFD7C8 !important;
+  padding: 6px 4px !important;
+  border-radius: 6px !important;
+  border: none !important;
   background: transparent !important;
-  color: #5C524C !important;
-  font-size: 0.84rem !important;
+  color: #7D7065 !important;
+  font-size: 0.86rem !important;
   font-weight: 600 !important;
   box-shadow: none !important;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
-}
-
-#page-vocabulary .vocab-hide-mastered-wrap .shell-switch-btn {
-  border-color: transparent !important;
-  padding: 6px 4px !important;
+  transition: color 140ms ease !important;
 }
 
 .kana-header-switch-wrap .shell-switch-btn[aria-checked="true"],
-#page-vocabulary .vocab-header-switch-wrap .shell-switch-btn[aria-checked="true"] {
-  background: #EFE8DF !important;
-  border-color: #CFC3B4 !important;
-  color: #2B211E !important;
-}
-
+#page-vocabulary .vocab-header-switch-wrap .shell-switch-btn[aria-checked="true"],
 #page-vocabulary .vocab-hide-mastered-wrap .shell-switch-btn[aria-checked="true"] {
   background: transparent !important;
-  border-color: transparent !important;
+  border: none !important;
   color: #2B211E !important;
+  box-shadow: none !important;
 }
 
 .kana-header-switch-wrap .shell-switch-track,
 #page-vocabulary .shell-switch-track {
-  width: 16px !important;
-  height: 16px !important;
-  min-width: 16px !important;
-  border-radius: 4px !important;
-  border: 1.5px solid #9A8E82 !important;
+  width: 10px !important;
+  height: 10px !important;
+  min-width: 10px !important;
+  border-radius: 50% !important;
+  border: 1.5px solid #B5A89A !important;
   background: transparent !important;
   position: relative !important;
   display: inline-flex !important;
@@ -791,8 +794,8 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
 
 .kana-header-switch-wrap .shell-switch-btn[aria-checked="true"] .shell-switch-track,
 #page-vocabulary .shell-switch-btn[aria-checked="true"] .shell-switch-track {
-  background: #2B211E !important;
-  border-color: #2B211E !important;
+  background: #B33E2B !important;
+  border-color: #B33E2B !important;
 }
 
 .kana-header-switch-wrap .shell-switch-thumb,
@@ -802,13 +805,7 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
 
 .kana-header-switch-wrap .shell-switch-btn[aria-checked="true"] .shell-switch-track::after,
 #page-vocabulary .shell-switch-btn[aria-checked="true"] .shell-switch-track::after {
-  content: "" !important;
-  width: 4px !important;
-  height: 8px !important;
-  border-right: 1.8px solid #FAF4EE !important;
-  border-bottom: 1.8px solid #FAF4EE !important;
-  transform: rotate(40deg) translate(-0.5px, -1px) !important;
-  display: block !important;
+  display: none !important;
 }
 
 #page-vocabulary .vocab-hide-mastered-wrap {
@@ -871,6 +868,208 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
 #page-games .game-card,
 #page-games .game-card h2 {
   color: #2B211E !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #page-games .game-card:hover,
+  #page-games .game-card-blast:hover,
+  #page-games .game-card-defense:hover,
+  #page-games .game-card-flash:hover,
+  #page-games .game-card-karakuri:hover,
+  #page-games .game-card-speed:hover,
+  #page-games .game-card-builder:hover {
+    border-color: #C8BCB0 !important;
+    box-shadow: 0 6px 18px rgba(43, 33, 30, 0.06) !important;
+    transform: translateY(-2px) !important;
+  }
+
+  #page-games .game-card:hover .game-icon-wrap,
+  #page-games .game-card-blast:hover .game-icon-wrap,
+  #page-games .game-card-defense:hover .game-icon-wrap,
+  #page-games .game-card-flash:hover .game-icon-wrap,
+  #page-games .game-card-karakuri:hover .game-icon-wrap,
+  #page-games .game-card-speed:hover .game-icon-wrap,
+  #page-games .game-card-builder:hover .game-icon-wrap {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  #page-games .game-card:hover .game-icon-wrap svg {
+    animation: none !important;
+  }
+}
+
+/* Pasangkan Kata (Pair Match) — Washi & Ink */
+.pair-match-wrap {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.pair-match-hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pair-hud-item {
+  background: #FFFFFF;
+  border: 1px solid #E5DCD2;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.pair-hud-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #6E6157;
+}
+
+.pair-hud-val {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2B211E;
+}
+
+.pair-match-hint {
+  text-align: center;
+  font-size: 0.86rem;
+  color: #5C524C;
+  margin: 0 0 14px;
+}
+
+.pair-match-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .pair-match-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pair-match-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+.pair-match-card {
+  min-height: 76px;
+  padding: 12px 10px;
+  border-radius: 12px;
+  border: 1px solid #DFD7C8;
+  background: #FFFFFF;
+  color: #2B211E;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 120ms ease, background-color 120ms ease, transform 120ms ease;
+}
+
+.pair-match-card.is-selected {
+  border-color: #B33E2B;
+  background: #FAF0EE;
+  box-shadow: 0 0 0 1px #B33E2B;
+}
+
+.pair-match-card.is-matched {
+  border-color: #346848;
+  background: #EDF5EF;
+  color: #1E422C;
+  opacity: 0.72;
+  cursor: default;
+}
+
+.pair-match-card.is-wrong {
+  border-color: #B91C1C;
+  background: #FEF2F2;
+  color: #991B1B;
+}
+
+.pm-jp-text {
+  font-family: 'Klee One', 'Shippori Mincho', serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pm-mean-text {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.pm-romaji-text {
+  font-size: 0.76rem;
+  color: #6E6157;
+  font-weight: 500;
+}
+
+.pair-match-result-card {
+  max-width: 560px;
+  margin: 16px auto;
+  background: #FFFFFF;
+  border: 1px solid #E5DCD2;
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.pair-match-result-card h2 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.45rem;
+  margin: 0 0 6px;
+  color: #2B211E;
+}
+
+.pair-match-result-card p {
+  margin: 0;
+  color: #5C524C;
+  font-size: 0.9rem;
+}
+
+.pair-result-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-pair-primary {
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: 1px solid #993120;
+  background: #B33E2B;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-pair-secondary {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid #DFD7C8;
+  background: #FAF6F0;
+  color: #2B211E;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
 }
 
 #page-monster .page-title-wrap h1 .sub-title {
@@ -942,7 +1141,7 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
 }
 
 @media (min-width: 769px) {
-  #page-games #game-menu.game-menu {
+  #page-games #game-menu.game-menu:not(.hidden) {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 16px !important;
@@ -950,6 +1149,10 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
+  }
+
+  #page-games #game-menu.game-menu.hidden {
+    display: none !important;
   }
 }
 

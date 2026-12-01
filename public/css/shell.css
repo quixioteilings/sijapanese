@@ -176,6 +176,7 @@
   transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
   box-sizing: border-box;
   -webkit-appearance: none;
+  appearance: none;
 }
 
 .shell-back-btn:hover {
@@ -2446,6 +2447,7 @@ body.game-active #page-games #games-filter-bar,
   line-height: 1.35 !important;
   display: -webkit-box !important;
   -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
   -webkit-box-orient: vertical !important;
   overflow: hidden !important;
 }
