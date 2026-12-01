@@ -4182,14 +4182,14 @@ function renderStepMulai(lesson) {
         </div>
         <div class="study-characters-grid">
           <div class="character-card">
-            <div class="character-avatar avatar-rin" style="background:#FCE6EB; color:#A03E57; font-weight:800; border:1px solid #F5D8DE;">R</div>
+            <div class="character-avatar avatar-rin" style="background:#F9EFEA; color:#9A3F31; font-weight:800; border:1px solid #EBD5CE;">R</div>
             <div class="character-info">
               <div class="character-name" style="font-weight:700; color:#2B211E;">Rin</div>
               <div class="character-role" style="font-size:0.82rem; color:#5C554E;">Siswa SMK pemula belajar bahasa Jepang</div>
             </div>
           </div>
           <div class="character-card">
-            <div class="character-avatar avatar-sensei" style="background:#E3ECF5; color:#204E72; font-weight:800; border:1px solid #D3E0EA;">Sensei</div>
+            <div class="character-avatar avatar-sensei" style="background:#EFE8DF; color:#2B211E; font-weight:800; border:1px solid #DFD7C8;">T</div>
             <div class="character-info">
               <div class="character-name" style="font-weight:700; color:#2B211E;">Sensei Tanaka</div>
               <div class="character-role" style="font-size:0.82rem; color:#5C554E;">Instruktur bahasa &amp; budaya industri Jepang</div>
@@ -5206,12 +5206,13 @@ function enhanceTextWithAudioChips(text) {
     return `(${inner})`;
   });
 
-  // 2. Match standalone Japanese terms or keywords
-  const keywordsRegex = /\b(Nihon|Nippon|Hokkaido|Honshu|Shikoku|Kyushu|Tokyo|Kyoto|Osaka|Yokohama|Nagoya|Sapporo|Eshaku|Keirei|Saikeirei|Shiki|Hanami|Hanabi|Momijigari|Yuki Matsuri|Shun|Tatami|Genkan|Surippa|Itadakimasu|Gochisousama|Tatebashi|Ojigi|Hinomaru|Nisshoki|Nihongo)\b(?![^<]*>)/g;
-  processed = processed.replace(keywordsRegex, (match) => {
-    return `<button type="button" class="jp-audio-chip" onclick="speakJapanese('${escapeHtml(match)}')">
+  // 2. Match standalone Japanese terms or keywords (skip any <button>...</button> already built in Step 1)
+  const keywordsRegex = /(<button\b[^>]*>[\s\S]*?<\/button>)|\b(Nihon|Nippon|Hokkaido|Honshu|Shikoku|Kyushu|Tokyo|Kyoto|Osaka|Yokohama|Nagoya|Sapporo|Eshaku|Keirei|Saikeirei|Shiki|Hanami|Hanabi|Momijigari|Yuki Matsuri|Shun|Tatami|Genkan|Surippa|Itadakimasu|Gochisousama|Tatebashi|Ojigi|Hinomaru|Nisshoki|Nihongo)\b/g;
+  processed = processed.replace(keywordsRegex, (fullMatch, existingButton, kw) => {
+    if (existingButton || !kw) return fullMatch;
+    return `<button type="button" class="jp-audio-chip" onclick="speakJapanese('${escapeHtml(kw)}')">
       <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-      <span>${match}</span>
+      <span>${kw}</span>
     </button>`;
   });
 

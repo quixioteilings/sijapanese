@@ -749,62 +749,149 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
   display: none !important;
 }
 
-/* 6. KOSAKATA & AKSARA SWITCH — Inline editorial tanpa kotak pembungkus */
-.kana-header-switch-wrap .shell-switch-btn,
-#page-vocabulary .vocab-header-switch-wrap .shell-switch-btn,
-#page-vocabulary .vocab-hide-mastered-wrap .shell-switch-btn {
+/* Materi — Langkah & Toolbar Kosakata Modul bergaya Editorial Underline */
+#page-materi .step-label-pill {
+  display: inline-block !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid #B33E2B !important;
+  border-radius: 0 !important;
+  padding: 0 0 4px 0 !important;
+  margin-bottom: 10px !important;
+  color: #2B211E !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+}
+
+#page-materi .step-label-pill::before {
+  display: none !important;
+}
+
+#page-materi .lesson-vocab-count {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 8px !important;
-  min-height: 36px !important;
-  padding: 6px 4px !important;
-  border-radius: 6px !important;
-  border: none !important;
   background: transparent !important;
-  color: #7D7065 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: #2B211E !important;
+  font-family: 'Shippori Mincho', serif !important;
+  font-size: 1.02rem !important;
+  font-weight: 700 !important;
+}
+
+/* Inline audio chip di semua modul materi — menyatu rapi di dalam kalimat tanpa kotak biru */
+#page-materi .jp-audio-chip {
+  display: inline !important;
+  padding: 0 3px 1px !important;
+  margin: 0 1px !important;
+  min-height: 0 !important;
+  border: none !important;
+  border-bottom: 1.5px dashed rgba(179, 62, 43, 0.55) !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+  color: #2B211E !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: 600 !important;
+  line-height: inherit !important;
+  vertical-align: baseline !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease !important;
+}
+
+#page-materi .jp-audio-chip svg {
+  color: #B33E2B !important;
+  margin-right: 3px !important;
+  vertical-align: -1px !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #page-materi .jp-audio-chip:hover {
+    background: rgba(179, 62, 43, 0.08) !important;
+    border-bottom-color: #B33E2B !important;
+    color: #9A3F31 !important;
+  }
+}
+
+#page-materi .goal-text-content {
+  line-height: 1.65 !important;
+  color: #2B211E !important;
+}
+
+#page-materi .section-card-tabs-bar {
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+}
+
+#page-materi .btn-card-tab {
+  background: #FAF6F0 !important;
+  border: 1px solid #E2D7CC !important;
+  color: #5C524C !important;
+  min-height: 36px !important;
+  scroll-snap-align: start;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+
+#page-materi .btn-card-tab.active {
+  background: #B33E2B !important;
+  border-color: #993120 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(179, 62, 43, 0.16) !important;
+}
+
+@media (min-width: 769px) {
+  #page-materi .study-goals-cards-grid,
+  #page-materi .study-characters-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+
+/* 6. KOSAKATA, AKSARA & MATERI ROMAJI SWITCH — Editorial Underline konsisten */
+.kana-header-switch-wrap .shell-switch-btn,
+#page-vocabulary .vocab-header-switch-wrap .shell-switch-btn,
+#page-vocabulary .vocab-hide-mastered-wrap .shell-switch-btn,
+#page-materi .lesson-vocab-switch {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 36px !important;
+  padding: 4px 2px !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  background: transparent !important;
+  color: #8A7E75 !important;
   font-size: 0.86rem !important;
   font-weight: 600 !important;
   box-shadow: none !important;
-  transition: color 140ms ease !important;
+  transition: color 140ms ease, border-color 140ms ease !important;
 }
 
 .kana-header-switch-wrap .shell-switch-btn[aria-checked="true"],
 #page-vocabulary .vocab-header-switch-wrap .shell-switch-btn[aria-checked="true"],
-#page-vocabulary .vocab-hide-mastered-wrap .shell-switch-btn[aria-checked="true"] {
+#page-vocabulary .vocab-hide-mastered-wrap .shell-switch-btn[aria-checked="true"],
+#page-materi .lesson-vocab-switch[aria-checked="true"] {
   background: transparent !important;
   border: none !important;
+  border-bottom: 2px solid #B33E2B !important;
   color: #2B211E !important;
+  font-weight: 700 !important;
   box-shadow: none !important;
 }
 
 .kana-header-switch-wrap .shell-switch-track,
-#page-vocabulary .shell-switch-track {
-  width: 10px !important;
-  height: 10px !important;
-  min-width: 10px !important;
-  border-radius: 50% !important;
-  border: 1.5px solid #B5A89A !important;
-  background: transparent !important;
-  position: relative !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  transition: background-color 140ms ease, border-color 140ms ease !important;
-}
-
-.kana-header-switch-wrap .shell-switch-btn[aria-checked="true"] .shell-switch-track,
-#page-vocabulary .shell-switch-btn[aria-checked="true"] .shell-switch-track {
-  background: #B33E2B !important;
-  border-color: #B33E2B !important;
-}
-
+#page-vocabulary .shell-switch-track,
+#page-materi .lesson-vocab-switch-track,
 .kana-header-switch-wrap .shell-switch-thumb,
-#page-vocabulary .shell-switch-thumb {
-  display: none !important;
-}
-
-.kana-header-switch-wrap .shell-switch-btn[aria-checked="true"] .shell-switch-track::after,
-#page-vocabulary .shell-switch-btn[aria-checked="true"] .shell-switch-track::after {
+#page-vocabulary .shell-switch-thumb,
+#page-materi .lesson-vocab-switch-thumb {
   display: none !important;
 }
 
@@ -899,123 +986,187 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
   }
 }
 
-/* Pasangkan Kata (Pair Match) — Washi & Ink */
-.pair-match-wrap {
+/* Pasangkan Kata (Duolingo Match-style, Washi & Ink palette) */
+.pm-stage {
   width: 100%;
-  max-width: 920px;
+  max-width: 720px;
   margin: 0 auto;
 }
 
-.pair-match-hud {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.pair-hud-item {
-  background: #FFFFFF;
-  border: 1px solid #E5DCD2;
-  border-radius: 12px;
-  padding: 10px 12px;
+.pm-top-hud {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
-.pair-hud-label {
-  font-size: 0.74rem;
+.pm-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #DFD7C8;
+  color: #2B211E;
+  font-size: 0.84rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pm-timer-pill.is-urgent {
+  background: #FAF0EE;
+  border-color: #B33E2B;
+  color: #B33E2B;
+}
+
+.pm-progress-track {
+  flex: 1 1 auto;
+  height: 10px;
+  border-radius: 999px;
+  background: #EAE1D5;
+  overflow: hidden;
+}
+
+.pm-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #B33E2B;
+  transition: width 300ms linear;
+}
+
+.pm-streak-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #FAF4E6;
+  border: 1px solid #E5D4AA;
+  color: #785412;
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pm-score-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #DFD7C8;
+  color: #2B211E;
+  font-size: 0.88rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.pm-score-unit {
+  font-size: 0.72rem;
   font-weight: 600;
   color: #6E6157;
 }
 
-.pair-hud-val {
-  font-family: 'Shippori Mincho', serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #2B211E;
+.pm-round-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #6E6157;
+  margin-bottom: 14px;
 }
 
-.pair-match-hint {
-  text-align: center;
-  font-size: 0.86rem;
-  color: #5C524C;
-  margin: 0 0 14px;
-}
-
-.pair-match-grid {
+.pm-columns {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
-@media (max-width: 768px) {
-  .pair-match-hud {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pair-match-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
+.pm-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.pair-match-card {
-  min-height: 76px;
-  padding: 12px 10px;
-  border-radius: 12px;
-  border: 1px solid #DFD7C8;
+.pm-tile {
+  width: 100%;
+  min-height: 68px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #DFD7C8;
+  border-bottom: 4px solid #CFC3B4;
   background: #FFFFFF;
   color: #2B211E;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
   text-align: center;
   cursor: pointer;
   touch-action: manipulation;
-  transition: border-color 120ms ease, background-color 120ms ease, transform 120ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 90ms ease, border-color 120ms ease, background-color 120ms ease, opacity 160ms ease;
 }
 
-.pair-match-card.is-selected {
+.pm-tile:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.pm-tile.is-selected {
   border-color: #B33E2B;
+  border-bottom-color: #8F2E1E;
   background: #FAF0EE;
-  box-shadow: 0 0 0 1px #B33E2B;
+  color: #8F2E1E;
 }
 
-.pair-match-card.is-matched {
-  border-color: #346848;
+.pm-tile.is-matched {
+  border-color: #A7CEB5;
+  border-bottom-color: #8EBB9E;
   background: #EDF5EF;
   color: #1E422C;
-  opacity: 0.72;
+  opacity: 0.45;
   cursor: default;
 }
 
-.pair-match-card.is-wrong {
-  border-color: #B91C1C;
+.pm-tile.is-wrong {
+  border-color: #DC2626;
+  border-bottom-color: #991B1B;
   background: #FEF2F2;
   color: #991B1B;
 }
 
-.pm-jp-text {
+.pm-tile-jp {
   font-family: 'Klee One', 'Shippori Mincho', serif;
-  font-size: 1.45rem;
+  font-size: 1.38rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
-.pm-mean-text {
-  font-size: 0.92rem;
+.pm-tile-mean {
+  font-size: 0.94rem;
   font-weight: 700;
   line-height: 1.25;
 }
 
-.pm-romaji-text {
-  font-size: 0.76rem;
-  color: #6E6157;
-  font-weight: 500;
+@media (max-width: 480px) {
+  .pm-columns {
+    gap: 10px;
+  }
+
+  .pm-tile {
+    min-height: 62px;
+    padding: 10px 8px;
+  }
+
+  .pm-tile-jp {
+    font-size: 1.22rem;
+  }
+
+  .pm-tile-mean {
+    font-size: 0.86rem;
+  }
 }
 
 .pair-match-result-card {

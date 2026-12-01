@@ -41,8 +41,8 @@
   </script>
 
   <script src="{{ asset('js/data.js') }}?v=30" defer></script>
-  <script src="{{ asset('js/app.js') }}?v=31" defer></script>
-  <script src="{{ asset('js/materi.js') }}?v=30" defer></script>
+  <script src="{{ asset('js/app.js') }}?v=32" defer></script>
+  <script src="{{ asset('js/materi.js') }}?v=32" defer></script>
   <script src="{{ asset('js/auth.js') }}?v=30" defer></script>
   @stack('scripts')
   <script>

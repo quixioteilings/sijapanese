@@ -4854,7 +4854,7 @@ function startPairMatchGame(mode = null) {
 
 function dealPairMatchRound() {
   const pool = sushiState.pool || [];
-  const count = Math.min(6, pool.length);
+  const count = Math.min(5, pool.length);
   const picked = [];
   for (let i = 0; i < count; i++) {
     const idx = (pairMatchState.poolOffset + i) % pool.length;
@@ -4865,27 +4865,28 @@ function dealPairMatchRound() {
     sushiState.pool = shuffle(pool);
   }
 
-  const cards = [];
-  picked.forEach((item, idx) => {
-    cards.push({
-      pairId: idx,
-      side: 'jp',
-      char: item.char,
-      romaji: item.romaji,
-      mean: item.mean,
-      matched: false
-    });
-    cards.push({
-      pairId: idx,
-      side: 'id',
-      char: item.char,
-      romaji: item.romaji,
-      mean: item.mean,
-      matched: false
-    });
-  });
+  const leftCards = shuffle(picked.map((item, idx) => ({
+    pairId: idx,
+    side: 'jp',
+    char: item.char,
+    romaji: item.romaji,
+    mean: item.mean,
+    matched: false
+  })));
 
-  pairMatchState.cards = shuffle(cards);
+  const rightCards = shuffle(picked.map((item, idx) => ({
+    pairId: idx,
+    side: 'id',
+    char: item.char,
+    romaji: item.romaji,
+    mean: item.mean,
+    matched: false
+  })));
+
+  pairMatchState.leftCards = leftCards;
+  pairMatchState.rightCards = rightCards;
+  pairMatchState.cards = [...leftCards, ...rightCards];
+  pairMatchState.selectedSide = null;
   pairMatchState.selectedIdx = null;
   pairMatchState.locked = false;
   pairMatchState.matchedPairsInRound = 0;
@@ -4904,6 +4905,11 @@ function renderPairMatchScreen() {
         { id: 'vocab-katakana', name: 'Katakana' },
         { id: 'kanji-n5', name: 'Kanji N5' }
       ];
+
+  const totalDuration = (typeof GameConfigManager !== 'undefined')
+    ? GameConfigManager.getDuration('memory-match', 60)
+    : 60;
+  const pct = Math.max(0, Math.min(100, Math.round((sushiState.timer / Math.max(totalDuration, 1)) * 100)));
 
   const topBarHtml = `
     <div class="game-top-bar">
@@ -4927,95 +4933,118 @@ function renderPairMatchScreen() {
     </div>
   `;
 
-  const cardsHtml = pairMatchState.cards.map((c, idx) => {
-    const isJp = c.side === 'jp';
-    const showRomaji = c.romaji && c.romaji.toLowerCase() !== (c.mean || '').toLowerCase();
+  const renderTile = (c, idx, side) => {
+    const isJp = side === 'jp';
     return `
       <button type="button"
-              class="pair-match-card ${isJp ? 'is-jp' : 'is-meaning'} ${c.matched ? 'is-matched' : ''}"
-              id="pm-card-${idx}"
-              onclick="onPairMatchCardClick(${idx})"
+              class="pm-tile ${isJp ? 'is-jp' : 'is-meaning'} ${c.matched ? 'is-matched' : ''}"
+              id="pm-${side}-${idx}"
+              onclick="onPairMatchTileClick('${side}', ${idx})"
               ${c.matched ? 'disabled' : ''}>
         ${isJp
-          ? `<span class="pm-jp-text" lang="ja">${escapeSushiHtml(c.char)}</span>`
-          : `<span class="pm-mean-text">${escapeSushiHtml(c.mean)}</span>${showRomaji ? `<span class="pm-romaji-text">${escapeSushiHtml(c.romaji)}</span>` : ''}`
+          ? `<span class="pm-tile-jp" lang="ja">${escapeSushiHtml(c.char)}</span>`
+          : `<span class="pm-tile-mean">${escapeSushiHtml(c.mean)}</span>`
         }
       </button>
     `;
-  }).join('');
+  };
 
   screen.innerHTML = `
     ${topBarHtml}
     ${subChipsHtml}
-    <div class="pair-match-wrap">
-      <div class="pair-match-hud">
-        <div class="pair-hud-item">
-          <span class="pair-hud-label">Sisa Waktu</span>
-          <strong class="pair-hud-val" id="pm-timer-val">${sushiState.timer}d</strong>
+    <div class="pm-stage">
+      <div class="pm-top-hud">
+        <div class="pm-timer-pill" id="pm-timer-pill">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+          <span id="pm-timer-val">${sushiState.timer}d</span>
         </div>
-        <div class="pair-hud-item">
-          <span class="pair-hud-label">Ronde</span>
-          <strong class="pair-hud-val" id="pm-round-val">${pairMatchState.round}</strong>
+        <div class="pm-progress-track" aria-hidden="true">
+          <div class="pm-progress-fill" id="pm-progress-fill" style="width:${pct}%"></div>
         </div>
-        <div class="pair-hud-item">
-          <span class="pair-hud-label">Cocok</span>
-          <strong class="pair-hud-val" id="pm-served-val">${sushiState.served}</strong>
+        <div class="pm-streak-pill" id="pm-streak-pill">
+          <span id="pm-streak-val">${sushiState.streak}x</span>
         </div>
-        <div class="pair-hud-item">
-          <span class="pair-hud-label">Skor</span>
-          <strong class="pair-hud-val" id="pm-score-val">${sushiState.score}</strong>
+        <div class="pm-score-pill">
+          <span id="pm-score-val">${sushiState.score}</span>
+          <span class="pm-score-unit">pts</span>
         </div>
       </div>
 
-      <p class="pair-match-hint">Pilih 1 kartu aksara Jepang dan 1 kartu arti yang sesuai.</p>
+      <div class="pm-round-meta">
+        <span>Ronde ${pairMatchState.round}</span>
+        <span>&middot;</span>
+        <span id="pm-round-progress">${pairMatchState.matchedPairsInRound} / ${pairMatchState.totalPairsInRound} pasangan</span>
+      </div>
 
-      <div class="pair-match-grid" id="pair-match-grid">
-        ${cardsHtml}
+      <div class="pm-columns">
+        <div class="pm-col" aria-label="Kata Bahasa Jepang">
+          ${(pairMatchState.leftCards || []).map((c, idx) => renderTile(c, idx, 'jp')).join('')}
+        </div>
+        <div class="pm-col" aria-label="Arti Bahasa Indonesia">
+          ${(pairMatchState.rightCards || []).map((c, idx) => renderTile(c, idx, 'id')).join('')}
+        </div>
       </div>
     </div>
   `;
 }
 
 function updatePairMatchHud() {
+  const totalDuration = (typeof GameConfigManager !== 'undefined')
+    ? GameConfigManager.getDuration('memory-match', 60)
+    : 60;
+  const pct = Math.max(0, Math.min(100, Math.round((sushiState.timer / Math.max(totalDuration, 1)) * 100)));
+
   const timerEl = document.getElementById('pm-timer-val');
-  const roundEl = document.getElementById('pm-round-val');
-  const servedEl = document.getElementById('pm-served-val');
+  const timerPill = document.getElementById('pm-timer-pill');
+  const fillEl = document.getElementById('pm-progress-fill');
+  const streakEl = document.getElementById('pm-streak-val');
   const scoreEl = document.getElementById('pm-score-val');
+  const progEl = document.getElementById('pm-round-progress');
+
   if (timerEl) timerEl.textContent = `${sushiState.timer}d`;
-  if (roundEl) roundEl.textContent = pairMatchState.round;
-  if (servedEl) servedEl.textContent = sushiState.served;
+  if (timerPill) timerPill.classList.toggle('is-urgent', sushiState.timer <= 10);
+  if (fillEl) fillEl.style.width = `${pct}%`;
+  if (streakEl) streakEl.textContent = `${sushiState.streak}x`;
   if (scoreEl) scoreEl.textContent = sushiState.score;
+  if (progEl) progEl.textContent = `${pairMatchState.matchedPairsInRound} / ${pairMatchState.totalPairsInRound} pasangan`;
 }
 
-function onPairMatchCardClick(idx) {
+function onPairMatchTileClick(side, idx) {
   if (!sushiState.running || pairMatchState.locked) return;
-  const card = pairMatchState.cards[idx];
+  const list = side === 'jp' ? pairMatchState.leftCards : pairMatchState.rightCards;
+  const card = list && list[idx];
   if (!card || card.matched) return;
 
-  const el = document.getElementById(`pm-card-${idx}`);
-  if (pairMatchState.selectedIdx === idx) {
+  const el = document.getElementById(`pm-${side}-${idx}`);
+  if (side === 'jp' && typeof speakJapanese === 'function') {
+    speakJapanese(card.char);
+  }
+
+  if (pairMatchState.selectedSide === side && pairMatchState.selectedIdx === idx) {
+    pairMatchState.selectedSide = null;
     pairMatchState.selectedIdx = null;
     if (el) el.classList.remove('is-selected');
     return;
   }
 
-  if (pairMatchState.selectedIdx === null) {
+  if (pairMatchState.selectedSide === null || pairMatchState.selectedSide === side) {
+    if (pairMatchState.selectedSide !== null) {
+      const prevEl = document.getElementById(`pm-${pairMatchState.selectedSide}-${pairMatchState.selectedIdx}`);
+      if (prevEl) prevEl.classList.remove('is-selected');
+    }
+    pairMatchState.selectedSide = side;
     pairMatchState.selectedIdx = idx;
     if (el) el.classList.add('is-selected');
     return;
   }
 
+  const firstSide = pairMatchState.selectedSide;
   const firstIdx = pairMatchState.selectedIdx;
-  const firstCard = pairMatchState.cards[firstIdx];
-  const firstEl = document.getElementById(`pm-card-${firstIdx}`);
+  const firstList = firstSide === 'jp' ? pairMatchState.leftCards : pairMatchState.rightCards;
+  const firstCard = firstList[firstIdx];
+  const firstEl = document.getElementById(`pm-${firstSide}-${firstIdx}`);
 
-  if (firstCard.side === card.side) {
-    if (firstEl) firstEl.classList.remove('is-selected');
-    pairMatchState.selectedIdx = idx;
-    if (el) el.classList.add('is-selected');
-    return;
-  }
-
+  pairMatchState.selectedSide = null;
   pairMatchState.selectedIdx = null;
 
   if (firstCard.pairId === card.pairId) {
@@ -5030,7 +5059,6 @@ function onPairMatchCardClick(idx) {
     if (typeof updateScoreDisplay === 'function') updateScoreDisplay();
     if (typeof saveState === 'function') saveState();
     if (typeof playSound === 'function') playSound('correct');
-    if (typeof speakJapanese === 'function') speakJapanese(card.char);
 
     if (firstEl) {
       firstEl.classList.remove('is-selected');
@@ -5046,12 +5074,14 @@ function onPairMatchCardClick(idx) {
 
     if (pairMatchState.matchedPairsInRound >= pairMatchState.totalPairsInRound) {
       pairMatchState.locked = true;
+      sushiState.score += 20;
+      updatePairMatchHud();
       setTimeout(() => {
         if (!sushiState.running) return;
         pairMatchState.round++;
         dealPairMatchRound();
         renderPairMatchScreen();
-      }, 380);
+      }, 360);
     }
   } else {
     pairMatchState.locked = true;
@@ -5063,12 +5093,13 @@ function onPairMatchCardClick(idx) {
       firstEl.classList.add('is-wrong');
     }
     if (el) el.classList.add('is-wrong');
+    updatePairMatchHud();
 
     setTimeout(() => {
       if (firstEl) firstEl.classList.remove('is-wrong');
       if (el) el.classList.remove('is-wrong');
       pairMatchState.locked = false;
-    }, 340);
+    }, 320);
   }
 }
 
