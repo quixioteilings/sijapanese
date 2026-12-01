@@ -4,13 +4,7 @@
       <div class="footer-col footer-col-brand">
         <div class="footer-brand-header">
           <span class="footer-crest-svg" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M7 9 Q12 6 17 9"/>
-              <line x1="8" y1="12" x2="16" y2="12"/>
-              <line x1="10" y1="9" x2="10" y2="18"/>
-              <line x1="14" y1="9" x2="14" y2="18"/>
-            </svg>
+            <img src="{{ asset('img/logo-sijapanese.jpg') }}" alt="SIJapanese" class="logo-crest-img" />
           </span>
           <span class="footer-brand-name">SIJapanese</span>
         </div>

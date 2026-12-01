@@ -29,7 +29,7 @@
               <span>Flash Card</span>
             </button>
             <button type="button" class="admin-game-chip" id="chip-game-memory-match" onclick="switchAdminGameTab('memory-match')">
-              <span>Karakuri Kotodama</span>
+              <span>Pasangkan Kata</span>
             </button>
             <button type="button" class="admin-game-chip" id="chip-game-speed-quiz" onclick="switchAdminGameTab('speed-quiz')">
               <span>Speed Quiz</span>

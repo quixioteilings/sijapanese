@@ -842,7 +842,7 @@
             <option value="kana-blast">Kana Blast</option>
             <option value="sky-defense">Sky Atk Defense (Gerbang Desa)</option>
             <option value="flash-card">Flash Card</option>
-            <option value="memory-match">Karakuri Kotodama</option>
+            <option value="memory-match">Pasangkan Kata</option>
             <option value="speed-quiz">Speed Quiz</option>
             <option value="word-builder">Word Builder</option>
           </select>

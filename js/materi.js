@@ -3887,6 +3887,12 @@ function openLesson(lessonId, initialStep = null) {
   const lesson = LESSON_DETAIL_DATA[idNum] || LESSON_DETAIL_DATA[1];
   currentLessonId = lesson.id;
   currentLessonQuizAnswers = {};
+  if (typeof syncPageNav === 'function') {
+    syncPageNav(
+      'materi',
+      `<a href="/materi" class="sij-crumb-link" onclick="event.preventDefault();closeLessonToCatalog();">Materi</a> <span class="sij-crumb-sep" aria-hidden="true">/</span> <span class="sij-crumb-current" aria-current="page">Pelajaran ${lesson.id}</span>`
+    );
+  }
   currentLessonQuizScore = 0;
 
   // Ambil step sesi terakhir jika user paksa keluar di tengah modul
@@ -3953,6 +3959,7 @@ function openLesson(lessonId, initialStep = null) {
 
 // Tutup Pelajaran dan Kembali ke Katalog
 function closeLessonToCatalog(pushHistory = true) {
+  if (typeof syncPageNav === 'function') syncPageNav('materi');
   const catalogView = document.getElementById('materi-catalog-view');
   const lessonView = document.getElementById('materi-lesson-view');
   if (lessonView) {
@@ -4008,9 +4015,15 @@ function renderLessonStepperTabs(lesson) {
   const steps = getLessonSteps(lesson);
 
   tabsContainer.innerHTML = steps.map((step, idx) => {
+    const isDone = idx < currentLessonStepIndex;
+    const isActive = idx === currentLessonStepIndex;
+    const nodeHtml = isDone
+      ? '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
+      : (idx + 1);
     return `
-      <button type="button" class="nihongo-step-tab-btn ${idx === currentLessonStepIndex ? 'active' : ''}" id="nihongo-step-btn-${idx}" onclick="goToLessonStep(${idx})">
-        <span>${escapeHtml(step.name)}</span>
+      <button type="button" class="nihongo-step-tab-btn ${isActive ? 'active' : ''} ${isDone ? 'is-done' : ''}" id="nihongo-step-btn-${idx}" onclick="goToLessonStep(${idx})" aria-current="${isActive ? 'step' : 'false'}">
+        <span class="step-node">${nodeHtml}</span>
+        <span class="step-label">${escapeHtml(step.name)}</span>
       </button>
     `;
   }).join('');
@@ -4031,15 +4044,23 @@ function goToLessonStep(stepIndex) {
     localStorage.setItem('sijapanese_last_visited_step_' + lesson.id, String(stepIndex));
   } catch (e) { }
 
-  // Update tab aktif
+  // Update tab aktif & status selesai
   steps.forEach((_, idx) => {
     const btn = document.getElementById(`nihongo-step-btn-${idx}`);
     if (btn) {
-      if (idx === currentLessonStepIndex) {
-        btn.classList.add('active');
+      const isDone = idx < currentLessonStepIndex;
+      const isActive = idx === currentLessonStepIndex;
+      btn.classList.toggle('active', isActive);
+      btn.classList.toggle('is-done', isDone);
+      btn.setAttribute('aria-current', isActive ? 'step' : 'false');
+      const nodeEl = btn.querySelector('.step-node');
+      if (nodeEl) {
+        nodeEl.innerHTML = isDone
+          ? '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
+          : String(idx + 1);
+      }
+      if (isActive) {
         btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      } else {
-        btn.classList.remove('active');
       }
     }
   });
@@ -4092,7 +4113,7 @@ function goToLessonStep(stepIndex) {
     nextBtnText = `Lanjut ke Pelajaran ${nextLessonId} &rarr;`;
   }
 
-  const bottomNavHtml = `
+  const bottomNavHtml = stepDef.id === 'selesai' ? '' : `
     <div class="nihongo-step-bottom-nav">
       <div class="step-nav-indicator">
         <span>Langkah ${currentLessonStepIndex + 1} dari ${steps.length} (${escapeHtml(stepDef.name)})</span>
@@ -6357,20 +6378,31 @@ function renderStepSelesai(lesson) {
       : `Kamu telah menuntaskan modul ${lesson.title} beserta latihan kosakata dan kuis evaluasinya.`
   );
 
-  // Daftar pelajaran & materi yang sudah dipelajari dalam modul ini
-  const learnedRowsHtml = topic.lessonIds.map(id => {
+  // Daftar pelajaran & materi yang sudah dipelajari dalam modul ini (prioritaskan data terbaru dari database/Admin)
+  const accentClasses = ['accent-cinnabar', 'accent-indigo', 'accent-matcha'];
+  const learnedRowsHtml = topic.lessonIds.map((id, idx) => {
+    const dbLes = Array.isArray(window.LARAVEL_LESSONS)
+      ? window.LARAVEL_LESSONS.find(l => Number(l.id) === Number(id))
+      : null;
     const det = LESSON_DETAIL_DATA[id] || {};
     const cat = (typeof LESSON_CATALOG_DATA !== 'undefined' ? LESSON_CATALOG_DATA.find(c => Number(c.id) === Number(id)) : null) || {};
-    const lesTitle = det.title || cat.title || `Pelajaran ${id}`;
-    const lesHighlight = (Array.isArray(det.overview) && det.overview.length > 0)
-      ? det.overview.slice(0, 2).join(' · ')
-      : (det.subtitle || cat.subtitle || 'Tata bahasa, kosakata, dan kuis pemahaman.');
+    const lesTitle = (dbLes && dbLes.title) || det.title || cat.title || `Pelajaran ${id}`;
+    const rawOverview = (dbLes && Array.isArray(dbLes.overview) && dbLes.overview.length > 0)
+      ? dbLes.overview
+      : (Array.isArray(det.overview) && det.overview.length > 0 ? det.overview : null);
+    const points = rawOverview
+      ? rawOverview.slice(0, 2)
+      : [((dbLes && dbLes.subtitle) || det.subtitle || cat.subtitle || 'Tata bahasa, kosakata, dan kuis pemahaman.')];
+    const pointsHtml = points.map(pt => `<li>${escapeHtml(pt)}</li>`).join('');
+    const numPad = String(id).padStart(2, '0');
+    const accentCls = accentClasses[idx % accentClasses.length];
     return `
-      <li class="celebrate-learned-item">
-        <span class="celebrate-learned-num">Pelajaran ${id}</span>
+      <li class="celebrate-learned-item ${accentCls}">
+        <span class="celebrate-learned-num">${numPad}</span>
         <div class="celebrate-learned-body">
+          <div class="celebrate-learned-kicker">Pelajaran ${id}</div>
           <div class="celebrate-learned-title">${escapeHtml(lesTitle)}</div>
-          <div class="celebrate-learned-sub">${escapeHtml(lesHighlight)}</div>
+          <ul class="celebrate-learned-points">${pointsHtml}</ul>
         </div>
       </li>
     `;
@@ -6384,31 +6416,29 @@ function renderStepSelesai(lesson) {
     </div>
 
     <div class="celebrate-card">
-      <div class="celebrate-badge-tag">Pencapaian ${topic.num ? 'Modul ' + topic.num : 'Modul'}</div>
-      <h2 class="celebrate-title">${escapeHtml(topic.title || 'Modul Berhasil Dituntaskan')}</h2>
-      <div class="celebrate-module-name">${escapeHtml(lesson.title)}</div>
-      <p class="celebrate-desc">${escapeHtml(summaryText)}</p>
+      <div class="celebrate-hero-band">
+        <div class="celebrate-badge-tag">Pencapaian ${topic.num ? 'Modul ' + topic.num : 'Modul'}</div>
+        <h2 class="celebrate-title">${escapeHtml(topic.title || 'Modul Berhasil Dituntaskan')}</h2>
+        <div class="celebrate-module-name">${escapeHtml(lesson.title)}</div>
+        <p class="celebrate-desc">${escapeHtml(summaryText)}</p>
+      </div>
+
+      <div class="celebrate-reward-pill">
+        <div class="celebrate-reward-item">
+          <span class="celebrate-reward-label">Status</span>
+          <span class="celebrate-reward-val is-matcha">Tuntas 100%</span>
+        </div>
+        <div class="celebrate-reward-item">
+          <span class="celebrate-reward-label">Cakupan</span>
+          <span class="celebrate-reward-val is-indigo">${topic.lessonIds.length} Pelajaran</span>
+        </div>
+      </div>
 
       <div class="celebrate-learned-box">
         <div class="celebrate-learned-heading">Yang Sudah Kamu Pelajari di Modul Ini</div>
         <ul class="celebrate-learned-list">
           ${learnedRowsHtml}
         </ul>
-      </div>
-
-      <div class="celebrate-reward-pill">
-        <div class="celebrate-reward-item">
-          <span class="celebrate-reward-label">Status</span>
-          <span class="celebrate-reward-val">Tuntas 100%</span>
-        </div>
-        <div class="celebrate-reward-item">
-          <span class="celebrate-reward-label">Cakupan</span>
-          <span class="celebrate-reward-val highlight">${topic.lessonIds.length} Pelajaran</span>
-        </div>
-        <div class="celebrate-reward-item">
-          <span class="celebrate-reward-label">Tingkat</span>
-          <span class="celebrate-reward-val">${escapeHtml(lesson.level || 'N5')}</span>
-        </div>
       </div>
 
       <div class="celebrate-actions">

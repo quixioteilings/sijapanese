@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=20261119_v21_irodori_pages" />
   <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=20261119_v21_irodori_pages" />
   <link rel="stylesheet" href="{{ asset('css/guru.css') }}?v=20261126_v2" />
-  <link rel="stylesheet" href="{{ asset('css/responsive-webview.css') }}?v=36" />
+  <link rel="stylesheet" href="{{ asset('css/responsive-webview.css') }}?v=52" />
 </head>
 <body data-page="guru">
 

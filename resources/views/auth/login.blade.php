@@ -308,11 +308,8 @@
   <div class="login-container">
     <div class="login-card">
       <div class="login-header">
-        <div class="logo-badge">
-          <svg viewBox="0 0 32 32">
-            <circle cx="16" cy="16" r="14" fill="#BA5444"/>
-            <path d="M8 11h16M9 8v15M23 8v15M7 14h18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+        <div class="logo-badge" style="overflow:hidden; padding:0;">
+          <img src="{{ asset('img/logo-sijapanese.jpg') }}" alt="SIJapanese" style="width:100%; height:100%; object-fit:cover; display:block;" />
         </div>
         <h1 class="login-title">SI<span>Japanese</span></h1>
         <p class="login-sub">Masuk ke Portal Siswa &amp; Dashboard Guru</p>

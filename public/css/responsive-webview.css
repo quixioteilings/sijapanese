@@ -128,6 +128,36 @@ button:active,
   box-sizing: border-box !important;
 }
 
+.logo-crest,
+.guru-navbar .logo-crest {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.footer-crest-svg {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 7px !important;
+  overflow: hidden !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.logo-crest-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
 @media (min-width: 769px) {
   .navbar {
     height: 68px !important;
@@ -253,6 +283,150 @@ button:active,
 #bottom-nav .mob-nav-btn {
   min-height: 44px;
   min-width: 44px;
+}
+
+/* Subpage Navigation Bar (Breadcrumb + Quick Prev/Next) */
+.sij-route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #B33E2B;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: width 280ms cubic-bezier(0.23, 1, 0.32, 1), opacity 140ms ease;
+}
+
+.sij-route-progress.is-active {
+  width: 82%;
+  opacity: 1;
+}
+
+#sij-page-nav[hidden] {
+  display: none !important;
+}
+
+body:has(#sij-page-nav:not([hidden])) .page {
+  padding-top: 0 !important;
+}
+
+.sij-page-nav {
+  width: 100%;
+  margin-top: 68px;
+  border-bottom: 1px solid #EAE0D5;
+  background: rgba(250, 244, 238, 0.92);
+}
+
+.sij-page-nav-inner {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 6px 24px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.sij-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.85rem;
+}
+
+.sij-crumb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #6B5E55;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 8px;
+  margin-left: -8px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  min-height: 36px;
+  white-space: nowrap;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.sij-crumb-link:hover {
+  color: #B33E2B;
+  background: rgba(43, 33, 30, 0.045);
+}
+
+.sij-crumb-sep {
+  color: #B5A99F;
+  user-select: none;
+}
+
+.sij-crumb-current {
+  color: #2B211E;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sij-page-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sij-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1px solid #E5DCD2;
+  background: #FFFFFF;
+  color: #2B211E;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.sij-switch-btn:hover {
+  border-color: #B33E2B;
+  color: #B33E2B;
+  background: rgba(179, 62, 43, 0.04);
+}
+
+@media (max-width: 768px) {
+  .sij-page-nav {
+    margin-top: calc(58px + env(safe-area-inset-top, 0px));
+  }
+
+  .sij-page-nav-inner {
+    padding: 4px max(16px, env(safe-area-inset-left, 16px)) 4px max(16px, env(safe-area-inset-right, 16px));
+    min-height: 46px;
+  }
+
+  .sij-crumb-link,
+  .sij-switch-btn {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sij-switch-prev {
+    display: none;
+  }
 }
 
 /* 3. HALAMAN BERANDA (HOME) */
@@ -470,16 +644,557 @@ button:active,
   }
 }
 
+/* Konsistensi Judul & Header Halaman Utama (Materi, Aksara, Kosakata, Mini Games) */
+.shell-page-header,
+.kana-hero-header,
+.vocab-hero-header {
+  margin-bottom: 16px !important;
+}
+
+.shell-page-title,
+.kana-hero-title,
+.vocab-hero-title,
+.kana-title-text,
+.vocab-title-text {
+  font-family: 'Shippori Mincho', 'Noto Serif JP', serif !important;
+  font-size: clamp(1.85rem, 3.1vw, 2.45rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -0.025em !important;
+  color: #2B211E !important;
+  margin: 0 !important;
+}
+
+.shell-page-title,
+.kana-hero-title,
+.vocab-hero-title {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 10px !important;
+}
+
+.shell-page-glyph,
+.kana-title-glyph,
+.vocab-title-glyph {
+  font-family: 'Klee One', 'Shippori Mincho', serif !important;
+  font-size: 0.62em !important;
+  font-weight: 600 !important;
+  color: #B33E2B !important;
+}
+
+.shell-page-subtitle,
+.kana-hero-subtitle,
+.vocab-hero-subtitle {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.94rem !important;
+  font-weight: 500 !important;
+  color: #5C524C !important;
+  margin: 4px 0 0 0 !important;
+  line-height: 1.45 !important;
+}
+
+@media (max-width: 768px) {
+  .shell-container,
+  .kana-page-wrap .shell-container,
+  .vocab-page-wrap .shell-container,
+  #page-materi .shell-container,
+  #page-games .shell-container {
+    padding-top: 16px !important;
+    padding-left: max(16px, env(safe-area-inset-left, 16px)) !important;
+    padding-right: max(16px, env(safe-area-inset-right, 16px)) !important;
+  }
+
+  .shell-page-header,
+  .kana-hero-header,
+  .vocab-hero-header {
+    margin-top: 0 !important;
+    margin-bottom: 14px !important;
+    padding-top: 0 !important;
+  }
+
+  .shell-page-title,
+  .kana-hero-title,
+  .vocab-hero-title,
+  .kana-title-text,
+  .vocab-title-text {
+    font-size: 1.85rem !important;
+    line-height: 1.16 !important;
+  }
+
+  .shell-page-subtitle,
+  .kana-hero-subtitle,
+  .vocab-hero-subtitle {
+    font-size: 0.88rem !important;
+  }
+}
+
 /* 4. MATERI PEMBELAJARAN (KATALOG & PLAYER) */
+#materi-lesson-view .lesson-nav-top {
+  padding: 12px 0 !important;
+  margin-bottom: 10px !important;
+}
+
+#materi-lesson-view .btn-back-catalog {
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+  min-height: 40px !important;
+  border: 1px solid #E5DCD2 !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+#materi-lesson-view .nihongo-stepper-container {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+  overflow: hidden !important;
+}
+
+#materi-lesson-view .nihongo-stepper-scroll {
+  display: flex !important;
+  align-items: flex-start !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  padding: 8px 2px 10px !important;
+  gap: 0 !important;
+  border-bottom: none !important;
+}
+
+#materi-lesson-view .nihongo-stepper-scroll::-webkit-scrollbar {
+  display: none !important;
+}
+
+#materi-lesson-view .nihongo-step-tab-btn {
+  position: relative !important;
+  flex: 1 0 auto !important;
+  min-width: 92px !important;
+  max-width: 148px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 6px !important;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  color: #6B5E55 !important;
+}
+
+#materi-lesson-view .nihongo-step-tab-btn::before,
+#materi-lesson-view .nihongo-step-tab-btn::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 17px !important;
+  height: 2px !important;
+  background: #E5DCD2 !important;
+  z-index: 1 !important;
+}
+
+#materi-lesson-view .nihongo-step-tab-btn::before {
+  left: 0 !important;
+  right: 50% !important;
+}
+
+#materi-lesson-view .nihongo-step-tab-btn::after {
+  left: 50% !important;
+  right: 0 !important;
+}
+
+#materi-lesson-view .nihongo-step-tab-btn:first-child::before,
+#materi-lesson-view .nihongo-step-tab-btn:last-child::after {
+  display: none !important;
+}
+
+#materi-lesson-view .nihongo-step-tab-btn.is-done::before,
+#materi-lesson-view .nihongo-step-tab-btn.is-done::after,
+#materi-lesson-view .nihongo-step-tab-btn.active::before {
+  background: #2E6F51 !important;
+}
+
+#materi-lesson-view .nihongo-step-tab-btn .step-node {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  border: 1.5px solid #D9CEC2 !important;
+  background: #FFFFFF !important;
+  color: #6B5E55 !important;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
+}
+
+#materi-lesson-view .nihongo-step-tab-btn.is-done .step-node {
+  background: #2E6F51 !important;
+  border-color: #2E6F51 !important;
+  color: #FFFFFF !important;
+}
+
+#materi-lesson-view .nihongo-step-tab-btn.active .step-node {
+  background: #B33E2B !important;
+  border-color: #B33E2B !important;
+  color: #FFFFFF !important;
+}
+
+#materi-lesson-view .nihongo-step-tab-btn .step-label {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  color: #6B5E55 !important;
+  text-align: center !important;
+  line-height: 1.25 !important;
+  white-space: normal !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+#materi-lesson-view .nihongo-step-tab-btn.is-done .step-label {
+  color: #2E6F51 !important;
+}
+
+#materi-lesson-view .nihongo-step-tab-btn.active .step-label {
+  color: #B33E2B !important;
+  font-weight: 700 !important;
+}
+
+#materi-lesson-view .step-label-pill {
+  border: none !important;
+  border-bottom: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  color: #8C7D73 !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  margin-bottom: 4px !important;
+}
+
+#materi-lesson-view .step-label-pill::after {
+  display: none !important;
+}
+
+#materi-lesson-view .quiz-score-pill {
+  border-radius: 6px !important;
+  border: 1px solid #E5DCD2 !important;
+  background: #FAF4EE !important;
+  color: #5C524C !important;
+  font-weight: 600 !important;
+  padding: 4px 10px !important;
+}
+
+#materi-lesson-view .quiz-q-badge {
+  border-radius: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  color: #8C7D73 !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+}
+
+#materi-lesson-view .celebrate-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E5DCD2 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  text-align: left !important;
+}
+
+#materi-lesson-view .celebrate-hero-band {
+  background: #FAF4EE !important;
+  padding: 24px 24px 20px !important;
+  border-bottom: 1px solid #EAE0D5 !important;
+  text-align: left !important;
+}
+
+#materi-lesson-view .celebrate-badge-tag {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: #B33E2B !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 6px !important;
+  display: block !important;
+}
+
+#materi-lesson-view .celebrate-title {
+  text-align: left !important;
+  margin: 0 0 4px 0 !important;
+  font-size: 1.5rem !important;
+  line-height: 1.25 !important;
+  color: #2B211E !important;
+}
+
+#materi-lesson-view .celebrate-module-name {
+  color: #5C524C !important;
+  font-weight: 600 !important;
+  font-size: 0.96rem !important;
+  margin: 0 0 10px 0 !important;
+  text-align: left !important;
+}
+
+#materi-lesson-view .celebrate-desc {
+  text-align: left !important;
+  margin: 0 !important;
+  color: #6B5E55 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.55 !important;
+  max-width: 72ch !important;
+}
+
+#materi-lesson-view .celebrate-reward-pill {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  background: #FFFFFF !important;
+  border: none !important;
+  border-bottom: 1px solid #EAE0D5 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#materi-lesson-view .celebrate-reward-item {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+  padding: 14px 20px !important;
+  border: none !important;
+  border-right: 1px solid #EAE0D5 !important;
+}
+
+#materi-lesson-view .celebrate-reward-item:last-child {
+  border-right: none !important;
+}
+
+#materi-lesson-view .celebrate-reward-label {
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  color: #8C7D73 !important;
+  text-transform: uppercase !important;
+}
+
+#materi-lesson-view .celebrate-reward-val {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+}
+
+#materi-lesson-view .celebrate-reward-val.is-matcha,
+#materi-lesson-view .celebrate-reward-val.highlight {
+  color: #2E6F51 !important;
+}
+
+#materi-lesson-view .celebrate-reward-val.is-indigo {
+  color: #2B5B84 !important;
+}
+
+#materi-lesson-view .celebrate-reward-val.is-cinnabar {
+  color: #B33E2B !important;
+}
+
+#materi-lesson-view .celebrate-learned-box {
+  background: #FFFFFF !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 20px 24px !important;
+  margin: 0 !important;
+}
+
+#materi-lesson-view .celebrate-learned-heading {
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #6B5E55 !important;
+  margin-bottom: 14px !important;
+  text-align: left !important;
+}
+
+#materi-lesson-view .celebrate-learned-list {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#materi-lesson-view .celebrate-learned-item {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  padding: 14px !important;
+  border-radius: 10px !important;
+  border: 1px solid #EAE0D5 !important;
+  background: #FAF4EE !important;
+}
+
+#materi-lesson-view .celebrate-learned-num {
+  flex-shrink: 0 !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  background: #B33E2B !important;
+}
+
+#materi-lesson-view .celebrate-learned-item.accent-indigo .celebrate-learned-num {
+  background: #2B5B84 !important;
+}
+
+#materi-lesson-view .celebrate-learned-item.accent-matcha .celebrate-learned-num {
+  background: #2E6F51 !important;
+}
+
+#materi-lesson-view .celebrate-learned-kicker {
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #8C7D73 !important;
+  margin-bottom: 2px !important;
+}
+
+#materi-lesson-view .celebrate-learned-title {
+  font-size: 0.94rem !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  line-height: 1.35 !important;
+  margin-bottom: 6px !important;
+}
+
+#materi-lesson-view .celebrate-learned-points {
+  margin: 0 !important;
+  padding-left: 16px !important;
+  color: #5C524C !important;
+  font-size: 0.84rem !important;
+  line-height: 1.5 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+#materi-lesson-view .celebrate-actions {
+  padding: 0 24px 24px !important;
+}
+
+@media (max-width: 900px) {
+  #materi-lesson-view .celebrate-learned-list {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  #materi-lesson-view .celebrate-hero-band,
+  #materi-lesson-view .celebrate-learned-box {
+    padding: 18px 16px !important;
+  }
+
+  #materi-lesson-view .celebrate-reward-item {
+    padding: 12px 10px !important;
+  }
+
+  #materi-lesson-view .celebrate-actions {
+    padding: 0 16px 20px !important;
+  }
+}
+
+#materi-lesson-view .btn-celebrate-primary,
+#materi-lesson-view .btn-celebrate-secondary {
+  border-radius: 8px !important;
+  min-height: 44px !important;
+}
+
+#materi-lesson-view .section-card-tabs-bar {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  gap: 8px !important;
+  padding-bottom: 4px !important;
+}
+
+#materi-lesson-view .section-card-tabs-bar::-webkit-scrollbar {
+  display: none !important;
+}
+
+#materi-lesson-view .btn-card-tab {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  border-radius: 8px !important;
+  min-height: 38px !important;
+  padding: 6px 12px !important;
+}
+
+#materi-lesson-view .study-card-badge-group {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+
+#materi-lesson-view .study-card-point-pill {
+  border-radius: 6px !important;
+  padding: 3px 8px !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.05em !important;
+}
+
+#materi-lesson-view .study-card-title {
+  width: 100% !important;
+  margin: 0 !important;
+  line-height: 1.35 !important;
+}
+body:has(#sij-page-nav:not([hidden])) #materi-lesson-view .lesson-nav-top {
+  display: none !important;
+}
+
 @media (min-width: 769px) {
   #page-materi .shell-container {
-    max-width: 980px;
+    max-width: 1240px !important;
   }
 
   #materi-lesson-view {
-    max-width: 920px;
-    margin-left: auto;
-    margin-right: auto;
+    max-width: 1240px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #materi-lesson-view .materi-page-container {
+    max-width: 1240px !important;
+    width: 100% !important;
+    padding: 20px 24px 48px !important;
+    box-sizing: border-box !important;
   }
 }
 
@@ -487,6 +1202,43 @@ button:active,
   #page-materi .shell-container,
   #materi-lesson-view {
     padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #materi-lesson-view .materi-page-container {
+    padding-left: max(16px, env(safe-area-inset-left, 16px)) !important;
+    padding-right: max(16px, env(safe-area-inset-right, 16px)) !important;
+  }
+
+  #materi-lesson-view .nihongo-step-bottom-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  #materi-lesson-view .nihongo-step-nav-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  #materi-lesson-view .btn-step-nav-prev,
+  #materi-lesson-view .btn-step-nav-next {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+    justify-content: center !important;
+  }
+
+  #materi-lesson-view .btn-step-nav-prev span,
+  #materi-lesson-view .btn-step-nav-next span {
+    display: block !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
   }
 
   #page-materi .materi-progress-hero-panel {
@@ -596,7 +1348,7 @@ button:active,
 
 @media (min-width: 769px) {
   .kana-page-wrap .kana-shell-container {
-    max-width: 960px !important;
+    max-width: 1240px !important;
   }
 
   .kana-table-unified {
@@ -986,11 +1738,64 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
   }
 }
 
+/* Game Top Bar & Filter Tabs — Seragam di semua Mini Games (tanpa tag pill) */
+#page-games .game-top-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 0 0 12px 0 !important;
+  margin: 0 0 14px 0 !important;
+  border-bottom: 1px solid #E5DCD2 !important;
+}
+
+#page-games .btn-game-back {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 40px !important;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid #DFD7C8 !important;
+  background: #FFFFFF !important;
+  color: #2B211E !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  box-shadow: none !important;
+}
+
+#page-games .game-top-title {
+  font-family: 'Shippori Mincho', serif !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  text-align: right !important;
+}
+
+#page-games .flash-filter-chip {
+  border-radius: 8px !important;
+  min-height: 36px !important;
+}
+
 /* Pasangkan Kata (Duolingo Match-style, Washi & Ink palette) */
 .pm-stage {
   width: 100%;
-  max-width: 720px;
+  max-width: 740px;
   margin: 0 auto;
+}
+
+@media (min-width: 769px) {
+  .pm-stage {
+    background: #FFFFFF;
+    border: 1px solid #E5DCD2;
+    border-radius: 20px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 12px rgba(43, 33, 30, 0.04);
+  }
 }
 
 .pm-top-hud {
@@ -1004,9 +1809,9 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 11px;
-  border-radius: 999px;
-  background: #FFFFFF;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #FAF6F0;
   border: 1px solid #DFD7C8;
   color: #2B211E;
   font-size: 0.84rem;
@@ -1022,22 +1827,22 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
 
 .pm-progress-track {
   flex: 1 1 auto;
-  height: 10px;
-  border-radius: 999px;
+  height: 8px;
+  border-radius: 4px;
   background: #EAE1D5;
   overflow: hidden;
 }
 
 .pm-progress-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: 4px;
   background: #B33E2B;
   transition: width 300ms linear;
 }
 
 .pm-streak-pill {
-  padding: 5px 10px;
-  border-radius: 999px;
+  padding: 6px 10px;
+  border-radius: 8px;
   background: #FAF4E6;
   border: 1px solid #E5D4AA;
   color: #785412;
@@ -1050,12 +1855,12 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
   display: inline-flex;
   align-items: baseline;
   gap: 3px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: #FFFFFF;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #FAF6F0;
   border: 1px solid #DFD7C8;
   color: #2B211E;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 800;
   flex-shrink: 0;
 }
@@ -1071,10 +1876,54 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #5C524C;
+  margin-bottom: 10px;
+}
+
+.pm-status-banner {
+  min-height: 36px;
+  padding: 7px 14px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid #E5DCD2;
+  background: #FAF6F0;
+  color: #5C524C;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #6E6157;
-  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.pm-status-banner.is-ok {
+  background: #E3F2E8;
+  border-color: #7DB894;
+  color: #1A4733;
+  font-weight: 700;
+}
+
+.pm-status-banner.is-err {
+  background: #FEF2F2;
+  border-color: #E5A4A4;
+  color: #991B1B;
+  font-weight: 700;
+}
+
+.pm-col-headers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8A7E75;
 }
 
 .pm-columns {
@@ -1090,51 +1939,67 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
 }
 
 .pm-tile {
-  width: 100%;
-  min-height: 68px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: 1.5px solid #DFD7C8;
-  border-bottom: 4px solid #CFC3B4;
-  background: #FFFFFF;
-  color: #2B211E;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  cursor: pointer;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-user-select: none;
-  transition: transform 90ms ease, border-color 120ms ease, background-color 120ms ease, opacity 160ms ease;
+  width: 100% !important;
+  min-height: 68px !important;
+  padding: 12px 14px !important;
+  border-radius: 14px !important;
+  border: 1.5px solid #DFD7C8 !important;
+  border-bottom: 4px solid #CFC3B4 !important;
+  background: #FFFFFF !important;
+  color: #2B211E !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  touch-action: manipulation !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  transition: transform 90ms ease, border-color 120ms ease, background-color 120ms ease, opacity 160ms ease !important;
 }
 
 .pm-tile:active:not(:disabled) {
-  transform: translateY(2px);
-  border-bottom-width: 2px;
+  transform: translateY(2px) !important;
+  border-bottom-width: 2px !important;
 }
 
 .pm-tile.is-selected {
-  border-color: #B33E2B;
-  border-bottom-color: #8F2E1E;
-  background: #FAF0EE;
-  color: #8F2E1E;
+  border-color: #B33E2B !important;
+  border-bottom: 4px solid #8F2E1E !important;
+  background: #FAF0EE !important;
+  color: #8F2E1E !important;
 }
 
 .pm-tile.is-matched {
-  border-color: #A7CEB5;
-  border-bottom-color: #8EBB9E;
-  background: #EDF5EF;
-  color: #1E422C;
-  opacity: 0.45;
-  cursor: default;
+  position: relative !important;
+  border-color: #4F9A6E !important;
+  border-bottom: 2px solid #4F9A6E !important;
+  background: #E3F2E8 !important;
+  color: #1A4733 !important;
+  opacity: 0.88 !important;
+  cursor: default !important;
+}
+
+.pm-tile.is-matched::after {
+  content: "✓" !important;
+  position: absolute !important;
+  top: 6px !important;
+  right: 8px !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  color: #2E6F51 !important;
 }
 
 .pm-tile.is-wrong {
-  border-color: #DC2626;
-  border-bottom-color: #991B1B;
-  background: #FEF2F2;
-  color: #991B1B;
+  border-color: #DC2626 !important;
+  border-bottom: 4px solid #991B1B !important;
+  background: #FEF2F2 !important;
+  color: #991B1B !important;
+}
+
+.pm-tile-jp,
+.pm-tile-mean {
+  pointer-events: none;
 }
 
 .pm-tile-jp {
@@ -1160,7 +2025,12 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
     padding: 10px 8px;
   }
 
-  .pm-tile-jp {
+  .pm-tile-jp,
+.pm-tile-mean {
+  pointer-events: none;
+}
+
+.pm-tile-jp {
     font-size: 1.22rem;
   }
 
@@ -1411,6 +2281,90 @@ body[data-page="guru"] .modal-content-card {
     padding: 18px 16px !important;
     border-radius: 14px !important;
   }
+}
+
+body[data-page="guru"] .badge-master-guru {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 0 0 6px !important;
+  color: #6B5E55 !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  box-shadow: none !important;
+}
+
+body[data-page="guru"] .guru-tab-btn .tab-badge {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 2px !important;
+  color: #8C7D73 !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+body[data-page="guru"] .guru-tab-btn.active .tab-badge {
+  color: #B33E2B !important;
+}
+
+body[data-page="guru"] .admin-games-selector {
+  gap: 8px !important;
+}
+
+body[data-page="guru"] .admin-game-chip {
+  border-radius: 8px !important;
+  border: 1px solid #E5DCD2 !important;
+  background: #FFFFFF !important;
+  color: #5C524C !important;
+  font-weight: 600 !important;
+  padding: 8px 14px !important;
+  box-shadow: none !important;
+}
+
+body[data-page="guru"] .admin-game-chip:hover:not(.active) {
+  border-color: #C7B9AC !important;
+  color: #2B211E !important;
+  background: #FAF4EE !important;
+}
+
+body[data-page="guru"] .admin-game-chip.active {
+  background: #B33E2B !important;
+  border-color: #B33E2B !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+body[data-page="guru"] .admin-submodes-list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+body[data-page="guru"] .admin-submode-badge {
+  border-radius: 8px !important;
+  border: 1px solid #E5DCD2 !important;
+  background: #FAF4EE !important;
+  color: #2B211E !important;
+  padding: 8px 12px !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+body[data-page="guru"] .admin-submode-badge.is-inactive {
+  opacity: 0.72 !important;
+  background: #F4EFE9 !important;
+}
+
+body[data-page="guru"] .btn-preset,
+body[data-page="guru"] .btn-guru-primary,
+body[data-page="guru"] .btn-table-delete {
+  border-radius: 8px !important;
 }
 
 /* 9. MODAL UMUM SISWA */

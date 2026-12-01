@@ -7,6 +7,7 @@
 
   <div id="app">
     @include('partials.header', ['currentPage' => $currentPage ?? 'home'])
+    @include('partials.page-nav', ['currentPage' => $currentPage ?? 'home', 'kanaType' => $kanaType ?? null])
 
     @yield('content')
 
@@ -41,8 +42,8 @@
   </script>
 
   <script src="{{ asset('js/data.js') }}?v=30" defer></script>
-  <script src="{{ asset('js/app.js') }}?v=32" defer></script>
-  <script src="{{ asset('js/materi.js') }}?v=32" defer></script>
+  <script src="{{ asset('js/app.js') }}?v=40" defer></script>
+  <script src="{{ asset('js/materi.js') }}?v=37" defer></script>
   <script src="{{ asset('js/auth.js') }}?v=30" defer></script>
   @stack('scripts')
   <script>
@@ -94,6 +95,20 @@
 
       // Store active page for sessionStorage compat
       try { sessionStorage.setItem('sijapanese_active_page', page); } catch(e) {}
+
+      // Top route progress feedback on internal link navigation
+      var progressBar = document.getElementById('sij-route-progress');
+      if (progressBar) {
+        document.addEventListener('click', function(ev) {
+          var anchor = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+          if (!anchor) return;
+          var href = anchor.getAttribute('href') || '';
+          if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0 || anchor.target === '_blank') return;
+          if (anchor.origin && anchor.origin === window.location.origin) {
+            progressBar.classList.add('is-active');
+          }
+        });
+      }
     });
   </script>
 </body>

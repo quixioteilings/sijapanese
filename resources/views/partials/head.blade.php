@@ -3,6 +3,8 @@
 <meta name="theme-color" content="#FAF4EE" />
 <meta name="description" content="SIJapanese - Platform Edukasi Bahasa Jepang Interaktif untuk Menguasai Hiragana, Katakana, Kosakata, dan Sky Atk Defense." />
 <title>@yield('title', 'SIJapanese - Belajar Bahasa Jepang Interaktif')</title>
+<link rel="icon" type="image/jpeg" href="{{ asset('img/logo-sijapanese.jpg') }}" />
+<link rel="apple-touch-icon" href="{{ asset('img/logo-sijapanese.jpg') }}" />
 <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
 <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
 <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
@@ -12,7 +14,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Shippori+Mincho:wght@500;700&family=Klee+One:wght@400;600&display=swap" /></noscript>
 <link rel="preload" href="{{ asset('css/bundle.min.css') }}?v=6" as="style" />
 <link rel="stylesheet" href="{{ asset('css/bundle.min.css') }}?v=6" />
-<link rel="stylesheet" href="{{ asset('css/responsive-webview.css') }}?v=36" />
+<link rel="stylesheet" href="{{ asset('css/responsive-webview.css') }}?v=62" />
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <style>
   .sij-modal-backdrop, .sij-loading-overlay {

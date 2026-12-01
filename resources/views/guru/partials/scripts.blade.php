@@ -1283,13 +1283,17 @@
       const startIdx = (adminSoalPage - 1) * adminSoalPageSize;
       const paged = filtered.slice(startIdx, startIdx + adminSoalPageSize);
 
+      const cleanGameTitle = currentAdminGame === 'memory-match'
+        ? 'Pasangkan Kata'
+        : String(g.title || '').replace(/\s*\([^)]*\)\s*/g, '').trim();
+
       container.innerHTML = `
         <!-- CARD 1: PENGATURAN DURASI / WAKTU PERMAINAN -->
         <div class="admin-settings-card">
           <div class="admin-card-head">
             <div>
               <h4>
-                <span>Pengaturan Waktu &amp; Kecepatan (${g.title})</span>
+                <span>Pengaturan Waktu &amp; Kecepatan &middot; ${cleanGameTitle}</span>
               </h4>
             </div>
             <button type="button" class="btn-guru-primary" onclick="saveAdminGameDuration()">
@@ -1353,12 +1357,6 @@
               <button type="button" class="btn-preset" onclick="loadAdminPreset('vocab-hiragana')" title="Muat 25 Kosakata Hiragana Standar (kasa, neko, dll)">+ Kosakata Hiragana</button>
               <button type="button" class="btn-preset" onclick="loadAdminPreset('vocab-katakana')" title="Muat 18 Kosakata Katakana Standar (pan, terebi, dll)">+ Kosakata Katakana</button>
               <button type="button" class="btn-preset" onclick="loadAdminPreset('kanji-n5')" title="Muat 87 Kanji N5 Dasar Lengkap">+ Paket Kanji N5</button>
-              <button type="button" class="btn-guru-primary" onclick="openAddGameQuestionModal()">
-                <span>+ Tambah Soal Kosakata</span>
-              </button>
-              <button type="button" class="btn-table-delete" onclick="resetAdminGameDefault()">
-                <span>Reset Database</span>
-              </button>
             </div>
           </div>
 

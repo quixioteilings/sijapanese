@@ -735,7 +735,9 @@ async function navigateToPage(page, targetUrl = null, fromPopState = false) {
   }
 
   // Immediate UI feedback on navigation tabs (0ms latency visual cue)
-  const activeNavPage = (page === 'monster') ? 'games' : page;
+  const activeNavPage = (page === 'monster')
+    ? 'games'
+    : (page === 'hiragana' || page === 'katakana' ? 'aksara' : page);
   document.querySelectorAll('.nav-btn').forEach(b => {
     const isTarget = (b.dataset.page === activeNavPage);
     b.classList.toggle('active', isTarget);
@@ -828,6 +830,15 @@ async function navigateToPage(page, targetUrl = null, fromPopState = false) {
     siteFooter.style.display = (page === 'home') ? '' : 'none';
   }
 
+  // Sync subpage breadcrumb navigation bar (never show on landing page)
+  if (typeof syncPageNav === 'function') {
+    syncPageNav(page);
+  }
+  const routeProg = document.getElementById('sij-route-progress');
+  if (routeProg) {
+    routeProg.classList.remove('is-active');
+  }
+
   // History pushState
   if (!fromPopState && window.history && window.history.pushState) {
     const currentPath = window.location.pathname;
@@ -857,6 +868,42 @@ async function navigateToPage(page, targetUrl = null, fromPopState = false) {
     renderCharGrid('katakana');
   }
 }
+
+function syncPageNav(page, customTrailHtml = null) {
+  const nav = document.getElementById('sij-page-nav');
+  if (!nav) return;
+
+  if (!page || page === 'home') {
+    nav.hidden = true;
+    return;
+  }
+
+  nav.hidden = false;
+  const trail = document.getElementById('sij-crumb-trail');
+  if (!trail) return;
+
+  if (customTrailHtml) {
+    trail.innerHTML = customTrailHtml;
+    return;
+  }
+
+  if (page === 'hiragana' || page === 'katakana') {
+    const label = page === 'katakana' ? 'Katakana' : 'Hiragana';
+    trail.innerHTML = `<a href="/aksara" class="sij-crumb-link" onclick="if(typeof showPage==='function'){event.preventDefault();showPage('aksara');}">Aksara</a> <span class="sij-crumb-sep" aria-hidden="true">/</span> <span class="sij-crumb-current" aria-current="page">${label}</span>`;
+    return;
+  }
+
+  const labelMap = {
+    materi: 'Materi',
+    aksara: 'Aksara',
+    vocabulary: 'Kosakata',
+    games: 'Game',
+    monster: 'Game'
+  };
+  const label = labelMap[page] || 'Halaman';
+  trail.innerHTML = `<span class="sij-crumb-current" aria-current="page">${label}</span>`;
+}
+window.syncPageNav = syncPageNav;
 
 function showPage(page, fromPopState = false) {
   return navigateToPage(page, null, fromPopState);
@@ -4023,6 +4070,7 @@ function showGameMenu() {
   unlockGameViewport();
   clearInterval(gameTimer);
   stopBlastGame();
+  if (typeof syncPageNav === 'function') syncPageNav('games');
   if (typeof stopSushiConveyor === 'function') stopSushiConveyor();
   const pageGames = document.getElementById('page-games');
   if (pageGames) pageGames.classList.remove('is-in-game');
@@ -4071,6 +4119,7 @@ window.filterGameCards = filterGameCards;
 function startGame(type) {
   clearInterval(gameTimer);
   stopBlastGame();
+  if (typeof syncPageNav === 'function') syncPageNav('home');
   if (typeof stopSushiConveyor === 'function') stopSushiConveyor();
   const pageGames = document.getElementById('page-games');
   if (pageGames) pageGames.classList.add('is-in-game');
@@ -4854,16 +4903,29 @@ function startPairMatchGame(mode = null) {
 
 function dealPairMatchRound() {
   const pool = sushiState.pool || [];
-  const count = Math.min(5, pool.length);
   const picked = [];
-  for (let i = 0; i < count; i++) {
+  const usedChars = new Set();
+  const usedMeans = new Set();
+  const maxTry = pool.length;
+
+  for (let i = 0; i < maxTry && picked.length < 5; i++) {
     const idx = (pairMatchState.poolOffset + i) % pool.length;
-    picked.push(pool[idx]);
+    const item = pool[idx];
+    if (!item || !item.char || !item.mean) continue;
+    const cKey = String(item.char).trim();
+    const mKey = String(item.mean).trim().toLowerCase();
+    if (usedChars.has(cKey) || usedMeans.has(mKey)) continue;
+    usedChars.add(cKey);
+    usedMeans.add(mKey);
+    picked.push(item);
   }
-  pairMatchState.poolOffset = (pairMatchState.poolOffset + count) % pool.length;
-  if (pairMatchState.poolOffset === 0 && pool.length > count) {
+
+  pairMatchState.poolOffset = (pairMatchState.poolOffset + picked.length) % Math.max(pool.length, 1);
+  if (pairMatchState.poolOffset === 0 && pool.length > 5) {
     sushiState.pool = shuffle(pool);
   }
+
+  const count = picked.length;
 
   const leftCards = shuffle(picked.map((item, idx) => ({
     pairId: idx,
@@ -4973,7 +5035,16 @@ function renderPairMatchScreen() {
       <div class="pm-round-meta">
         <span>Ronde ${pairMatchState.round}</span>
         <span>&middot;</span>
-        <span id="pm-round-progress">${pairMatchState.matchedPairsInRound} / ${pairMatchState.totalPairsInRound} pasangan</span>
+        <span id="pm-round-progress">Cocokkan ${pairMatchState.matchedPairsInRound} / ${pairMatchState.totalPairsInRound} pasangan</span>
+      </div>
+
+      <div class="pm-status-banner" id="pm-status-banner" aria-live="polite">
+        Pilih 1 kata Jepang lalu pasangkan dengan artinya
+      </div>
+
+      <div class="pm-col-headers" aria-hidden="true">
+        <span>Bahasa Jepang</span>
+        <span>Arti</span>
       </div>
 
       <div class="pm-columns">
@@ -5006,7 +5077,7 @@ function updatePairMatchHud() {
   if (fillEl) fillEl.style.width = `${pct}%`;
   if (streakEl) streakEl.textContent = `${sushiState.streak}x`;
   if (scoreEl) scoreEl.textContent = sushiState.score;
-  if (progEl) progEl.textContent = `${pairMatchState.matchedPairsInRound} / ${pairMatchState.totalPairsInRound} pasangan`;
+  if (progEl) progEl.textContent = `Cocokkan ${pairMatchState.matchedPairsInRound} / ${pairMatchState.totalPairsInRound} pasangan`;
 }
 
 function onPairMatchTileClick(side, idx) {
@@ -5016,8 +5087,9 @@ function onPairMatchTileClick(side, idx) {
   if (!card || card.matched) return;
 
   const el = document.getElementById(`pm-${side}-${idx}`);
+  if (el) el.classList.remove('is-wrong');
   if (side === 'jp' && typeof speakJapanese === 'function') {
-    speakJapanese(card.char);
+    try { speakJapanese(card.char); } catch (e) {}
   }
 
   if (pairMatchState.selectedSide === side && pairMatchState.selectedIdx === idx) {
@@ -5054,8 +5126,9 @@ function onPairMatchTileClick(side, idx) {
     sushiState.served++;
     sushiState.streak++;
     if (sushiState.streak > sushiState.maxStreak) sushiState.maxStreak = sushiState.streak;
-    sushiState.score += 15 + Math.min(sushiState.streak * 3, 15);
-    gameState.score = (gameState.score || 0) + 15;
+    const gained = 15 + Math.min(sushiState.streak * 3, 15);
+    sushiState.score += gained;
+    if (typeof state !== 'undefined') state.score = (state.score || 0) + 15;
     if (typeof updateScoreDisplay === 'function') updateScoreDisplay();
     if (typeof saveState === 'function') saveState();
     if (typeof playSound === 'function') playSound('correct');
@@ -5070,21 +5143,29 @@ function onPairMatchTileClick(side, idx) {
       el.classList.add('is-matched');
       el.disabled = true;
     }
+    const statusEl = document.getElementById('pm-status-banner');
+    if (statusEl) {
+      statusEl.className = 'pm-status-banner is-ok';
+      statusEl.textContent = `Cocok! ${card.char} = ${card.mean} (+${gained} poin)`;
+    }
     updatePairMatchHud();
 
     if (pairMatchState.matchedPairsInRound >= pairMatchState.totalPairsInRound) {
       pairMatchState.locked = true;
       sushiState.score += 20;
+      if (statusEl) {
+        statusEl.className = 'pm-status-banner is-ok';
+        statusEl.textContent = `Ronde ${pairMatchState.round} tuntas! Bonus +20 poin`;
+      }
       updatePairMatchHud();
       setTimeout(() => {
         if (!sushiState.running) return;
         pairMatchState.round++;
         dealPairMatchRound();
         renderPairMatchScreen();
-      }, 360);
+      }, 450);
     }
   } else {
-    pairMatchState.locked = true;
     sushiState.wrongCount++;
     sushiState.streak = 0;
     if (typeof playSound === 'function') playSound('wrong');
@@ -5093,13 +5174,17 @@ function onPairMatchTileClick(side, idx) {
       firstEl.classList.add('is-wrong');
     }
     if (el) el.classList.add('is-wrong');
+    const statusEl = document.getElementById('pm-status-banner');
+    if (statusEl) {
+      statusEl.className = 'pm-status-banner is-err';
+      statusEl.textContent = 'Belum cocok, coba pasangan lain';
+    }
     updatePairMatchHud();
 
     setTimeout(() => {
       if (firstEl) firstEl.classList.remove('is-wrong');
       if (el) el.classList.remove('is-wrong');
-      pairMatchState.locked = false;
-    }, 320);
+    }, 280);
   }
 }
 
@@ -5212,7 +5297,7 @@ function startSushiConveyorImpl(mode = null) {
   document.body.scrollTop = 0;
 
   const title = document.getElementById('game-page-title');
-  if (title) title.innerHTML = 'Karakuri Kotodama <span class="sub-title">Mode</span>';
+  if (title) title.innerHTML = 'Pasangkan Kata <span class="sub-title">Mode</span>';
 
   if (mode) sushiState.mode = mode;
   else if (!sushiState.mode) sushiState.mode = 'all';
@@ -5559,7 +5644,7 @@ function renderSushiScreen() {
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
         <span>Kembali ke Menu Game</span>
       </button>
-      <span class="game-top-title">Karakuri Kotodama</span>
+      <span class="game-top-title">Pasangkan Kata</span>
     </div>
   `;
 
@@ -5668,7 +5753,7 @@ function endSushiConveyor() {
       },
       body: JSON.stringify({
         lesson_id: 996,
-        exercise_title: 'Mini Game: Karakuri Kotodama (' + modeLabel + ')',
+        exercise_title: 'Mini Game: Pasangkan Kata (' + modeLabel + ')',
         exercise_type: 'minigame',
         total_questions: Math.max(totalAttempts, served, 1),
         correct_count: served,
@@ -5688,7 +5773,7 @@ function endSushiConveyor() {
       user_name: activeUser.name || 'Siswa',
       user_avatar: activeUser.avatar || 'img/avatar_anggata.svg',
       lesson_id: 996,
-      exercise_title: 'Mini Game: Karakuri Kotodama (' + modeLabel + ')',
+      exercise_title: 'Mini Game: Pasangkan Kata (' + modeLabel + ')',
       exercise_type: 'minigame',
       total_questions: Math.max(totalAttempts, served, 1),
       correct_count: served,
@@ -5703,7 +5788,7 @@ function endSushiConveyor() {
 
   // 3. Update evaluasi siswa global jika ada
   if (typeof window.recordStudentEvaluation === 'function') {
-    window.recordStudentEvaluation(accuracyPct, 996, 'Mini Game: Karakuri Kotodama (' + modeLabel + ')');
+    window.recordStudentEvaluation(accuracyPct, 996, 'Mini Game: Pasangkan Kata (' + modeLabel + ')');
   }
   let stars = 1;
   let titleMsg = 'Tantangan Selesai';
@@ -5740,7 +5825,7 @@ function endSushiConveyor() {
         </svg>
       </div>
       <h2 style="font-size:1.4rem; font-weight:900; margin-bottom:4px; color:var(--text);">${titleMsg}</h2>
-      <p style="color:var(--text-soft); font-size:0.9rem; margin-bottom:14px;">Sesi pemecahan sandi aksara pada lintasan Karakuri Kotodama tuntas. Kerja bagus!</p>
+      <p style="color:var(--text-soft); font-size:0.9rem; margin-bottom:14px;">Sesi latihan Pasangkan Kata tuntas. Kerja bagus!</p>
 
       <div class="sushi-stars-row" style="display:flex; justify-content:center; gap:6px; margin-bottom:14px;">
         ${Array.from({ length: 3 }).map((_, i) => `
