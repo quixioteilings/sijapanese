@@ -2,7 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#F8F4EC" />
   <title>Masuk Portal Siswa &amp; Guru - SIJapanese</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,16 +48,22 @@
       margin: 0;
       padding: 0;
     }
+    html {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
+    }
     h1, h2, .login-title, .register-title, .brand-text { font-family: 'Shippori Mincho', 'Noto Serif JP', serif; }
     h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500;
       background: radial-gradient(circle at 10% 20%, #FAF1EE 0%, #F5EFE6 50%, #F8F4EC 100%);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
       color: var(--text);
     }
     .login-container {
@@ -264,9 +271,18 @@
       text-decoration: underline;
     }
 
+    @media (max-width: 768px) {
+      .form-group input {
+        font-size: 16px;
+      }
+      button, a {
+        touch-action: manipulation;
+      }
+    }
+
     @media (max-width: 480px) {
       body {
-        padding: 16px 12px;
+        padding: max(16px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
       }
       .login-card {
         padding: 1.8rem 1.3rem;
@@ -276,12 +292,13 @@
         font-size: 1.45rem;
       }
       .form-group input {
-        font-size: 0.92rem;
+        font-size: 16px;
         padding: 0.8rem 0.9rem;
       }
       .btn-submit-login {
         padding: 0.85rem;
         font-size: 0.95rem;
+        min-height: 46px;
       }
     }
   </style>

@@ -1,5 +1,6 @@
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+<meta name="theme-color" content="#FAF4EE" />
 <meta name="description" content="SIJapanese - Platform Edukasi Bahasa Jepang Interaktif untuk Menguasai Hiragana, Katakana, Kosakata, dan Sky Atk Defense." />
 <title>@yield('title', 'SIJapanese - Belajar Bahasa Jepang Interaktif')</title>
 <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
@@ -11,6 +12,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Shippori+Mincho:wght@500;700&family=Klee+One:wght@400;600&display=swap" /></noscript>
 <link rel="preload" href="{{ asset('css/bundle.min.css') }}?v=6" as="style" />
 <link rel="stylesheet" href="{{ asset('css/bundle.min.css') }}?v=6" />
+<link rel="stylesheet" href="{{ asset('css/responsive-webview.css') }}?v=21" />
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <style>
   .sij-modal-backdrop, .sij-loading-overlay {

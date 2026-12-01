@@ -2,7 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#FAF4EE" />
   <meta name="csrf-token" content="{{ csrf_token() }}" />
   <title>Dashboard Guru - SIJapanese</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,6 +13,7 @@
   <link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=20261119_v21_irodori_pages" />
   <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=20261119_v21_irodori_pages" />
   <link rel="stylesheet" href="{{ asset('css/guru.css') }}?v=20261126_v2" />
+  <link rel="stylesheet" href="{{ asset('css/responsive-webview.css') }}?v=21" />
 </head>
 <body data-page="guru">
 
