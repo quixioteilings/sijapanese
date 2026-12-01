@@ -677,8 +677,9 @@ body:has(#sij-page-nav:not([hidden])) .page {
 .kana-title-glyph,
 .vocab-title-glyph {
   font-family: 'Klee One', 'Shippori Mincho', serif !important;
-  font-size: 0.62em !important;
+  font-size: clamp(1.15rem, 1.9vw, 1.5rem) !important;
   font-weight: 600 !important;
+  line-height: 1 !important;
   color: #B33E2B !important;
 }
 
@@ -1704,9 +1705,74 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
 }
 
 /* 7. MINI GAMES & SKY ATK DEFENSE */
-#page-games .game-card,
-#page-games .game-card h2 {
+#page-games .game-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E5DCD2 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
   color: #2B211E !important;
+  transition: border-color 150ms ease, background-color 150ms ease !important;
+}
+
+#page-games .game-card h2 {
+  font-family: 'Shippori Mincho', 'Noto Serif JP', serif !important;
+  font-size: 1.22rem !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  letter-spacing: -0.015em !important;
+}
+
+#page-games .game-card p {
+  color: #5C524C !important;
+  font-size: 0.88rem !important;
+  line-height: 1.48 !important;
+}
+
+#page-games .game-watermark-kanji {
+  color: rgba(43, 33, 30, 0.04) !important;
+}
+
+#page-games .game-icon-wrap {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 10px !important;
+  background: #FAF4EE !important;
+  border: 1px solid #EAE0D5 !important;
+  box-shadow: none !important;
+  color: #B33E2B !important;
+}
+
+#page-games .game-card-defense .game-icon-wrap,
+#page-games .game-card-builder .game-icon-wrap {
+  color: #2B5B84 !important;
+}
+
+#page-games .game-card-flash .game-icon-wrap {
+  color: #2E6F51 !important;
+}
+
+#page-games .game-card-speed .game-icon-wrap {
+  color: #9A6B2F !important;
+}
+
+#page-games .game-card .game-badge-tag,
+#page-games .game-badge-tag {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: #8C7D73 !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+}
+
+#page-games .game-card-action {
+  border-top: 1px solid #EAE0D5 !important;
+  color: #B33E2B !important;
+  font-weight: 700 !important;
 }
 
 @media (hover: hover) and (pointer: fine) {

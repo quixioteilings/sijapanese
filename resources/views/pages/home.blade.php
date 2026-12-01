@@ -99,7 +99,7 @@
                 <span class="act-pill-tag">Kurikulum</span>
               </div>
               <div class="act-card-body">
-                <h3 class="act-card-title">Mulai Belajar</h3>
+                <h2 class="act-card-title">Mulai Belajar</h2>
                 <p class="act-card-desc">19 Modul Terstruktur &amp; Budaya</p>
               </div>
               <div class="act-card-footer">
@@ -114,7 +114,7 @@
                 <span class="act-pill-tag tag-gold">Interaktif</span>
               </div>
               <div class="act-card-body">
-                <h3 class="act-card-title">Mini Games</h3>
+                <h2 class="act-card-title">Mini Games</h2>
                 <p class="act-card-desc">Tantangan Refleks &amp; Kuis</p>
               </div>
               <div class="act-card-footer">
