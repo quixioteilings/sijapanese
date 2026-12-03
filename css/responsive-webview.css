@@ -3063,3 +3063,232 @@ sakuga-radio.lesson-quiz-sakuga::part(dot) {
   border-color: #B33E2B;
   color: #FFFFFF;
 }
+
+/* 12. SKY ATK DEFENSE BATTLE ARENA & GAME-LOCKED FIX */
+body.game-locked .sij-page-nav,
+body.game-locked #page-monster .shell-page-header {
+  display: none !important;
+}
+@media (max-width: 900px) {
+  body.game-locked .site-header,
+  body.game-locked .sij-navbar,
+  body.game-locked .sij-bottom-nav,
+  body.game-locked .mobile-bottom-nav {
+    display: none !important;
+  }
+  body.game-locked #page-monster .shell-container,
+  body.game-locked #page-monster .monster-arena-wrapper {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  body.game-locked #ms-battle {
+    background: #191412 !important;
+  }
+  body.game-locked #ms-battle .ms-hud {
+    background: #231C19 !important;
+    border-bottom: 1px solid #3A302B !important;
+  }
+  body.game-locked #ms-battle .ms-controls {
+    background: #231C19 !important;
+    border-top: 1px solid #3A302B !important;
+    padding: 8px 12px max(10px, env(safe-area-inset-bottom, 10px)) !important;
+  }
+  body.game-locked #ms-battle .ms-input-bar {
+    background: #FAF7F2 !important;
+    border-color: #E5DCD2 !important;
+  }
+}
+
+#page-monster #ms-battle {
+  max-width: 920px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #3A302B;
+  background: #191412;
+  box-shadow: 0 12px 28px rgba(43, 33, 30, 0.22);
+}
+#page-monster #ms-battle .ms-hud {
+  background: #231C19;
+  border-bottom: 1px solid #3A302B;
+  color: #FAF6F0;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px 14px !important;
+  padding: 10px 14px !important;
+}
+#page-monster #ms-battle .ms-hud-lives {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+#page-monster #ms-battle .svg-heart {
+  width: 22px !important;
+  height: 22px !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+#page-monster #ms-battle .ms-hud-info {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+#page-monster #ms-battle .ms-hud-item {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 5px !important;
+  font-size: 0.85rem !important;
+}
+#page-monster #ms-battle .ms-hud-item .label {
+  color: #D5C9BC !important;
+  font-weight: 600 !important;
+}
+#page-monster #ms-battle .ms-hud-item strong {
+  color: #FAF6F0 !important;
+}
+#page-monster #ms-battle .btn-pause {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+}
+#page-monster #ms-battle .btn-pause svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: currentColor !important;
+}
+@media (max-width: 900px) {
+  body.game-locked #ms-battle .ms-hud {
+    padding: 8px 10px !important;
+    gap: 6px 10px !important;
+  }
+  body.game-locked #ms-battle .ms-arena {
+    height: auto !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+  }
+  #page-monster #ms-battle .svg-heart {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  #page-monster #ms-battle .ms-hud-info {
+    gap: 10px !important;
+    font-size: 0.78rem !important;
+  }
+}
+#page-monster #ms-battle .ms-hud .btn-game-back {
+  background: #332925 !important;
+  border: 1px solid #4A3E38 !important;
+  color: #FAF6F0 !important;
+  border-radius: 999px !important;
+}
+#page-monster #ms-battle .ms-hud .btn-pause {
+  background: #332925;
+  border: 1px solid #4A3E38;
+  color: #FAF6F0;
+}
+#page-monster #ms-battle .ms-arena {
+  height: 430px;
+  background: linear-gradient(180deg, #231C19 0%, #191412 100%);
+}
+#page-monster #ms-battle .ms-wave-banner {
+  background: #2B211E;
+  border: 2px solid #C98A2C;
+  color: #FAF6F0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+#page-monster #ms-battle .ms-controls {
+  background: #231C19;
+  border-top: 1px solid #3A302B;
+  padding: 12px 16px;
+}
+#page-monster #ms-battle .ms-input-bar {
+  background: #FAF7F2;
+  border: 1.5px solid #E5DCD2;
+  border-radius: 12px;
+}
+#page-monster #ms-battle .ms-input-bar:focus-within {
+  border-color: #B33E2B;
+  background: #FFFFFF;
+}
+#page-monster #ms-battle .ms-input-field {
+  color: #2B211E;
+}
+#page-monster #ms-battle .ms-input-field::placeholder {
+  color: #8C7F75;
+}
+#page-monster #ms-gameover-modal .ms-gameover-card {
+  background: #FFFFFF;
+  border: 1px solid #E5DCD2;
+  border-radius: 18px;
+}
+#page-monster #ms-gameover-modal .btn-primary {
+  background: #B33E2B;
+  border-color: #9A3F31;
+  color: #FFFFFF;
+}
+
+/* Kana Blast Pause Overlay & Modal Z-Index above game-locked arena */
+.custom-confirm-overlay {
+  z-index: 200000 !important;
+}
+.blast-pause-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(25, 20, 18, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.blast-pause-overlay[hidden] {
+  display: none !important;
+}
+.blast-pause-card {
+  background: #FFFFFF;
+  border: 1px solid #E5DCD2;
+  border-radius: 16px;
+  padding: 22px 24px;
+  text-align: center;
+  max-width: 300px;
+  width: 100%;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+.blast-pause-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #2B211E;
+  margin-bottom: 6px;
+}
+.blast-pause-sub {
+  font-size: 0.86rem;
+  color: #6B5E55;
+  margin-bottom: 16px;
+  line-height: 1.45;
+}
+.blast-pause-resume-btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid #9A3F31;
+  background: #B33E2B;
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}

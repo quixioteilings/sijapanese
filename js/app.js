@@ -7293,11 +7293,32 @@ function toggleBlastPause() {
   if (!blastState.running) return;
   blastState.paused = !blastState.paused;
 
-  const icon = document.getElementById('blast-pause-icon');
-  if (icon) {
-    icon.innerHTML = blastState.paused
-      ? '<polygon points="5 3 19 12 5 21 5 3"/>'
-      : '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+  const pauseBtn = document.getElementById('blast-pause-btn');
+  if (pauseBtn) {
+    pauseBtn.innerHTML = blastState.paused
+      ? '<svg viewBox="0 0 24 24" class="svg-icon-mini" id="blast-pause-icon"><polygon points="5 3 19 12 5 21 5 3"/></svg>'
+      : '<svg viewBox="0 0 24 24" class="svg-icon-mini" id="blast-pause-icon"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+  }
+
+  let pauseOverlay = document.getElementById('blast-pause-overlay');
+  const arena = document.getElementById('blast-arena');
+  if (blastState.paused && arena) {
+    if (!pauseOverlay) {
+      pauseOverlay = document.createElement('div');
+      pauseOverlay.id = 'blast-pause-overlay';
+      pauseOverlay.className = 'blast-pause-overlay';
+      pauseOverlay.innerHTML = `
+        <div class="blast-pause-card">
+          <div class="blast-pause-title">Permainan Dijeda</div>
+          <p class="blast-pause-sub">Klik lanjutkan untuk meneruskan tembakan aksara.</p>
+          <button type="button" class="blast-pause-resume-btn" onclick="toggleBlastPause()">Lanjutkan Main</button>
+        </div>
+      `;
+      arena.appendChild(pauseOverlay);
+    }
+    pauseOverlay.hidden = false;
+  } else if (pauseOverlay) {
+    pauseOverlay.hidden = true;
   }
 
   showToast(blastState.paused ? 'Game Dijeda' : 'Game Dilanjutkan', 'info');
