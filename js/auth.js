@@ -194,20 +194,11 @@ function renderUserWidget() {
   const isGuru = currentUser.role === 'guru';
   const firstName = currentUser.name ? currentUser.name.split(' ')[0] : 'User';
   const avatarPath = currentUser.avatar || '/img/avatar_default.svg';
-  const avgScore = getStudentAverageScore();
   const guruUrl = resolveAuthUrl('guru');
   const roleLabel = isGuru ? 'Guru Pengajar' : 'Siswa';
 
   container.innerHTML = `
     <div class="nav-auth-wrap">
-      ${isGuru ? '' : `
-        <!-- Skor Akademik Siswa (Skala 0-100, KKM 70) -->
-        <div class="academic-score-badge" title="Rata-rata Nilai Evaluasi Akademik (Skala 0 - 100, KKM: 70)">
-          <span class="nav-score-label">Rata-rata</span>
-          <span class="nav-score-val">${avgScore}</span>
-        </div>
-      `}
-
       <!-- Bubble Profil + Dropdown Menu -->
       <div class="nav-profile-dropdown-wrap" id="nav-profile-dropdown-wrap">
         <button type="button" id="nav-profile-bubble-btn" class="nav-profile-circle-btn ${isGuru ? 'is-guru' : ''}" onclick="toggleProfileDropdown(event)" aria-expanded="false" aria-haspopup="true" title="Menu Akun: ${escapeHtml(currentUser.name)}">
