@@ -16,6 +16,24 @@
       --red-dark: #9A3F31;
       --red-pale: #FAF1EE;
       --red-border: #F1D6CF;
+      --sk-card: #B33E2B;
+      --sk-ink: #FFFFFF;
+      --sk-dim: #6B5E55;
+      --sk-soft: #E5DCD2;
+      --sk-pri: #B33E2B;
+      --sk-pri-ink: #FFFFFF;
+      --sk-acc: #FFFFFF;
+      --sk-track: #E5DCD2;
+      --sk-r: 10px;
+      --sk-bw: 1.5px;
+      --sk-sh: 0 3px 0 #8F2F20;
+      --sk-btn-sh: 0 3px 0 #8F2F20;
+      --sk-btn-line: #8F2F20;
+      --sk-alt-sh: 0 2px 0 #E5DCD2;
+      --sk-alt-line: #D5C9BC;
+      --sk-tick: #2B211E;
+      --sk-fill: #B33E2B;
+      --sk-on-pri: #FFFFFF;
 
       /* Warm Muted Indigo */
       --blue: #3E6B89;
@@ -302,6 +320,40 @@
       }
     }
   </style>
+  <style>
+    sakuga-button { width: 100%; display: block; }
+    sakuga-button::part(button) {
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-style: normal;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 12px 20px;
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1px solid #8F2F20;
+      box-shadow: 0 2px 6px rgba(43, 33, 30, 0.14);
+      letter-spacing: 0;
+    }
+    sakuga-checkbox {
+      --sk-card: #FFFFFF;
+      --sk-ink: #B33E2B;
+      --sk-tick: #B33E2B;
+      --sk-acc: #B33E2B;
+      --sk-sh: 0 1px 4px rgba(43, 33, 30, 0.08);
+      --sk-bw: 1.5px;
+      color: #5C524C;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    sakuga-checkbox::part(box) {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(43, 33, 30, 0.08);
+    }
+  </style>
 </head>
 <body>
 
@@ -364,16 +416,12 @@
         </div>
 
         <div class="form-extras-row">
-          <label class="remember-wrap">
-            <input type="checkbox" name="remember" value="1" checked />
-            <span>Ingat Saya di Perangkat Ini</span>
-          </label>
+          <sakuga-checkbox id="remember-checkbox" name="remember" value="1" checked>Ingat Saya di Perangkat Ini</sakuga-checkbox>
         </div>
 
-        <button type="submit" class="btn-submit-login" id="btn-login-submit">
-          <span>Masuk Sekarang</span>
-          <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
+        <div style="display:flex; justify-content:center; margin-top:8px;">
+          <sakuga-button type="submit" id="btn-login-submit">Masuk Sekarang</sakuga-button>
+        </div>
       </form>
 
       <div class="bottom-links">
@@ -383,7 +431,24 @@
     </div>
   </div>
 
+  <script src="{{ asset('js/button.js') }}?v=4" defer></script>
+  <script src="{{ asset('js/checkbox.js') }}?v=4" defer></script>
   <script>
+    (function() {
+      const form = document.querySelector('.login-card form');
+      const btn = document.getElementById('btn-login-submit');
+      const rememberEl = document.getElementById('remember-checkbox');
+      if (rememberEl) {
+        rememberEl.addEventListener('change', function() {
+          rememberEl.setAttribute('aria-checked', rememberEl.checked ? 'true' : 'false');
+        });
+      }
+      if (form && btn) {
+        form.addEventListener('submit', function() {
+          if (form.checkValidity() && typeof btn.done === 'function') btn.done();
+        });
+      }
+    })();
     function togglePassVisibility(inputId, btn) {
       const input = document.getElementById(inputId);
       if (!input) return;

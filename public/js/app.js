@@ -4066,6 +4066,15 @@ async function exitWordBuilderGame() {
 }
 window.exitWordBuilderGame = exitWordBuilderGame;
 
+function setGameShellHeader(titleText, glyphChar, subtitleText) {
+  const title = document.getElementById('game-page-title');
+  const sub = document.getElementById('game-page-subtitle');
+  const glyph = document.querySelector('#page-games .shell-page-glyph');
+  if (title) title.textContent = titleText;
+  if (glyph) glyph.textContent = glyphChar;
+  if (sub && subtitleText) sub.textContent = subtitleText;
+}
+
 function showGameMenu() {
   unlockGameViewport();
   clearInterval(gameTimer);
@@ -4092,10 +4101,7 @@ function showGameMenu() {
     screen.style.display = 'none';
     screen.innerHTML = '';
   }
-  const title = document.getElementById('game-page-title');
-  const sub = document.getElementById('game-page-subtitle');
-  if (title) title.textContent = 'Mini Games';
-  if (sub) sub.textContent = 'Latihan interaktif kecepatan membaca dan mengingat aksara Jepang.';
+  setGameShellHeader('Mini Games', '遊', 'Latihan interaktif kecepatan membaca dan mengingat aksara Jepang.');
 
   const backBtn = document.getElementById('games-back-btn');
   if (backBtn) {
@@ -4119,7 +4125,7 @@ window.filterGameCards = filterGameCards;
 function startGame(type) {
   clearInterval(gameTimer);
   stopBlastGame();
-  if (typeof syncPageNav === 'function') syncPageNav('home');
+  if (typeof syncPageNav === 'function') syncPageNav('games');
   if (typeof stopSushiConveyor === 'function') stopSushiConveyor();
   const pageGames = document.getElementById('page-games');
   if (pageGames) pageGames.classList.add('is-in-game');
@@ -4129,7 +4135,7 @@ function startGame(type) {
   const screen = document.getElementById('game-screen');
   const pageHeader = document.querySelector('#page-games .shell-page-header');
   const filterBar = document.getElementById('games-filter-bar');
-  if (pageHeader) pageHeader.classList.add('game-active-header');
+  if (pageHeader) pageHeader.classList.remove('game-active-header');
   if (filterBar) filterBar.classList.add('game-active-header');
 
   if (menu) {
@@ -4362,8 +4368,7 @@ function startFlashCard(mode = null, batchSize = null) {
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
 
-  const title = document.getElementById('game-page-title');
-  if (title) title.innerHTML = 'Flash Card <span class="sub-title">Mode</span>';
+  setGameShellHeader('Flash Card', '札', 'Latihan hafalan visual aksara bolak-balik interaktif dengan pelafalan audio.');
 
   if (mode) {
     flashState.mode = mode;
@@ -4450,15 +4455,7 @@ function renderFlashCard() {
   const starredIds = getFlashStoredIds(FLASH_STARRED_KEY);
   const starredCount = starredIds.length;
 
-  const topBarHtml = `
-    <div class="game-top-bar">
-      <button class="btn-game-back" onclick="exitFlashCardGame()">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        <span>Kembali ke Menu Game</span>
-      </button>
-      <span class="game-top-title">Flash Card Mode</span>
-    </div>
-  `;
+  const topBarHtml = '';
 
   const activeSubModes = (typeof GameConfigManager !== 'undefined')
     ? GameConfigManager.getSubModes('flash-card')
@@ -4819,8 +4816,7 @@ function startPairMatchGame(mode = null) {
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
 
-  const title = document.getElementById('game-page-title');
-  if (title) title.innerHTML = 'Pasangkan Kata <span class="sub-title">Cocok Pasangan</span>';
+  setGameShellHeader('Pasangkan Kata', '対', 'Pasangkan aksara atau kosakata Jepang dengan arti dan bacaannya secara tepat.');
 
   if (mode) sushiState.mode = mode;
   else if (!sushiState.mode) sushiState.mode = 'all';
@@ -4973,15 +4969,7 @@ function renderPairMatchScreen() {
     : 60;
   const pct = Math.max(0, Math.min(100, Math.round((sushiState.timer / Math.max(totalDuration, 1)) * 100)));
 
-  const topBarHtml = `
-    <div class="game-top-bar">
-      <button class="btn-game-back" onclick="exitSushiGame()">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        <span>Kembali ke Menu Game</span>
-      </button>
-      <span class="game-top-title">Pasangkan Kata</span>
-    </div>
-  `;
+  const topBarHtml = '';
 
   const subChipsHtml = `
     <div class="flash-filter-container" style="margin-bottom:14px;">
@@ -5296,8 +5284,7 @@ function startSushiConveyorImpl(mode = null) {
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
 
-  const title = document.getElementById('game-page-title');
-  if (title) title.innerHTML = 'Pasangkan Kata <span class="sub-title">Mode</span>';
+  setGameShellHeader('Pasangkan Kata', '対', 'Pasangkan aksara atau kosakata Jepang dengan arti dan bacaannya secara tepat.');
 
   if (mode) sushiState.mode = mode;
   else if (!sushiState.mode) sushiState.mode = 'all';
@@ -5638,15 +5625,7 @@ function renderSushiScreen() {
         { id: 'kanji-n5', name: 'Kanji N5' }
       ];
 
-  const topBarHtml = `
-    <div class="game-top-bar">
-      <button class="btn-game-back" onclick="exitSushiGame()">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        <span>Kembali ke Menu Game</span>
-      </button>
-      <span class="game-top-title">Pasangkan Kata</span>
-    </div>
-  `;
+  const topBarHtml = '';
 
   const subChipsHtml = `
     <div class="flash-filter-container" style="margin-bottom:14px;">
@@ -5864,7 +5843,7 @@ function endSushiConveyor() {
           <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
           <span>Mulai Sesi Baru</span>
         </button>
-        <button class="quiz-result-restart" style="background:#F1F5F9; color:#334155;" onclick="showGameMenu()">
+        <button class="quiz-result-restart" style="background:#FAF7F2; color:#2B211E; border:1px solid #E5DCD2;" onclick="showGameMenu()">
           <span>Kembali ke Menu Game</span>
         </button>
       </div>
@@ -5880,8 +5859,7 @@ function startSpeedQuiz(mode = null) {
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
 
-  const title = document.getElementById('game-page-title');
-  if (title) title.innerHTML = 'Speed Quiz <span class="sub-title">Mode</span>';
+  setGameShellHeader('Speed Quiz', '速', 'Kuis kilat berbatas waktu untuk menguji refleks dan kecepatan membaca.');
 
   clearInterval(gameTimer);
 
@@ -5950,15 +5928,7 @@ function renderSpeedQuiz() {
   const wrong = shuffle(allChars.filter(c => c.romaji !== q.romaji)).slice(0, 3).map(c => c.romaji);
   const options = shuffle([q.romaji, ...wrong]);
 
-  const topBarHtml = `
-    <div class="game-top-bar">
-      <button class="btn-game-back" onclick="exitSpeedQuizGame()">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        <span>Kembali ke Menu Game</span>
-      </button>
-      <span class="game-top-title">Speed Quiz Mode</span>
-    </div>
-  `;
+  const topBarHtml = '';
 
   const activeSubModes = (typeof GameConfigManager !== 'undefined')
     ? GameConfigManager.getSubModes('speed-quiz')
@@ -6032,8 +6002,17 @@ function updateTimerDisplay() {
 }
 
 function answerSpeed(chosen, correct) {
-  if (!speedState.running) return;
+  if (speedState.locked || !speedState.running) return;
+  speedState.locked = true;
   const isCorrect = chosen === correct;
+
+  const btns = document.querySelectorAll('#game-screen .quiz-option-btn');
+  btns.forEach(btn => {
+    btn.disabled = true;
+    const val = btn.textContent.trim();
+    if (val === correct) btn.classList.add('is-correct');
+    if (val === chosen && !isCorrect) btn.classList.add('is-wrong');
+  });
 
   if (isCorrect) {
     speedState.correct++;
@@ -6047,7 +6026,10 @@ function answerSpeed(chosen, correct) {
   }
 
   speedState.current++;
-  renderSpeedQuiz();
+  setTimeout(() => {
+    speedState.locked = false;
+    if (speedState.running) renderSpeedQuiz();
+  }, 360);
 }
 
 function renderSpeedResult() {
@@ -6072,9 +6054,9 @@ function renderSpeedResult() {
     <div class="quiz-result-card">
       <div class="quiz-result-crest">
         <svg viewBox="0 0 64 64" class="svg-crest-large">
-          <circle cx="32" cy="32" r="28" fill="#1E293B"/>
-          <circle cx="32" cy="32" r="16" fill="none" stroke="#F59E0B" stroke-width="3"/>
-          <polyline points="32 22 32 32 38 38" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="28" fill="#2B211E" stroke="#C98A2C" stroke-width="3"/>
+          <circle cx="32" cy="32" r="16" fill="none" stroke="#FAF6F0" stroke-width="3"/>
+          <polyline points="32 22 32 32 38 38" stroke="#C98A2C" stroke-width="3" stroke-linecap="round"/>
         </svg>
       </div>
       <div class="quiz-result-title">Waktu Habis!</div>
@@ -6088,7 +6070,7 @@ function renderSpeedResult() {
           <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
           <span>Main Lagi</span>
         </button>
-        <button class="quiz-result-restart" style="background:#F1F5F9; color:#334155;" onclick="showGameMenu()">
+        <button class="quiz-result-restart" style="background:#FAF7F2; color:#2B211E; border:1px solid #E5DCD2;" onclick="showGameMenu()">
           <span>Kembali ke Menu Game</span>
         </button>
       </div>
@@ -6104,8 +6086,7 @@ function startWordBuilder() {
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
 
-  const title = document.getElementById('game-page-title');
-  if (title) title.innerHTML = 'Word Builder <span class="sub-title">Mode</span>';
+  setGameShellHeader('Word Builder', '組', 'Susun potongan suku kata menjadi kosakata yang utuh dan tepat.');
 
   let words = [...WORD_BUILDER_WORDS];
   if (typeof GameConfigManager !== 'undefined') {
@@ -6134,6 +6115,9 @@ function startWordBuilder() {
     words: shuffle(words),
     current: 0,
     score: 0,
+    streak: 0,
+    points: 0,
+    checked: false,
     currentAnswer: [],
     usedChoices: {},
   };
@@ -6145,34 +6129,31 @@ function renderWordBuilder() {
   const screen = document.getElementById('game-screen');
   if (!screen) return;
 
-  const topBarHtml = `
-    <div class="game-top-bar">
-      <button class="btn-game-back" onclick="exitWordBuilderGame()">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        <span>Kembali ke Menu Game</span>
-      </button>
-      <span class="game-top-title">Word Builder Mode</span>
-    </div>
-  `;
+  const topBarHtml = '';
 
   if (ws.current >= ws.words.length) {
+    const pct = ws.words.length > 0 ? Math.round((ws.score / ws.words.length) * 100) : 0;
     screen.innerHTML = `
       ${topBarHtml}
       <div class="quiz-result-card">
         <div class="quiz-result-crest">
           <svg viewBox="0 0 64 64" class="svg-crest-large">
-            <circle cx="32" cy="32" r="28" fill="#1E293B"/>
-            <polyline points="20 32 28 40 44 24" stroke="#10B981" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle cx="32" cy="32" r="28" fill="#2B211E" stroke="#437856" stroke-width="3"/>
+            <polyline points="20 32 28 40 44 24" stroke="#FAF6F0" stroke-width="4" stroke-linecap="round" fill="none"/>
           </svg>
         </div>
         <div class="quiz-result-title">Latihan Word Builder Selesai!</div>
-        <p style="color:var(--text-soft); margin:8px 0;">Skor akhir penyusunan kata: <b>${ws.score} / ${ws.words.length}</b></p>
+        <div style="display:flex; gap:12px; justify-content:center; margin:14px 0; flex-wrap:wrap;">
+          <div class="stat-pill green-pill">Benar: ${ws.score} / ${ws.words.length}</div>
+          <div class="stat-pill">Akurasi: ${pct}%</div>
+          <div class="stat-pill">Total Poin: +${ws.points || 0}</div>
+        </div>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
           <button class="quiz-result-restart" onclick="startWordBuilder()">
             <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
             <span>Ulangi Tantangan</span>
           </button>
-          <button class="quiz-result-restart" style="background:#F1F5F9; color:#334155;" onclick="showGameMenu()">
+          <button class="quiz-result-restart" style="background:#FAF7F2; color:#2B211E; border:1px solid #E5DCD2;" onclick="showGameMenu()">
             <span>Kembali ke Menu Game</span>
           </button>
         </div>
@@ -6181,45 +6162,76 @@ function renderWordBuilder() {
     return;
   }
 
+  ws.checked = false;
   const word = ws.words[ws.current];
-  const shuffledChars = shuffle([...word.chars]);
+  const baseChars = [...word.chars];
+  const fillerPool = ['あ','い','う','え','お','か','き','く','さ','し','す','た','ち','な','に','は','ま','み','ら','り'];
+  const targetChars = baseChars.length >= 5
+    ? baseChars
+    : [...baseChars, ...shuffle(fillerPool.filter(ch => !baseChars.includes(ch))).slice(0, 5 - baseChars.length)];
+  const shuffledChars = shuffle(targetChars);
+  const progressPct = Math.round(((ws.current) / Math.max(ws.words.length, 1)) * 100);
 
   screen.innerHTML = `
     ${topBarHtml}
-    <div class="wb-header-bar">
-      <span>Kata ${ws.current + 1} dari ${ws.words.length}</span>
-      <span>${ws.score} Kata Berhasil Disusun</span>
-    </div>
-    <div class="wb-target">
-      <div class="wb-meaning-row">
-        <span class="wb-meaning">${word.meaning}</span>
-        <button class="wb-audio-btn" onclick="speakJapanese('${word.answer.join('')}')" title="Dengarkan kata">
-          <svg viewBox="0 0 24 24" class="svg-icon-mini"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-        </button>
+    <div class="wb-stage">
+      <div class="wb-hud">
+        <div class="wb-hud-item">
+          <span class="wb-hud-label">Progres</span>
+          <span class="wb-hud-val">${ws.current + 1} / ${ws.words.length}</span>
+        </div>
+        <div class="wb-hud-item">
+          <span class="wb-hud-label">Benar</span>
+          <span class="wb-hud-val">${ws.score}</span>
+        </div>
+        <div class="wb-hud-item">
+          <span class="wb-hud-label">Streak</span>
+          <span class="wb-hud-val">${ws.streak}x</span>
+        </div>
+        <div class="wb-hud-item">
+          <span class="wb-hud-label">Poin</span>
+          <span class="wb-hud-val is-accent">+${ws.points}</span>
+        </div>
       </div>
-      <div class="wb-hint">${word.hint || word.romaji || ''}</div>
-      <div class="wb-answer-slots" id="wb-slots">
-        ${word.answer.map((_, i) => `
-          <div class="wb-slot" id="wb-slot-${i}" onclick="removeFromSlot(${i})">_</div>
+      <div class="wb-progress-track">
+        <div class="wb-progress-fill" style="width:${progressPct}%"></div>
+      </div>
+
+      <div class="wb-target">
+        <div class="wb-meaning-row">
+          <span class="wb-meaning">${word.meaning || word.mean || ''}</span>
+          <button type="button" class="wb-audio-btn" onclick="speakJapanese('${word.answer.join('')}')" title="Dengarkan kata" aria-label="Dengarkan pelafalan">
+            <svg viewBox="0 0 24 24" class="svg-icon-mini"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </button>
+        </div>
+        <div class="wb-hint">${word.hint || word.romaji || ''}</div>
+        <div class="wb-answer-slots" id="wb-slots">
+          ${word.answer.map((_, i) => `
+            <button type="button" class="wb-slot" id="wb-slot-${i}" onclick="removeFromSlot(${i})" aria-label="Kotak huruf ${i + 1}">_</button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div id="wb-feedback" class="wb-feedback hidden" role="status" aria-live="polite"></div>
+
+      <p class="wb-choices-caption" id="wb-choices-caption">Pilih huruf di bawah ini untuk mengisi kotak:</p>
+      <div class="wb-choices" id="wb-choices">
+        ${shuffledChars.map((c, i) => `
+          <button type="button" class="wb-choice" id="wb-choice-${i}" onclick="addToSlot(${i}, '${c}')">
+            ${c}
+          </button>
         `).join('')}
       </div>
-    </div>
-    <p style="text-align:center; color:var(--text-soft); font-size:0.9rem; margin-bottom:12px;">Pilih huruf di bawah ini untuk mengisi kotak:</p>
-    <div class="wb-choices" id="wb-choices">
-      ${shuffledChars.map((c, i) => `
-        <div class="wb-choice" id="wb-choice-${i}" onclick="addToSlot(${i}, '${c}')">
-          ${c}
-        </div>
-      `).join('')}
-    </div>
-    <div class="wb-actions">
-      <button class="wb-btn clear" onclick="clearWbSlots()">
-        <span>Reset Kotak</span>
-      </button>
-      <button class="wb-btn submit" onclick="submitWb()">
-        <svg viewBox="0 0 24 24" class="svg-icon-mini"><polyline points="20 6 9 17 4 12"/></svg>
-        <span>Periksa Kata</span>
-      </button>
+
+      <div class="wb-actions" id="wb-actions">
+        <button type="button" class="wb-btn clear" onclick="clearWbSlots()">
+          <span>Reset Kotak</span>
+        </button>
+        <button type="button" class="wb-btn submit" onclick="submitWb()">
+          <svg viewBox="0 0 24 24" class="svg-icon-mini"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Periksa Kata</span>
+        </button>
+      </div>
     </div>
   `;
 
@@ -6230,7 +6242,7 @@ function renderWordBuilder() {
 
 function addToSlot(choiceIdx, char) {
   const ws = wbState;
-  if (ws.usedChoices[choiceIdx]) return;
+  if (ws.checked || ws.usedChoices[choiceIdx]) return;
 
   const emptySlot = ws.currentAnswer.indexOf(null);
   if (emptySlot === -1) return;
@@ -6249,6 +6261,7 @@ function addToSlot(choiceIdx, char) {
 
 function removeFromSlot(slotIdx) {
   const ws = wbState;
+  if (ws.checked) return;
   const entry = ws.currentAnswer[slotIdx];
   if (!entry) return;
 
@@ -6266,6 +6279,7 @@ function removeFromSlot(slotIdx) {
 }
 
 function clearWbSlots() {
+  if (wbState.checked) return;
   const word = wbState.words[wbState.current];
   wbState.currentAnswer = new Array(word.answer.length).fill(null);
   wbState.usedChoices = {};
@@ -6278,6 +6292,7 @@ function clearWbSlots() {
 
 function submitWb() {
   const ws = wbState;
+  if (ws.checked) return;
   const word = ws.words[ws.current];
   const answer = ws.currentAnswer.map(a => a ? a.char : null);
 
@@ -6286,19 +6301,57 @@ function submitWb() {
     return;
   }
 
+  ws.checked = true;
   const isCorrect = answer.join('') === word.answer.join('');
+  const correctWord = word.answer.join('');
+  const reading = (word.hint || word.romaji || '').replace(/^\(|\)$/g, '').trim();
+  const meaning = word.meaning || word.mean || '';
+
+  document.querySelectorAll('.wb-slot').forEach((slotEl, idx) => {
+    slotEl.disabled = true;
+    const slotMatch = answer[idx] === word.answer[idx];
+    slotEl.classList.add(slotMatch ? 'is-correct' : 'is-wrong');
+  });
+  document.querySelectorAll('.wb-choice').forEach(c => { c.disabled = true; });
+
+  let gained = 0;
   if (isCorrect) {
     ws.score++;
-    addScore(15);
-    showToast('Susunan kata tepat: ' + word.answer.join('') + ' (+15 Poin)', 'success');
-    speakJapanese(word.answer.join(''));
+    ws.streak++;
+    gained = 15 + Math.min((ws.streak - 1) * 5, 15);
+    ws.points += gained;
+    addScore(gained);
+    speakJapanese(correctWord);
   } else {
-    showToast('Susunan kurang tepat. Kata yang benar: ' + word.answer.join(''), 'error');
+    ws.streak = 0;
   }
 
-  ws.current++;
-  setTimeout(renderWordBuilder, 1200);
+  const fb = document.getElementById('wb-feedback');
+  if (fb) {
+    fb.classList.remove('hidden', 'is-correct', 'is-wrong');
+    fb.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+    fb.innerHTML = isCorrect
+      ? `<div class="wb-fb-title">Susunan Tepat · +${gained} Poin</div><div class="wb-fb-detail"><span lang="ja">${correctWord}</span> (${reading})${meaning ? ' — ' + meaning : ''}</div>`
+      : `<div class="wb-fb-title">Susunan Belum Tepat</div><div class="wb-fb-detail">Jawaban benar: <strong lang="ja">${correctWord}</strong> (${reading})${meaning ? ' — ' + meaning : ''}</div>`;
+  }
+
+  const actions = document.getElementById('wb-actions');
+  if (actions) {
+    const isLast = ws.current + 1 >= ws.words.length;
+    actions.innerHTML = `
+      <button type="button" class="wb-btn submit wb-btn-next" id="wb-next-btn" onclick="nextWbWord()">
+        <span>${isLast ? 'Lihat Hasil Akhir' : 'Kata Berikutnya'}</span>
+        <svg viewBox="0 0 24 24" class="svg-icon-mini"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    `;
+  }
 }
+
+function nextWbWord() {
+  wbState.current++;
+  renderWordBuilder();
+}
+window.nextWbWord = nextWbWord;
 
 // ==== 5. KANA BLAST (QUIZLET-STYLE TURRET BLASTER) ====
 const BLAST_VOCAB_HIRAGANA = [
@@ -6483,8 +6536,10 @@ function startKanaBlast() {
   loadBlastStats();
   const title = document.getElementById('game-page-title');
   const sub = document.getElementById('game-page-subtitle');
-  if (title) title.innerHTML = 'Kana Blast <span class="sub-title">Mode</span>';
-  if (sub) sub.textContent = 'Perhatikan bacaan romaji pada turret meriam di bawah, lalu tembak bubble huruf Jepang yang melayang!';
+  const glyph = document.querySelector('#page-games .shell-page-glyph');
+  if (title) title.textContent = 'Kana Blast';
+  if (glyph) glyph.textContent = '撃';
+  if (sub) sub.textContent = 'Tembak gelembung huruf Jepang sesuai bacaan romaji pada turret meriam sebelum waktu habis.';
 
   renderBlastLobby();
 }
@@ -6495,15 +6550,7 @@ function renderBlastLobby() {
   const screen = document.getElementById('game-screen');
   if (!screen) return;
 
-  const topBarHtml = `
-    <div class="game-top-bar">
-      <button class="btn-game-back" onclick="showGameMenu()">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        <span>Kembali ke Menu Game</span>
-      </button>
-      <span class="game-top-title">Kana Blast</span>
-    </div>
-  `;
+  const topBarHtml = '';
 
   const activeBlastSubModes = (typeof GameConfigManager !== 'undefined')
     ? GameConfigManager.getSubModes('kana-blast')
@@ -6516,11 +6563,14 @@ function renderBlastLobby() {
         { id: 'mix', name: 'Campuran' }
       ];
 
-  const subModePillsHtml = activeBlastSubModes.map(sm => `
-    <button class="blast-pill ${blastState.mode === sm.id ? 'active' : ''}" onclick="setBlastMode('${sm.id}')" title="${sm.name}">
-      <span>${formatShortSubModeName(sm.name)}</span>
-    </button>
-  `).join('');
+  const subModePillsHtml = activeBlastSubModes.map(sm => {
+    const label = /\b104\b/.test(sm.name) ? sm.name : formatShortSubModeName(sm.name);
+    return `
+      <button class="blast-pill ${blastState.mode === sm.id ? 'active' : ''}" onclick="setBlastMode('${sm.id}')" title="${sm.name}">
+        <span>${label}</span>
+      </button>
+    `;
+  }).join('');
 
   const defaultSec = (typeof GameConfigManager !== 'undefined')
     ? GameConfigManager.getDuration('kana-blast', 60)
@@ -6532,33 +6582,18 @@ function renderBlastLobby() {
       <div class="blast-lobby-hero">
         <div class="blast-hero-art">
           <svg class="blast-hero-svg" viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="50" fill="#0284C7" opacity="0.15"/>
+            <circle cx="60" cy="60" r="50" fill="#B33E2B" opacity="0.1"/>
             <!-- Floating Bubbles -->
-            <circle cx="35" cy="35" r="18" fill="url(#bubbleGradA)" opacity="0.85"/>
-            <circle cx="85" cy="40" r="16" fill="url(#bubbleGradB)" opacity="0.85"/>
-            <circle cx="60" cy="22" r="12" fill="url(#bubbleGradC)" opacity="0.7"/>
-            <text x="35" y="41" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="14">傘</text>
-            <text x="85" y="46" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="13">猫</text>
+            <circle cx="35" cy="35" r="18" fill="#3E6B89"/>
+            <circle cx="85" cy="40" r="16" fill="#B33E2B"/>
+            <circle cx="60" cy="22" r="12" fill="#C98A2C"/>
+            <text x="35" y="41" text-anchor="middle" fill="#FAF6F0" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="14">傘</text>
+            <text x="85" y="46" text-anchor="middle" fill="#FAF6F0" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="13">猫</text>
             <!-- Turret Canon -->
-            <line x1="60" y1="92" x2="60" y2="58" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
-            <polygon points="56,58 64,58 60,50" fill="#38BDF8"/>
-            <circle cx="60" cy="95" r="22" fill="#0F172A" stroke="#0284C7" stroke-width="4"/>
-            <circle cx="60" cy="95" r="12" fill="#0284C7" opacity="0.8"/>
-            <!-- Linear Gradients -->
-            <defs>
-              <linearGradient id="bubbleGradA" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#38BDF8"/>
-                <stop offset="100%" stop-color="#0284C7"/>
-              </linearGradient>
-              <linearGradient id="bubbleGradB" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#F472B6"/>
-                <stop offset="100%" stop-color="#DB2777"/>
-              </linearGradient>
-              <linearGradient id="bubbleGradC" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FBBF24"/>
-                <stop offset="100%" stop-color="#D97706"/>
-              </linearGradient>
-            </defs>
+            <line x1="60" y1="92" x2="60" y2="58" stroke="#B33E2B" stroke-width="6" stroke-linecap="round"/>
+            <polygon points="56,58 64,58 60,50" fill="#B33E2B"/>
+            <circle cx="60" cy="95" r="22" fill="#2B211E" stroke="#B33E2B" stroke-width="4"/>
+            <circle cx="60" cy="95" r="12" fill="#B33E2B" opacity="0.85"/>
           </svg>
         </div>
         <h2>KANA BLAST</h2>
@@ -6585,11 +6620,11 @@ function renderBlastLobby() {
         </div>
 
         <div class="blast-setting-group">
-          <label class="blast-setting-label">Suara Soal (TTS Pelafalan):</label>
-          <div class="blast-pill-grid">
-            <button class="blast-pill ${!blastState.autoVoice ? 'active' : ''}" onclick="setBlastAutoVoice(false)">Hening / Tanpa Suara TTS</button>
-            <button class="blast-pill ${blastState.autoVoice ? 'active' : ''}" onclick="setBlastAutoVoice(true)">Ucapkan Saat Target Muncul</button>
-          </div>
+          <label class="blast-setting-label" for="blast-voice-radio">Suara Soal (TTS Pelafalan):</label>
+          <sakuga-radio id="blast-voice-radio" class="blast-voice-sakuga" label="Suara Soal (TTS Pelafalan)" value="${blastState.autoVoice ? 'true' : 'false'}">
+            <option value="false" ${!blastState.autoVoice ? 'selected' : ''}>Hening / Tanpa Suara TTS</option>
+            <option value="true" ${blastState.autoVoice ? 'selected' : ''}>Ucapkan Saat Target Muncul</option>
+          </sakuga-radio>
         </div>
       </div>
 
@@ -6600,18 +6635,22 @@ function renderBlastLobby() {
         </div>
         <div class="blast-stat-card">
           <div class="stat-card-title">Mekanik Permainan</div>
-          <div class="stat-card-val cyan-val">Auto-Aim &amp; Laser Beam</div>
+          <div class="stat-card-val cyan-val">Auto-Aim &amp; Bidik Cepat</div>
         </div>
       </div>
 
       <div class="blast-lobby-actions">
-        <button class="blast-start-btn" onclick="initBlastBattle()">
-          <svg viewBox="0 0 24 24" class="svg-icon"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          <span>Mulai Tembak! (Start Blast)</span>
-        </button>
+        <sakuga-button id="blast-start-btn" onclick="initBlastBattle()">Mulai Tembak! (Start Blast)</sakuga-button>
       </div>
     </div>
   `;
+
+  const voiceRadio = document.getElementById('blast-voice-radio');
+  if (voiceRadio) {
+    voiceRadio.addEventListener('change', (e) => {
+      setBlastAutoVoice(e.target.value === 'true');
+    });
+  }
 }
 
 function setBlastMode(mode) {
@@ -6632,7 +6671,6 @@ function setBlastDuration(sec) {
 
 function setBlastAutoVoice(val) {
   blastState.autoVoice = !!val;
-  renderBlastLobby();
 }
 
 function getBlastPool() {
@@ -7150,14 +7188,14 @@ function spawnBlastPopParticles(cx, cy, theme) {
   if (!fxLayer) return;
 
   const colorMap = {
-    cyan: '#38BDF8',
-    indigo: '#818CF8',
-    violet: '#C084FC',
-    emerald: '#34D399',
-    amber: '#FBBF24',
-    rose: '#F472B6',
+    cyan: '#3E6B89',
+    indigo: '#4F5D75',
+    violet: '#6D4C7D',
+    emerald: '#437856',
+    amber: '#C98A2C',
+    rose: '#B33E2B',
   };
-  const baseColor = colorMap[theme] || '#38BDF8';
+  const baseColor = colorMap[theme] || '#B33E2B';
 
   for (let i = 0; i < 14; i++) {
     const p = document.createElement('div');
@@ -7172,7 +7210,7 @@ function spawnBlastPopParticles(cx, cy, theme) {
     p.style.setProperty('--dx', px + 'px');
     p.style.setProperty('--dy', py + 'px');
     p.style.background = baseColor;
-    p.style.boxShadow = `0 0 10px ${baseColor}`;
+    p.style.boxShadow = `0 2px 6px rgba(43, 33, 30, 0.25)`;
 
     fxLayer.appendChild(p);
     setTimeout(() => p.remove(), 420);
@@ -7297,8 +7335,8 @@ function triggerBlastGameOver() {
     <div class="blast-result-card">
       <div class="blast-result-crest ${isNewRecord ? 'gold-glow' : ''}">
         <svg viewBox="0 0 64 64" class="svg-crest-large">
-          <circle cx="32" cy="32" r="28" fill="#0F172A" stroke="${isNewRecord ? '#F59E0B' : '#0284C7'}" stroke-width="3"/>
-          <polygon points="32 14 36.5 24.5 48 25.5 39.5 33 42 44.5 32 38.5 22 44.5 24.5 33 16 25.5 27.5 24.5 32 14" fill="${isNewRecord ? '#F59E0B' : '#38BDF8'}"/>
+          <circle cx="32" cy="32" r="28" fill="#2B211E" stroke="${isNewRecord ? '#C98A2C' : '#B33E2B'}" stroke-width="3"/>
+          <polygon points="32 14 36.5 24.5 48 25.5 39.5 33 42 44.5 32 38.5 22 44.5 24.5 33 16 25.5 27.5 24.5 32 14" fill="${isNewRecord ? '#C98A2C' : '#FAF6F0'}"/>
         </svg>
       </div>
 
@@ -7573,7 +7611,20 @@ function setMonsterSpeed(speed) {
   document.querySelectorAll('#ms-lobby [data-speed]').forEach(b => {
     b.classList.toggle('active', b.getAttribute('data-speed') === speed);
   });
+  const speedRadio = document.getElementById('ms-speed-radio');
+  if (speedRadio && speedRadio.value !== speed) {
+    speedRadio.value = speed;
+  }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const speedRadio = document.getElementById('ms-speed-radio');
+  if (speedRadio) {
+    speedRadio.addEventListener('change', (e) => {
+      setMonsterSpeed(e.target.value);
+    });
+  }
+});
 
 // SVGs for Monsters
 const MONSTER_SVGS = {

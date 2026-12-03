@@ -1,7 +1,9 @@
 @php
   $navItems = config('navigation');
   $currentKey = $currentPage ?? 'home';
-  $normalizedKey = in_array($currentKey, ['hiragana', 'katakana', 'aksara'], true) ? 'aksara' : $currentKey;
+  $normalizedKey = in_array($currentKey, ['hiragana', 'katakana', 'aksara'], true)
+    ? 'aksara'
+    : ($currentKey === 'monster' ? 'games' : $currentKey);
 
   $currentIndex = 0;
   foreach ($navItems as $idx => $item) {
@@ -14,7 +16,9 @@
   $currentItem = $navItems[$currentIndex] ?? $navItems[0];
   $prevItem = $navItems[$currentIndex - 1] ?? null;
   $nextItem = $navItems[$currentIndex + 1] ?? $navItems[0];
-  $subLabel = isset($kanaType) ? ucfirst($kanaType) : null;
+  $subLabel = isset($kanaType)
+    ? ucfirst($kanaType)
+    : ($currentKey === 'monster' ? 'Sky Atk Defense' : null);
 @endphp
 
 <div id="sij-route-progress" class="sij-route-progress" aria-hidden="true"></div>

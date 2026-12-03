@@ -4,28 +4,29 @@
 
 @section('content')
 <div id="page-monster" class="page active">
-  <div class="page-header blue-header">
-    <div class="page-header-content">
-      <a href="{{ route('games') }}" class="back-btn" aria-label="Kembali ke menu games">
-        <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        <span>Kembali</span>
-      </a>
-      <div class="page-title-wrap">
-        <h1>Sky Atk Defense <span class="sub-title">Pertahanan Gerbang Desa</span></h1>
-        <p>Hafalkan aksara! Siluman menyerbu turun dari atas tanpa romaji. Tebas sebelum mencapai gerbang!</p>
-      </div>
-      <div class="monster-header-controls">
-        <div class="ms-pure-badge">
-          <span class="badge-dot-amber"></span>
-          <span>Hafalan Murni (Tanpa Romaji)</span>
+  <div class="shell-container">
+    <header class="shell-page-header">
+      <div class="shell-page-header-row">
+        <div class="shell-page-header-main">
+          <a href="{{ route('games') }}" class="shell-back-btn" aria-label="Kembali ke Mini Games" title="Kembali ke Mini Games">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </a>
+          <div class="shell-page-title-block">
+            <div class="shell-page-title-line">
+              <h1 class="shell-page-title">Sky Atk Defense</h1>
+              <span class="shell-page-glyph" lang="ja" aria-hidden="true">防</span>
+            </div>
+            <p class="shell-page-subtitle">Ketik pelafalan romaji aksara pada siluman tanpa petunjuk romaji sebelum mencapai gerbang.</p>
+          </div>
         </div>
-        <button class="btn-icon" id="ms-sound-btn" onclick="toggleMonsterSound()" title="Aktif/Nonaktifkan Efek Suara">
-          <svg viewBox="0 0 24 24" class="svg-icon-mini" id="ms-sound-icon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-          <span id="ms-sound-text">Suara: ON</span>
-        </button>
+        <div class="monster-header-controls">
+          <button type="button" class="btn-icon" id="ms-sound-btn" onclick="toggleMonsterSound()" title="Aktif/Nonaktifkan Efek Suara">
+            <svg viewBox="0 0 24 24" class="svg-icon-mini" id="ms-sound-icon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span id="ms-sound-text">Suara: ON</span>
+          </button>
+        </div>
       </div>
-    </div>
-  </div>
+    </header>
 
   <div class="monster-arena-wrapper">
     <!-- LOBBY / SETTINGS SCREEN -->
@@ -75,21 +76,12 @@
         </div>
 
         <div class="ms-setting-group">
-          <label>Kecepatan Jatuh Monster:</label>
-          <div class="ms-pill-selector ms-speed-selector">
-            <button class="ms-pill" data-speed="slow" onclick="setMonsterSpeed('slow')">
-              <span class="ms-speed-dot speed-slow"></span>
-              <span>Santai (Pemula)</span>
-            </button>
-            <button class="ms-pill active" data-speed="normal" onclick="setMonsterSpeed('normal')">
-              <span class="ms-speed-dot speed-normal"></span>
-              <span>Sedang (Standar)</span>
-            </button>
-            <button class="ms-pill" data-speed="fast" onclick="setMonsterSpeed('fast')">
-              <span class="ms-speed-dot speed-fast"></span>
-              <span>Kilat (Tantangan)</span>
-            </button>
-          </div>
+          <label for="ms-speed-radio">Kecepatan Jatuh Monster:</label>
+          <sakuga-radio id="ms-speed-radio" class="ms-speed-sakuga" label="Kecepatan Jatuh Monster" value="normal">
+            <option value="slow">Santai (Pemula)</option>
+            <option value="normal" selected>Sedang (Standar)</option>
+            <option value="fast">Kilat (Tantangan)</option>
+          </sakuga-radio>
         </div>
       </div>
 
@@ -108,10 +100,9 @@
         </div>
       </div>
 
-      <button class="btn-start-battle" onclick="startMonsterGame()">
-        <svg viewBox="0 0 24 24" class="svg-icon"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/></svg>
-        <span>Mulai Pertarungan!</span>
-      </button>
+      <div style="display:flex;justify-content:center;margin-top:6px;">
+        <sakuga-button id="ms-start-btn" onclick="startMonsterGame()">Mulai Pertarungan!</sakuga-button>
+      </div>
     </div>
 
     <!-- BATTLE SCREEN -->
@@ -283,6 +274,7 @@
         </div>
       </div>
     </div>
+  </div>
   </div>
 </div>
 @endsection

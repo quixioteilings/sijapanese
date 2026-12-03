@@ -5,6 +5,78 @@
    ========================================================================== */
 
 /* 1. PLATFORM & WEBVIEW BASELINE */
+:root {
+  --sk-card: #FFFFFF;
+  --sk-ink: #2B211E;
+  --sk-dim: #6B5E55;
+  --sk-soft: #E5DCD2;
+  --sk-pri: #B33E2B;
+  --sk-pri-ink: #FFFFFF;
+  --sk-acc: #B33E2B;
+  --sk-track: #E5DCD2;
+  --sk-r: 10px;
+  --sk-bw: 1.5px;
+  --sk-sh: 0 2px 0 #E5DCD2;
+  --sk-btn-sh: 0 2px 0 #E5DCD2;
+  --sk-btn-line: #2B211E;
+  --sk-alt-sh: 0 2px 0 #E5DCD2;
+  --sk-alt-line: #D5C9BC;
+  --sk-tick: #2B211E;
+  --sk-fill: #B33E2B;
+  --sk-on-pri: #FFFFFF;
+}
+
+sakuga-button {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  max-width: 100%;
+}
+
+sakuga-button::part(button) {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-style: normal;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 10px 20px;
+  min-height: 44px;
+  border-radius: 10px;
+  box-shadow: none;
+  letter-spacing: 0;
+}
+
+sakuga-button:not([variant="secondary"])::part(button) {
+  background: #B33E2B;
+  color: #FFFFFF;
+  border: 1px solid #8F2F20;
+  box-shadow: 0 2px 6px rgba(43, 33, 30, 0.14);
+}
+
+sakuga-button[variant="secondary"]::part(button) {
+  background: #FFFFFF;
+  color: #2B211E;
+  border: 1px solid #E5DCD2;
+  box-shadow: 0 1px 4px rgba(43, 33, 30, 0.08);
+}
+
+#materi-lesson-view .celebrate-actions sakuga-button,
+#materi-lesson-view .celebrate-actions sakuga-button::part(button) {
+  width: 100%;
+}
+
+sakuga-button:not([variant="secondary"]) {
+  --sk-card: #B33E2B;
+  --sk-ink: #FFFFFF;
+  --sk-btn-line: #8F2F20;
+  --sk-btn-sh: none;
+  --sk-acc: #FFFFFF;
+}
+
+sakuga-button[variant="secondary"] {
+  --sk-card: #FFFFFF;
+  --sk-ink: #2B211E;
+  --sk-alt-line: #E5DCD2;
+  --sk-alt-sh: none;
+}
 html {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
@@ -1202,6 +1274,8 @@ body:has(#sij-page-nav:not([hidden])) #materi-lesson-view .lesson-nav-top {
 @media (max-width: 768px) {
   #page-materi .shell-container,
   #materi-lesson-view {
+    max-width: 100% !important;
+    overflow-x: clip !important;
     padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
@@ -2227,6 +2301,34 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
   stroke-width: 2.2 !important;
 }
 
+#page-monster .monster-header-controls .btn-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #E5DCD2;
+  background: #FFFFFF;
+  color: #2B211E;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(43, 33, 30, 0.08);
+}
+#page-monster .monster-header-controls .btn-icon:hover {
+  border-color: #B33E2B;
+  color: #B33E2B;
+  background: #FAF1EE;
+}
+#page-monster .monster-header-controls .btn-icon .svg-icon-mini {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+}
+
 @media (min-width: 769px) {
   #page-games #game-menu.game-menu:not(.hidden) {
     display: grid !important;
@@ -2260,8 +2362,18 @@ body.in-vocab-exercise .vocab-bottom-action-bar {
     width: 100%;
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 8px;
+  }
+
+  #page-monster .shell-page-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  #page-monster .monster-header-controls .btn-icon {
+    white-space: nowrap;
   }
 
   #page-monster .ms-pill-selector {
@@ -2439,4 +2551,515 @@ body[data-page="guru"] .btn-table-delete {
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+/* 10. SAKUGA RADIO (Washi & Ink) */
+sakuga-radio {
+  --sk-card: #FFFFFF;
+  --sk-ink: #C5B9AC;
+  --sk-pri: #B33E2B;
+  --sk-acc: #B33E2B;
+  --sk-bw: 2px;
+  display: block;
+}
+sakuga-radio.ms-speed-sakuga::part(group) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+sakuga-radio.blast-voice-sakuga::part(group) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+sakuga-radio.ms-speed-sakuga::part(option),
+sakuga-radio.blast-voice-sakuga::part(option) {
+  background: #FAF7F2;
+  border: 1.5px solid #E5DCD2;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #2B211E;
+  box-shadow: 0 1px 4px rgba(43, 33, 30, 0.08);
+  min-height: 44px;
+}
+sakuga-radio.ms-speed-sakuga::part(dot),
+sakuga-radio.blast-voice-sakuga::part(dot) {
+  width: 22px;
+  height: 22px;
+  box-shadow: 0 1px 3px rgba(43, 33, 30, 0.08);
+}
+@media (max-width: 640px) {
+  sakuga-radio.ms-speed-sakuga::part(group),
+  sakuga-radio.blast-voice-sakuga::part(group) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 11. KANA BLAST WASHI & INK RE-THEME (NO NEON) */
+.blast-lobby-hero code {
+  background: #FAF1EE !important;
+  color: #B33E2B !important;
+  border: 1px solid #F1D6CF !important;
+}
+.blast-pill:hover {
+  border-color: #B33E2B !important;
+  color: #B33E2B !important;
+  background: #FAF1EE !important;
+}
+.blast-pill.active {
+  background: #B33E2B !important;
+  border-color: #B33E2B !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(43, 33, 30, 0.14) !important;
+}
+.blast-pill .pill-badge {
+  background: #C98A2C !important;
+  color: #FFFFFF !important;
+}
+.blast-pill.active .pill-badge {
+  background: #FFFFFF !important;
+  color: #B33E2B !important;
+}
+.blast-stat-card .stat-card-val.gold-val {
+  color: #B33E2B !important;
+}
+.blast-stat-card .stat-card-val.cyan-val {
+  color: #2B211E !important;
+}
+.blast-hud {
+  background: #231C19 !important;
+  border-color: #3A302B !important;
+  color: #FAF6F0 !important;
+}
+.blast-hud-row-top {
+  background: #2B211E !important;
+  border-bottom-color: rgba(250, 246, 240, 0.08) !important;
+}
+.blast-hud-row-target {
+  background: #1F1916 !important;
+}
+.blast-hud-btn,
+.blast-hud-back-pill,
+.blast-timer-pill,
+.blast-combo-pill,
+.blast-score-pill {
+  background: #332925 !important;
+  border-color: #4A3E38 !important;
+  color: #FAF6F0 !important;
+}
+.blast-hud-btn:hover,
+.blast-hud-back-pill:hover {
+  background: #4A3E38 !important;
+  border-color: #6B5E55 !important;
+}
+.blast-hud-mode-pill {
+  background: rgba(179, 62, 43, 0.22) !important;
+  border-color: rgba(229, 169, 156, 0.45) !important;
+  color: #F4C9BF !important;
+}
+.blast-score-pill {
+  color: #F4C9BF !important;
+}
+.blast-combo-pill.active {
+  background: #C98A2C !important;
+  border-color: #C98A2C !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(43, 33, 30, 0.25) !important;
+}
+.blast-holo-target-box {
+  background: #2B211E !important;
+  border-color: #4A3E38 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+}
+.holo-target-label {
+  color: #E5A99C !important;
+}
+.holo-target-romaji,
+.blast-target-romaji {
+  color: #FAF6F0 !important;
+  text-shadow: none !important;
+}
+.holo-target-sub,
+.blast-target-sub {
+  color: #D5C9BC !important;
+}
+.blast-target-speaker-btn {
+  background: rgba(179, 62, 43, 0.22) !important;
+  border-color: rgba(229, 169, 156, 0.45) !important;
+  color: #FAF6F0 !important;
+}
+.blast-target-speaker-btn:hover {
+  background: #B33E2B !important;
+  box-shadow: none !important;
+}
+.blast-arena {
+  background: #191412 !important;
+  box-shadow: 0 12px 28px -4px rgba(43, 33, 30, 0.28) !important;
+}
+.blast-arena-bg {
+  background-image:
+    radial-gradient(circle at 50% 100%, rgba(179, 62, 43, 0.14) 0%, transparent 58%),
+    linear-gradient(rgba(250, 246, 240, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(250, 246, 240, 0.035) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 36px 36px, 36px 36px !important;
+}
+.bubble-char {
+  color: #FAF6F0 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
+}
+.blast-bubble.theme-cyan {
+  background: #3E6B89 !important;
+  border: 2px solid #8AB4CE !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28) !important;
+}
+.blast-bubble.theme-indigo {
+  background: #4A5568 !important;
+  border: 2px solid #A0AEC0 !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28) !important;
+}
+.blast-bubble.theme-violet {
+  background: #6D4C7D !important;
+  border: 2px solid #B99BC9 !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28) !important;
+}
+.blast-bubble.theme-emerald {
+  background: #437856 !important;
+  border: 2px solid #8EC0A0 !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28) !important;
+}
+.blast-bubble.theme-amber {
+  background: #9E6A26 !important;
+  border: 2px solid #DFB77B !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28) !important;
+}
+.blast-bubble.theme-rose {
+  background: #B33E2B !important;
+  border: 2px solid #E5A99C !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28) !important;
+}
+.blast-crosshair {
+  border-color: rgba(229, 169, 156, 0.85) !important;
+  box-shadow: none !important;
+}
+.blast-crosshair::before,
+.blast-crosshair::after {
+  background: rgba(229, 169, 156, 0.9) !important;
+}
+.blast-shockwave {
+  border-color: #E5A99C !important;
+  box-shadow: none !important;
+}
+.blast-barrel-rail {
+  background: linear-gradient(180deg, #B33E2B 0%, #8F2F20 100%) !important;
+  box-shadow: none !important;
+}
+.blast-barrel-core {
+  background: #FAF6F0 !important;
+  box-shadow: none !important;
+}
+.blast-muzzle-glow {
+  background: radial-gradient(circle, #FAF6F0 0%, #E5A99C 60%, transparent 80%) !important;
+}
+.blast-muzzle-flash {
+  background: radial-gradient(circle, #FAF6F0 0%, #B33E2B 45%, rgba(179, 62, 43, 0) 75%) !important;
+}
+.blast-cannon-mount {
+  background: linear-gradient(180deg, #332925 0%, #1F1916 100%) !important;
+  border-color: #B33E2B !important;
+  box-shadow: 0 -2px 12px rgba(43, 33, 30, 0.35) !important;
+}
+.blast-mount-ring,
+.blast-mount-core {
+  border-color: #E5A99C !important;
+  box-shadow: none !important;
+}
+.blast-mount-core {
+  background: #2B211E !important;
+}
+.blast-mount-symbol {
+  color: #FAF6F0 !important;
+  text-shadow: none !important;
+}
+.blast-laser-beam {
+  background: linear-gradient(90deg, #FAF6F0, #E5A99C 45%, #B33E2B 100%) !important;
+  box-shadow: none !important;
+}
+
+/* Keep shell header visible in mini-game lobby (matching Sky Atk Defense) */
+body:not(.game-locked) #page-games.is-in-game .shell-page-header,
+body.game-active:not(.game-locked) #page-games .shell-page-header {
+  display: block !important;
+}
+
+/* Prevent 3-line title + Kanji glyph wrapping on mobile headers */
+.shell-page-title-line {
+  display: flex !important;
+  align-items: baseline !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+.shell-page-title {
+  line-height: 1.15 !important;
+}
+.shell-page-glyph {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Clean Washi & Ink polish for Pasangkan Kata & Mini-Game stages */
+#page-games .pm-stage {
+  background: #FFFFFF !important;
+  border: 1px solid #E5DCD2 !important;
+  border-radius: 16px !important;
+  padding: 18px !important;
+  box-shadow: 0 2px 8px rgba(43, 33, 30, 0.06) !important;
+}
+#page-games .pm-instruction {
+  background: #FAF7F2 !important;
+  border: 1px solid #E5DCD2 !important;
+  color: #6B5E55 !important;
+  border-radius: 10px !important;
+}
+#page-games .pm-tile {
+  background: #FAF7F2 !important;
+  border: 1.5px solid #E5DCD2 !important;
+  border-radius: 12px !important;
+  color: #2B211E !important;
+  box-shadow: 0 1px 4px rgba(43, 33, 30, 0.06) !important;
+}
+#page-games .pm-tile:hover:not(:disabled) {
+  border-color: #B33E2B !important;
+  background: #FAF1EE !important;
+}
+#page-games .pm-tile.is-selected {
+  border-color: #B33E2B !important;
+  background: #FAF1EE !important;
+  color: #B33E2B !important;
+}
+#page-games .pm-tile.is-matched {
+  background: #F0F6F2 !important;
+  border-color: #D0E4D7 !important;
+  color: #437856 !important;
+}
+
+/* Word Builder & Speed Quiz Feedback (Washi & Ink) */
+#page-games .wb-stage {
+  max-width: 680px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border: 1px solid #E5DCD2;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(43, 33, 30, 0.06);
+}
+#page-games .wb-hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#page-games .wb-hud-item {
+  background: #FAF7F2;
+  border: 1px solid #E5DCD2;
+  border-radius: 10px;
+  padding: 8px 4px;
+  text-align: center;
+  min-width: 0;
+}
+#page-games .wb-hud-label {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #6B5E55;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+#page-games .wb-hud-val {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #2B211E;
+}
+#page-games .wb-hud-val.is-accent {
+  color: #B33E2B;
+}
+#page-games .wb-progress-track {
+  height: 6px;
+  background: #F0E9E1;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+#page-games .wb-progress-fill {
+  height: 100%;
+  background: #B33E2B;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+#page-games .wb-target {
+  background: #FAF7F2 !important;
+  border: 1px solid #E5DCD2 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  margin-bottom: 14px !important;
+}
+#page-games .wb-slot {
+  background: #FFFFFF !important;
+  border: 1.5px dashed #C5B9AC !important;
+  color: #2B211E !important;
+  cursor: pointer;
+}
+#page-games .wb-slot.filled {
+  border-style: solid !important;
+  border-color: #2B211E !important;
+}
+#page-games .wb-slot.is-correct {
+  background: #F0F6F2 !important;
+  border-color: #437856 !important;
+  color: #437856 !important;
+}
+#page-games .wb-slot.is-wrong {
+  background: #FAF1EE !important;
+  border-color: #B33E2B !important;
+  color: #B33E2B !important;
+}
+#page-games .wb-feedback {
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border: 1px solid #E5DCD2;
+  text-align: center;
+}
+#page-games .wb-feedback.hidden {
+  display: none;
+}
+#page-games .wb-feedback.is-correct {
+  background: #F0F6F2;
+  border-color: #B7D7C2;
+  color: #2B593C;
+}
+#page-games .wb-feedback.is-wrong {
+  background: #FAF1EE;
+  border-color: #F1D6CF;
+  color: #8F2F20;
+}
+#page-games .wb-fb-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+#page-games .wb-fb-detail {
+  font-size: 0.85rem;
+  color: #2B211E;
+}
+#page-games .wb-choices-caption {
+  text-align: center;
+  color: #6B5E55;
+  font-size: 0.84rem;
+  margin-bottom: 10px;
+}
+#page-games .wb-choice {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E5DCD2 !important;
+  color: #2B211E !important;
+  box-shadow: 0 1px 4px rgba(43, 33, 30, 0.06) !important;
+}
+#page-games .wb-choice:hover:not(:disabled):not(.used) {
+  border-color: #B33E2B !important;
+  background: #FAF1EE !important;
+}
+#page-games .wb-btn.submit {
+  background: #B33E2B !important;
+  border-color: #9A3F31 !important;
+  color: #FFFFFF !important;
+}
+#page-games .quiz-option-btn.is-correct {
+  background: #F0F6F2 !important;
+  border-color: #437856 !important;
+  color: #2B593C !important;
+}
+#page-games .quiz-option-btn.is-wrong {
+  background: #FAF1EE !important;
+  border-color: #B33E2B !important;
+  color: #8F2F20 !important;
+}
+
+/* Sakuga Radio in Kuis Pemahaman Modul (Warm Washi & Ink) */
+sakuga-radio.lesson-quiz-sakuga {
+  --sk-card: #FFFFFF;
+  --sk-ink: #C5B9AC;
+  --sk-pri: #B33E2B;
+  --sk-acc: #B33E2B;
+  --sk-bw: 2px;
+  display: block;
+}
+sakuga-radio.lesson-quiz-sakuga.is-correct {
+  --sk-pri: #437856;
+  --sk-acc: #437856;
+}
+sakuga-radio.lesson-quiz-sakuga.is-wrong {
+  --sk-pri: #B33E2B;
+  --sk-acc: #B33E2B;
+}
+sakuga-radio.lesson-quiz-sakuga::part(group) {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+sakuga-radio.lesson-quiz-sakuga::part(option) {
+  background: #FAF7F2;
+  border: 1.5px solid #E5DCD2;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #2B211E;
+  box-shadow: 0 1px 4px rgba(43, 33, 30, 0.08);
+  min-height: 48px;
+}
+sakuga-radio.lesson-quiz-sakuga::part(dot) {
+  width: 22px;
+  height: 22px;
+  box-shadow: 0 1px 3px rgba(43, 33, 30, 0.08);
+}
+.quiz-options-status {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.quiz-options-status.show {
+  display: flex;
+}
+.quiz-status-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid #E5DCD2;
+}
+.quiz-status-chip.is-correct {
+  background: #F0F6F2;
+  border-color: #B7D7C2;
+  color: #2B593C;
+}
+.quiz-status-chip.is-correct .opt-letter-badge {
+  background: #437856;
+  border-color: #437856;
+  color: #FFFFFF;
+}
+.quiz-status-chip.is-wrong {
+  background: #FAF1EE;
+  border-color: #F1D6CF;
+  color: #8F2F20;
+}
+.quiz-status-chip.is-wrong .opt-letter-badge {
+  background: #B33E2B;
+  border-color: #B33E2B;
+  color: #FFFFFF;
 }

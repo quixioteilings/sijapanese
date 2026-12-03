@@ -5792,26 +5792,20 @@ function renderStepKuis(lesson) {
         ` : ''}
 
         <div class="quiz-options-list">
-          ${item.options.map((optText, optIdx) => {
-            const letter = OPTION_LETTERS[optIdx] || String(optIdx + 1);
-            // Bersihkan prefix seperti "A. " atau "A: " dari teks opsi agar rapi
-            const cleanOptText = optText.replace(/^[A-D][\.\:\)]\s*/i, '');
-            const correctIdx = item.correctIndex !== undefined ? item.correctIndex : item.answer;
-
-            let optClass = '';
-            if (hasAnswered) {
-              if (optIdx === correctIdx) optClass = 'correct';
-              else if (optIdx === selectedIdx) optClass = 'wrong';
-            }
-            const disabledAttr = isAlreadyDone ? 'disabled' : '';
-
-            return `
-              <button type="button" class="btn-quiz-option ${optClass}" id="btn-quiz-opt-${qIdx}-${optIdx}" ${disabledAttr} onclick="handleLessonQuizAnswer(${qIdx}, ${optIdx})">
-                <span class="opt-letter-badge">${letter}</span>
-                <span class="opt-text-content">${renderRubyHtml(cleanOptText)}</span>
-              </button>
-            `;
-          }).join('')}
+          <sakuga-radio
+            id="lesson-quiz-radio-${qIdx}"
+            class="lesson-quiz-sakuga ${hasAnswered ? (isCorrect ? 'is-correct' : 'is-wrong') : ''}"
+            label="Pilih jawaban soal ${qIdx + 1}"
+            ${hasAnswered ? `value="${selectedIdx}" disabled` : (isAlreadyDone ? 'disabled' : '')}
+            onchange="handleLessonQuizAnswer(${qIdx}, parseInt(this.value, 10))"
+          >
+            ${item.options.map((optText, optIdx) => {
+              const letter = OPTION_LETTERS[optIdx] || String(optIdx + 1);
+              const cleanOptText = optText.replace(/^[A-D][\.\:\)]\s*/i, '').replace(/<[^>]+>/g, '');
+              const isSel = hasAnswered && optIdx === selectedIdx;
+              return `<option value="${optIdx}"${isSel ? ' selected' : ''}>${letter}. ${escapeHtml(cleanOptText)}</option>`;
+            }).join('')}
+          </sakuga-radio>
         </div>
 
         <div class="quiz-item-feedback ${hasAnswered ? 'show ' + (isCorrect ? 'correct' : 'wrong') : ''}" id="quiz-feedback-${qIdx}">
@@ -5843,6 +5837,16 @@ function renderStepKuis(lesson) {
     `;
   }).join('');
 
+  setTimeout(() => {
+    quizList.forEach((item, qIdx) => {
+      const ans = currentLessonQuizAnswers[qIdx];
+      if (ans !== undefined) {
+        const cIdx = item.correctIndex !== undefined ? item.correctIndex : item.answer;
+        applySakugaQuizOptionColors(document.getElementById(`lesson-quiz-radio-${qIdx}`), cIdx, ans.selectedOptIdx);
+      }
+    });
+  }, 0);
+
   return `
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 7 • Kuis Evaluasi</span>
@@ -5866,7 +5870,7 @@ function renderStepKuis(lesson) {
           ${quizList.map((_, pIdx) => {
             const isAns = currentLessonQuizAnswers[pIdx] !== undefined;
             const isCur = pIdx === currentActiveQuizIndex;
-            return `<button type="button" class="quiz-q-pill-btn ${isCur ? 'active' : ''} ${isAns ? 'answered' : ''}" id="quiz-q-pill-${pIdx}" onclick="goToNextQuizQuestion(${pIdx})" aria-label="Buka Soal ${pIdx + 1}" style="width:34px; height:34px; border-radius:8px; border:1px solid ${isCur ? '#B33E2B' : (isAns ? '#86EFAC' : '#E8DEC8')}; background:${isCur ? '#B33E2B' : (isAns ? '#F0FDF4' : '#FAF7F2')}; color:${isCur ? '#FFFFFF' : (isAns ? '#166534' : '#5C554E')}; font-size:0.85rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box;">${pIdx + 1}</button>`;
+            return `<button type="button" class="quiz-q-pill-btn ${isCur ? 'active' : ''} ${isAns ? 'answered' : ''}" id="quiz-q-pill-${pIdx}" onclick="goToNextQuizQuestion(${pIdx})" aria-label="Buka Soal ${pIdx + 1}" style="width:34px; height:34px; border-radius:8px; border:1px solid ${isCur ? '#B33E2B' : (isAns ? '#B7D7C2' : '#E5DCD2')}; background:${isCur ? '#B33E2B' : (isAns ? '#F0F6F2' : '#FAF7F2')}; color:${isCur ? '#FFFFFF' : (isAns ? '#2B593C' : '#6B5E55')}; font-size:0.85rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box;">${pIdx + 1}</button>`;
           }).join('')}
         </div>
       </div>
@@ -5994,14 +5998,37 @@ function retakeLessonQuiz(lessonId) {
 }
 window.retakeLessonQuiz = retakeLessonQuiz;
 
-// Menjawab Opsi Kuis Interaktif (Bisa Diganti-Ganti Sebelum Selesai)
+function applySakugaQuizOptionColors(radioEl, correctIdx, selectedOptIdx) {
+  if (!radioEl || !radioEl.shadowRoot) return;
+  const labels = radioEl.shadowRoot.querySelectorAll('label');
+  labels.forEach((lbl, idx) => {
+    lbl.style.setProperty('opacity', '1', 'important');
+    lbl.style.setProperty('cursor', 'default', 'important');
+    const dot = lbl.querySelector('.dot');
+    if (idx === correctIdx) {
+      lbl.style.setProperty('background', '#E4F1E8', 'important');
+      lbl.style.setProperty('border-color', '#437856', 'important');
+      lbl.style.setProperty('color', '#244D33', 'important');
+      if (dot) dot.style.setProperty('border-color', '#437856', 'important');
+    } else if (idx === selectedOptIdx) {
+      lbl.style.setProperty('background', '#FBE9E5', 'important');
+      lbl.style.setProperty('border-color', '#B33E2B', 'important');
+      lbl.style.setProperty('color', '#8F2F20', 'important');
+      if (dot) dot.style.setProperty('border-color', '#B33E2B', 'important');
+    } else {
+      lbl.style.setProperty('opacity', '0.62', 'important');
+    }
+  });
+}
+
+// Menjawab Opsi Kuis Interaktif (Terkunci Setelah Dipilih)
 function handleLessonQuizAnswer(qIdx, selectedOptIdx) {
   const lesson = LESSON_DETAIL_DATA[currentLessonId] || LESSON_DETAIL_DATA[1];
   const qItem = (lesson.quiz || [])[qIdx];
   if (!qItem) return;
 
   const saved = getSavedLessonQuiz(lesson.id);
-  if (saved) return;
+  if (saved || currentLessonQuizAnswers[qIdx] !== undefined) return;
 
   const correctIdx = qItem.correctIndex !== undefined ? qItem.correctIndex : qItem.answer;
   const isCorrect = selectedOptIdx === correctIdx;
@@ -6017,18 +6044,13 @@ function handleLessonQuizAnswer(qIdx, selectedOptIdx) {
     pillBtn.classList.add('answered');
   }
 
-  // Update styling opsi pada nomor soal ini (opsi lain tidak dinonaktifkan, bisa diubah)
-  qItem.options.forEach((_, optIdx) => {
-    const btn = document.getElementById(`btn-quiz-opt-${qIdx}-${optIdx}`);
-    if (btn) {
-      btn.classList.remove('correct', 'wrong');
-      if (optIdx === correctIdx) {
-        btn.classList.add('correct');
-      } else if (optIdx === selectedOptIdx) {
-        btn.classList.add('wrong');
-      }
-    }
-  });
+  const radioEl = document.getElementById(`lesson-quiz-radio-${qIdx}`);
+  if (radioEl) {
+    radioEl.classList.remove('is-correct', 'is-wrong');
+    radioEl.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+    radioEl.disabled = true;
+    applySakugaQuizOptionColors(radioEl, correctIdx, selectedOptIdx);
+  }
 
   if (card) {
     card.classList.remove('answered-correct', 'answered-wrong');
@@ -6037,14 +6059,14 @@ function handleLessonQuizAnswer(qIdx, selectedOptIdx) {
 
   if (isCorrect) {
     if (typeof playPositiveChime === 'function') playPositiveChime();
-    if (statusBadge) statusBadge.innerHTML = '<span style="font-size:0.82rem; font-weight:700; color:#16A34A;">✓ Jawaban Tepat</span>';
+    if (statusBadge) statusBadge.innerHTML = '<span style="font-size:0.82rem; font-weight:700; color:#437856;">✓ Jawaban Tepat</span>';
     if (feedbackEl) {
       feedbackEl.className = 'quiz-item-feedback show correct';
       feedbackEl.innerHTML = `<strong>Tepat Sekali!</strong> ${escapeHtml(qItem.explanation || 'Pemahaman konsep kamu sudah tepat.')}`;
     }
   } else {
     if (typeof playNegativeTone === 'function') playNegativeTone();
-    if (statusBadge) statusBadge.innerHTML = '<span style="font-size:0.82rem; font-weight:700; color:#DC2626;">✗ Belum Tepat</span>';
+    if (statusBadge) statusBadge.innerHTML = '<span style="font-size:0.82rem; font-weight:700; color:#B33E2B;">✗ Belum Tepat</span>';
     if (feedbackEl) {
       feedbackEl.className = 'quiz-item-feedback show wrong';
       const cleanCorrectAnswerText = (qItem.options[correctIdx] || '').replace(/^[A-D][\.\:\)]\s*/i, '');
@@ -6443,18 +6465,12 @@ function renderStepSelesai(lesson) {
 
       <div class="celebrate-actions">
         ${hasNext ? `
-          <button type="button" class="btn-celebrate-primary" onclick="openLesson(${nextId})">
-            <span>Lanjut ke Pelajaran ${nextId} &rarr;</span>
-          </button>
+          <sakuga-button onclick="openLesson(${nextId})">Lanjut ke Pelajaran ${nextId}</sakuga-button>
         ` : ''}
 
         <div class="celebrate-sub-actions">
-          <button type="button" class="btn-celebrate-secondary" onclick="goToLessonStep(currentLessonStepIndex - 2)">
-            <span>Review Kuis</span>
-          </button>
-          <button type="button" class="btn-celebrate-secondary" onclick="closeLessonToCatalog()">
-            <span>Kembali ke Katalog Modul</span>
-          </button>
+          <sakuga-button variant="secondary" onclick="goToLessonStep(currentLessonStepIndex - 2)">Review Kuis</sakuga-button>
+          <sakuga-button variant="secondary" onclick="closeLessonToCatalog()">Kembali ke Katalog Modul</sakuga-button>
         </div>
       </div>
     </div>

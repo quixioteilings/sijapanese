@@ -2220,26 +2220,26 @@ button, input, select, textarea {
   flex: 1;
 }
 
-/* Status Jawaban: Benar / Salah */
+/* Status Jawaban: Benar / Salah (Warm Matcha & Warm Cinnabar) */
 .btn-quiz-option.correct {
-  background: #F0FDF4 !important;
-  border-color: #16A34A !important;
-  color: #14532D !important;
+  background: #F0F6F2 !important;
+  border-color: #437856 !important;
+  color: #2B593C !important;
 }
 .btn-quiz-option.correct .opt-letter-badge {
-  background: #16A34A !important;
-  border-color: #16A34A !important;
+  background: #437856 !important;
+  border-color: #437856 !important;
   color: #FFFFFF !important;
 }
 
 .btn-quiz-option.wrong {
-  background: #FEF2F2 !important;
-  border-color: #DC2626 !important;
-  color: #7F1D1D !important;
+  background: #FAF1EE !important;
+  border-color: #B33E2B !important;
+  color: #8F2F20 !important;
 }
 .btn-quiz-option.wrong .opt-letter-badge {
-  background: #DC2626 !important;
-  border-color: #DC2626 !important;
+  background: #B33E2B !important;
+  border-color: #B33E2B !important;
   color: #FFFFFF !important;
 }
 
@@ -2257,14 +2257,14 @@ button, input, select, textarea {
   display: block;
 }
 .quiz-item-feedback.correct {
-  background: #F0FDF4;
-  border: 1px solid #BBF7D0;
-  color: #166534;
+  background: #F0F6F2;
+  border: 1px solid #B7D7C2;
+  color: #2B593C;
 }
 .quiz-item-feedback.wrong {
-  background: #FEF2F2;
-  border: 1px solid #FECACA;
-  color: #991B1B;
+  background: #FAF1EE;
+  border: 1px solid #F1D6CF;
+  color: #8F2F20;
 }
 
 @keyframes feedbackSlideDown {

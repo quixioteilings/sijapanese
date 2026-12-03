@@ -101,9 +101,7 @@
           <span class="vocab-action-heading">Latihan</span>
           <span class="vocab-action-meta" id="vocab-action-meta">Semua · 206 kata</span>
         </div>
-        <button type="button" class="btn-start-vocab-practice" id="vocab-btn-open-practice" onclick="openVocabPracticeSheet()">
-          Mulai Latihan
-        </button>
+        <sakuga-button id="vocab-btn-open-practice" onclick="openVocabPracticeSheet()">Mulai Latihan</sakuga-button>
       </aside>
 
       <!-- DETAIL KATA BOTTOM SHEET DIALOG (FASE 2) -->

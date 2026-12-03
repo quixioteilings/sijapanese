@@ -5903,8 +5903,9 @@ body {
   margin: 0 auto;
 }
 .blast-lobby-hero code {
-  background: #E0F2FE;
-  color: #0369A1;
+  background: #FAF1EE;
+  color: #B33E2B;
+  border: 1px solid #F1D6CF;
   padding: 2px 7px;
   border-radius: 6px;
   font-weight: 700;
@@ -5951,19 +5952,19 @@ body {
   gap: 8px;
 }
 .blast-pill:hover {
-  border-color: #0284C7;
-  color: #0284C7;
-  background: #F0F9FF;
+  border-color: #B33E2B;
+  color: #B33E2B;
+  background: #FAF1EE;
 }
 .blast-pill.active {
-  background: #0284C7;
-  border-color: #0284C7;
-  color: white;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+  background: #B33E2B;
+  border-color: #B33E2B;
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(43, 33, 30, 0.14);
 }
 .blast-pill .pill-badge {
-  background: #F59E0B;
-  color: white;
+  background: #C98A2C;
+  color: #FFFFFF;
   font-size: 0.65rem;
   font-weight: 700;
   padding: 2px 6px;
@@ -5972,7 +5973,7 @@ body {
 }
 .blast-pill.active .pill-badge {
   background: var(--card);
-  color: #D97706;
+  color: #B33E2B;
 }
 
 .blast-lobby-stats-row {
@@ -6000,10 +6001,10 @@ body {
   font-weight: 700;
 }
 .stat-card-val.gold-val {
-  color: #D97706;
+  color: #B33E2B;
 }
 .stat-card-val.cyan-val {
-  color: #0284C7;
+  color: #2B211E;
   font-size: 1.05rem;
 }
 
@@ -6012,24 +6013,24 @@ body {
   justify-content: center;
 }
 .blast-start-btn {
-  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
-  color: white;
-  border: none;
-  border-radius: var(--radius-pill);
-  padding: 16px 38px;
-  font-size: 1.05rem;
+  background: #B33E2B;
+  color: #FFFFFF;
+  border: 1px solid #9A3F31;
+  border-radius: 12px;
+  padding: 14px 32px;
+  font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 12px;
-  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+  gap: 10px;
+  box-shadow: 0 2px 6px rgba(43, 33, 30, 0.14);
   transition: var(--transition);
 }
 .blast-start-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(2, 132, 199, 0.5);
-  background: linear-gradient(135deg, #0369A1 0%, #075985 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(43, 33, 30, 0.18);
+  background: #9A3F31;
 }
 .blast-start-btn .svg-icon {
   width: 1.3rem;
@@ -6056,11 +6057,11 @@ body {
 .blast-hud {
   display: flex;
   flex-direction: column;
-  background: #0B1120;
+  background: #231C19;
   border-radius: var(--radius) var(--radius) 0 0;
-  border: 1px solid #1E293B;
-  border-bottom: 1px solid #1E293B;
-  color: white;
+  border: 1px solid #3A302B;
+  border-bottom: 1px solid #3A302B;
+  color: #FAF6F0;
   width: 100%;
   box-sizing: border-box;
   overflow: hidden;
@@ -6070,8 +6071,8 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 10px 16px;
-  background: #0F172A;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: #2B211E;
+  border-bottom: 1px solid rgba(250, 246, 240, 0.08);
   gap: 10px;
   flex-wrap: wrap;
   width: 100%;
@@ -6082,7 +6083,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 6px 16px;
-  background: radial-gradient(circle at 50% 50%, rgba(2, 132, 199, 0.15) 0%, #080D1A 100%);
+  background: #1F1916;
   gap: 12px;
   width: 100%;
   height: 54px;
@@ -6098,9 +6099,9 @@ body {
   gap: 8px;
 }
 .blast-hud-btn {
-  background: #1E293B;
-  border: 1px solid #334155;
-  color: #E2E8F0;
+  background: #332925;
+  border: 1px solid #4A3E38;
+  color: #FAF6F0;
   padding: 6px 14px;
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
@@ -6112,8 +6113,8 @@ body {
   transition: var(--transition);
 }
 .blast-hud-btn:hover {
-  background: #334155;
-  color: white;
+  background: #4A3E38;
+  color: #FFFFFF;
 }
 .blast-hud-btn.icon-only {
   padding: 6px;
@@ -6122,9 +6123,9 @@ body {
   justify-content: center;
 }
 .blast-hud-mode-pill {
-  background: rgba(2, 132, 199, 0.2);
-  border: 1px solid rgba(56, 189, 248, 0.4);
-  color: #38BDF8;
+  background: rgba(179, 62, 43, 0.2);
+  border: 1px solid rgba(179, 62, 43, 0.5);
+  color: #F4C9BF;
   font-size: 0.76rem;
   font-weight: 700;
   padding: 4px 10px;
@@ -6132,13 +6133,13 @@ body {
 }
 
 .blast-timer-pill {
-  background: #1E293B;
-  border: 1px solid #334155;
+  background: #332925;
+  border: 1px solid #4A3E38;
   padding: 6px 14px;
   border-radius: var(--radius-pill);
   font-size: 0.88rem;
   font-weight: 700;
-  color: #E2E8F0;
+  color: #FAF6F0;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -6165,11 +6166,11 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(2, 132, 199, 0.18);
-  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: #2B211E;
+  border: 1px solid #4A3E38;
   padding: 4px 18px;
   border-radius: var(--radius-pill);
-  box-shadow: 0 0 16px rgba(2, 132, 199, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   height: 42px;
   max-height: 42px;
   box-sizing: border-box;
@@ -6179,9 +6180,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #1E293B;
-  border: 1px solid #334155;
-  color: #E2E8F0;
+  background: #332925;
+  border: 1px solid #4A3E38;
+  color: #FAF6F0;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   font-size: 0.78rem;
@@ -6191,9 +6192,9 @@ body {
   flex-shrink: 0;
 }
 .blast-hud-back-pill:hover {
-  background: #334155;
+  background: #4A3E38;
   color: #FFFFFF;
-  border-color: #64748B;
+  border-color: #6B5E55;
 }
 .holo-target-group {
   display: inline-flex;
@@ -6207,7 +6208,7 @@ body {
 .holo-target-label {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #38BDF8;
+  color: #E5A99C;
   letter-spacing: 0.08em;
   flex-shrink: 0;
 }
@@ -6215,8 +6216,8 @@ body {
   font-family: var(--font-base);
   font-size: 1.25rem;
   font-weight: 700;
-  color: #FFFFFF;
-  text-shadow: 0 0 14px #38BDF8;
+  color: #FAF6F0;
+  text-shadow: none;
   letter-spacing: 0.02em;
   white-space: nowrap;
   overflow: hidden;
@@ -6240,9 +6241,9 @@ body {
   line-height: 1.2;
 }
 .blast-target-speaker-btn {
-  background: rgba(56, 189, 248, 0.15);
-  border: 1px solid rgba(56, 189, 248, 0.4);
-  color: #38BDF8;
+  background: rgba(179, 62, 43, 0.22);
+  border: 1px solid rgba(229, 169, 156, 0.45);
+  color: #FAF6F0;
   width: 26px;
   height: 26px;
   border-radius: 50%;
@@ -6255,45 +6256,44 @@ body {
   vertical-align: middle;
 }
 .blast-target-speaker-btn:hover {
-  background: #38BDF8;
-  color: #0F172A;
-  transform: scale(1.1);
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+  background: #B33E2B;
+  color: #FFFFFF;
+  transform: scale(1.06);
 }
 .blast-hud-hint {
   font-size: 0.72rem;
-  color: #64748B;
+  color: #A3968B;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .blast-combo-pill {
-  background: #1E293B;
-  border: 1px solid #334155;
+  background: #332925;
+  border: 1px solid #4A3E38;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
   font-size: 0.78rem;
   font-weight: 700;
-  color: #94A3B8;
+  color: #D5C9BC;
   transition: var(--transition);
 }
 .blast-combo-pill.active {
-  background: linear-gradient(135deg, #D97706, #EA580C);
-  border-color: #F59E0B;
-  color: white;
-  box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+  background: #C98A2C;
+  border-color: #C98A2C;
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(43, 33, 30, 0.25);
   animation: comboPulse 0.4s ease;
 }
 
 .blast-score-pill {
-  background: #1E293B;
-  border: 1px solid #334155;
+  background: #332925;
+  border: 1px solid #4A3E38;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
   font-size: 0.85rem;
   font-weight: 700;
-  color: #F59E0B;
+  color: #F4C9BF;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -6303,22 +6303,20 @@ body {
 .blast-arena {
   position: relative;
   height: 540px;
-  background: #070B14;
+  background: #191412;
   border-radius: 0 0 var(--radius) var(--radius);
   overflow: hidden;
-  box-shadow: 0 16px 36px -4px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 12px 28px -4px rgba(43, 33, 30, 0.28);
   user-select: none;
 }
 .blast-arena-bg {
   position: absolute;
   inset: 0;
-  background-image: 
-    radial-gradient(circle at 50% 100%, rgba(2, 132, 199, 0.18) 0%, transparent 60%),
-    radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 45%),
-    radial-gradient(circle at 80% 30%, rgba(236, 72, 153, 0.10) 0%, transparent 45%),
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  background-image:
+    radial-gradient(circle at 50% 100%, rgba(179, 62, 43, 0.14) 0%, transparent 58%),
+    linear-gradient(rgba(250, 246, 240, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(250, 246, 240, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
   pointer-events: none;
 }
 
@@ -6378,44 +6376,44 @@ body {
   font-family: var(--font-jp);
   font-size: 1.55rem;
   font-weight: 700;
-  color: #FFFFFF;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 10px currentColor;
+  color: #FAF6F0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
   letter-spacing: -0.02em;
 }
 .bubble-char.small-text {
   font-size: 1.15rem;
 }
 
-/* BUBBLE COLOR THEMES */
+/* BUBBLE COLOR THEMES (Washi & Ink Matte Tokens) */
 .blast-bubble.theme-cyan {
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.5) 0%, rgba(56, 189, 248, 0.35) 45%, rgba(2, 132, 199, 0.7) 100%);
-  border: 2px solid rgba(56, 189, 248, 0.8);
-  box-shadow: 0 0 18px rgba(56, 189, 248, 0.5), inset 0 0 14px rgba(255, 255, 255, 0.4);
+  background: #3E6B89;
+  border: 2px solid #8AB4CE;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
 }
 .blast-bubble.theme-indigo {
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.5) 0%, rgba(129, 140, 248, 0.35) 45%, rgba(67, 56, 202, 0.7) 100%);
-  border: 2px solid rgba(129, 140, 248, 0.8);
-  box-shadow: 0 0 18px rgba(129, 140, 248, 0.5), inset 0 0 14px rgba(255, 255, 255, 0.4);
+  background: #4A5568;
+  border: 2px solid #A0AEC0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
 }
 .blast-bubble.theme-violet {
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.5) 0%, rgba(192, 132, 252, 0.35) 45%, rgba(126, 34, 206, 0.7) 100%);
-  border: 2px solid rgba(192, 132, 252, 0.8);
-  box-shadow: 0 0 18px rgba(192, 132, 252, 0.5), inset 0 0 14px rgba(255, 255, 255, 0.4);
+  background: #6D4C7D;
+  border: 2px solid #B99BC9;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
 }
 .blast-bubble.theme-emerald {
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.5) 0%, rgba(52, 211, 153, 0.35) 45%, rgba(4, 120, 87, 0.7) 100%);
-  border: 2px solid rgba(52, 211, 153, 0.8);
-  box-shadow: 0 0 18px rgba(52, 211, 153, 0.5), inset 0 0 14px rgba(255, 255, 255, 0.4);
+  background: #437856;
+  border: 2px solid #8EC0A0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
 }
 .blast-bubble.theme-amber {
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.5) 0%, rgba(251, 191, 36, 0.35) 45%, rgba(180, 83, 9, 0.7) 100%);
-  border: 2px solid rgba(251, 191, 36, 0.8);
-  box-shadow: 0 0 18px rgba(251, 191, 36, 0.5), inset 0 0 14px rgba(255, 255, 255, 0.4);
+  background: #9E6A26;
+  border: 2px solid #DFB77B;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
 }
 .blast-bubble.theme-rose {
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.5) 0%, rgba(244, 114, 182, 0.35) 45%, rgba(190, 24, 93, 0.7) 100%);
-  border: 2px solid rgba(244, 114, 182, 0.8);
-  box-shadow: 0 0 18px rgba(244, 114, 182, 0.5), inset 0 0 14px rgba(255, 255, 255, 0.4);
+  background: #B33E2B;
+  border: 2px solid #E5A99C;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
 }
 
 /* BUBBLE POP & DEFLECT ANIMATIONS */
@@ -6440,14 +6438,13 @@ body {
   position: absolute;
   width: 28px;
   height: 28px;
-  border: 1px solid rgba(56, 189, 248, 0.7);
+  border: 1.5px solid rgba(229, 169, 156, 0.85);
   border-radius: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: 18;
   opacity: 0;
   transition: opacity 0.15s ease;
-  box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
 }
 .blast-crosshair.visible {
   opacity: 1;
@@ -6456,7 +6453,7 @@ body {
 .blast-crosshair::after {
   content: '';
   position: absolute;
-  background: rgba(56, 189, 248, 0.85);
+  background: rgba(229, 169, 156, 0.9);
 }
 .blast-crosshair::before {
   top: 50%;
@@ -6479,8 +6476,7 @@ body {
   height: 24px;
   border-radius: 50%;
   transform: translate(-50%, -50%) scale(1);
-  border: 2.5px solid #38BDF8;
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.8);
+  border: 2.5px solid #E5A99C;
   pointer-events: none;
   z-index: 16;
   animation: blastWaveExpand 0.4s ease-out forwards;
@@ -6549,31 +6545,29 @@ body {
 .blast-barrel-rail {
   width: 8px;
   height: 100%;
-  background: linear-gradient(180deg, #38BDF8 0%, #0369A1 100%);
+  background: linear-gradient(180deg, #B33E2B 0%, #8F2F20 100%);
   border-radius: 4px;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
 }
 .blast-barrel-core {
   width: 8px;
   height: 82%;
   margin-top: 6px;
-  background: #FFFFFF;
+  background: #FAF6F0;
   border-radius: 4px;
-  box-shadow: 0 0 14px #38BDF8, 0 0 24px rgba(56, 189, 248, 0.8);
 }
 .blast-muzzle-glow {
   position: absolute;
   top: -8px;
   width: 20px;
   height: 20px;
-  background: radial-gradient(circle, #FFFFFF 0%, #38BDF8 60%, transparent 80%);
+  background: radial-gradient(circle, #FAF6F0 0%, #E5A99C 60%, transparent 80%);
   border-radius: 50%;
   opacity: 0.75;
   animation: muzzlePulse 1.2s infinite alternate;
 }
 @keyframes muzzlePulse {
   0% { transform: scale(0.9); opacity: 0.6; }
-  100% { transform: scale(1.2); opacity: 0.95; box-shadow: 0 0 14px #38BDF8; }
+  100% { transform: scale(1.2); opacity: 0.95; }
 }
 
 .blast-muzzle-flash {
@@ -6581,7 +6575,7 @@ body {
   top: -24px;
   width: 48px;
   height: 48px;
-  background: radial-gradient(circle, #FFFFFF 0%, #38BDF8 45%, rgba(56, 189, 248, 0) 75%);
+  background: radial-gradient(circle, #FAF6F0 0%, #B33E2B 45%, rgba(179, 62, 43, 0) 75%);
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
@@ -6601,10 +6595,10 @@ body {
   width: 150px;
   height: 52px;
   border-radius: 75px 75px 0 0;
-  background: linear-gradient(180deg, #1E293B 0%, #0B1120 100%);
-  border: 3px solid #0284C7;
+  background: linear-gradient(180deg, #332925 0%, #1F1916 100%);
+  border: 3px solid #B33E2B;
   border-bottom: none;
-  box-shadow: 0 -4px 24px rgba(2, 132, 199, 0.5), inset 0 2px 14px rgba(56, 189, 248, 0.4);
+  box-shadow: 0 -2px 12px rgba(43, 33, 30, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6616,26 +6610,23 @@ body {
   width: 86px;
   height: 16px;
   border-radius: 50%;
-  border: 2px solid #38BDF8;
-  box-shadow: 0 0 10px #38BDF8;
+  border: 2px solid #E5A99C;
 }
 .blast-mount-core {
   width: 48px;
   height: 26px;
-  background: #0F172A;
-  border: 2px solid #38BDF8;
+  background: #2B211E;
+  border: 2px solid #E5A99C;
   border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 0 8px rgba(56, 189, 248, 0.6);
 }
 .blast-mount-symbol {
-  color: #38BDF8;
+  color: #FAF6F0;
   font-family: var(--font-jp);
   font-weight: 700;
   font-size: 13px;
-  text-shadow: 0 0 8px #38BDF8;
 }
 @keyframes pulseDot {
   0% { opacity: 0.4; }
@@ -6646,8 +6637,8 @@ body {
   font-family: var(--font-base);
   font-size: 1.65rem;
   font-weight: 700;
-  color: #FFFFFF;
-  text-shadow: 0 0 16px #38BDF8, 0 0 30px rgba(56, 189, 248, 0.6);
+  color: #FAF6F0;
+  text-shadow: none;
   letter-spacing: 0.02em;
   line-height: 1.1;
   transition: transform 0.2s ease;
@@ -6656,14 +6647,14 @@ body {
   animation: reloadPulse 0.3s ease;
 }
 @keyframes reloadPulse {
-  0% { opacity: 0.6; filter: brightness(1.2); }
-  50% { opacity: 1; filter: brightness(1.5) drop-shadow(0 0 10px rgba(56, 189, 248, 0.8)); color: #F59E0B; }
-  100% { opacity: 1; filter: brightness(1); color: #FFFFFF; }
+  0% { opacity: 0.6; }
+  50% { opacity: 1; color: #E5A99C; }
+  100% { opacity: 1; color: #FAF6F0; }
 }
 
 .blast-target-sub {
   font-size: 0.74rem;
-  color: #94A3B8;
+  color: #D5C9BC;
   font-weight: 600;
   margin-top: 2px;
 }
@@ -6673,8 +6664,7 @@ body {
   position: absolute;
   height: 6px;
   transform-origin: 0 50%;
-  background: linear-gradient(90deg, #FFFFFF, #38BDF8 40%, #818CF8 100%);
-  box-shadow: 0 0 12px #38BDF8, 0 0 20px #818CF8;
+  background: linear-gradient(90deg, #FAF6F0, #E5A99C 45%, #B33E2B 100%);
   border-radius: 4px;
   pointer-events: none;
   z-index: 18;

@@ -16,6 +16,24 @@
       --red-dark: #9A3F31;
       --red-pale: #FAF1EE;
       --red-border: #F1D6CF;
+      --sk-card: #B33E2B;
+      --sk-ink: #FFFFFF;
+      --sk-dim: #6B5E55;
+      --sk-soft: #E5DCD2;
+      --sk-pri: #B33E2B;
+      --sk-pri-ink: #FFFFFF;
+      --sk-acc: #FFFFFF;
+      --sk-track: #E5DCD2;
+      --sk-r: 10px;
+      --sk-bw: 1.5px;
+      --sk-sh: 0 3px 0 #8F2F20;
+      --sk-btn-sh: 0 3px 0 #8F2F20;
+      --sk-btn-line: #8F2F20;
+      --sk-alt-sh: 0 2px 0 #E5DCD2;
+      --sk-alt-line: #D5C9BC;
+      --sk-tick: #2B211E;
+      --sk-fill: #B33E2B;
+      --sk-on-pri: #FFFFFF;
 
       /* Warm Muted Indigo */
       --blue: #3E6B89;
@@ -281,6 +299,42 @@
       color: var(--red);
     }
 
+    sakuga-radio {
+      --sk-card: #FFFFFF;
+      --sk-ink: #C5B9AC;
+      --sk-pri: #B33E2B;
+      --sk-acc: #B33E2B;
+      --sk-bw: 2px;
+      display: block;
+      margin-top: 0.35rem;
+    }
+    sakuga-radio::part(group) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    sakuga-radio::part(option) {
+      background: var(--card-warm);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(43, 33, 30, 0.08);
+      min-height: 46px;
+    }
+    sakuga-radio::part(dot) {
+      width: 22px;
+      height: 22px;
+      box-shadow: 0 1px 3px rgba(43, 33, 30, 0.08);
+    }
+    @media (max-width: 480px) {
+      sakuga-radio::part(group) {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* Custom Photo Upload Card */
     .upload-avatar-box {
       border: 1.5px dashed var(--border);
@@ -469,6 +523,126 @@
       }
     }
   </style>
+  <style>
+    sakuga-button { width: 100%; display: block; }
+    sakuga-button::part(button) {
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-style: normal;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 12px 20px;
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1px solid #8F2F20;
+      box-shadow: 0 2px 6px rgba(43, 33, 30, 0.14);
+      letter-spacing: 0;
+    }
+
+    /* Custom Washi & Ink Dropdown (Kelas / Rombel) */
+    .sij-select {
+      position: relative;
+      width: 100%;
+    }
+    .sij-select-trigger {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.72rem 0.95rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-warm);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+    }
+    .sij-select-trigger:hover {
+      border-color: #C5B9AC;
+      background: #FFFFFF;
+    }
+    .sij-select.is-open .sij-select-trigger,
+    .sij-select-trigger:focus-visible {
+      outline: none;
+      border-color: var(--red);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(179, 62, 43, 0.12);
+    }
+    .sij-select-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--text-soft);
+      flex-shrink: 0;
+      transition: transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1), color 140ms ease;
+    }
+    .sij-select.is-open .sij-select-chevron {
+      transform: rotate(180deg);
+      color: var(--red);
+    }
+    .sij-select-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      z-index: 60;
+      list-style: none;
+      margin: 0;
+      padding: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(43, 33, 30, 0.12);
+      max-height: 256px;
+      overflow-y: auto;
+      animation: sijSelectIn 140ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    .sij-select-menu[hidden] {
+      display: none;
+    }
+    @keyframes sijSelectIn {
+      from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .sij-select-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .sij-select-option:hover,
+    .sij-select-option.is-focused {
+      background: var(--card-warm);
+      color: var(--red);
+    }
+    .sij-select-option[aria-selected="true"] {
+      background: var(--red-pale);
+      color: var(--red);
+      font-weight: 700;
+    }
+    .sij-select-check {
+      width: 15px;
+      height: 15px;
+      color: var(--red);
+      opacity: 0;
+      flex-shrink: 0;
+    }
+    .sij-select-option[aria-selected="true"] .sij-select-check {
+      opacity: 1;
+    }
+  </style>
 </head>
 <body>
 
@@ -506,15 +680,34 @@
           </div>
 
           <div class="form-group">
-            <label for="reg-class">Kelas / Rombel</label>
-            <select name="class_room" id="reg-class">
-              <option value="Kelas X-A">Kelas X-A</option>
-              <option value="Kelas X-B">Kelas X-B</option>
-              <option value="Kelas XI-A">Kelas XI-A</option>
-              <option value="Kelas XI-B">Kelas XI-B</option>
-              <option value="Kelas XII">Kelas XII</option>
-              <option value="Siswa Umum">Siswa Umum / Mandiri</option>
-            </select>
+            <label id="reg-class-label" for="reg-class-trigger">Kelas / Rombel</label>
+            @php
+              $classOptions = [
+                'Kelas X-A' => 'Kelas X-A',
+                'Kelas X-B' => 'Kelas X-B',
+                'Kelas XI-A' => 'Kelas XI-A',
+                'Kelas XI-B' => 'Kelas XI-B',
+                'Kelas XII' => 'Kelas XII',
+                'Siswa Umum' => 'Siswa Umum / Mandiri',
+              ];
+              $selectedClass = old('class_room', 'Kelas X-A');
+              $selectedClassLabel = $classOptions[$selectedClass] ?? 'Kelas X-A';
+            @endphp
+            <div class="sij-select" id="reg-class-select">
+              <input type="hidden" name="class_room" id="reg-class" value="{{ $selectedClass }}" />
+              <button type="button" class="sij-select-trigger" id="reg-class-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="reg-class-label reg-class-value">
+                <span id="reg-class-value">{{ $selectedClassLabel }}</span>
+                <svg class="sij-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <ul class="sij-select-menu" id="reg-class-menu" role="listbox" tabindex="-1" hidden>
+                @foreach($classOptions as $optVal => $optLabel)
+                  <li class="sij-select-option" role="option" data-value="{{ $optVal }}" aria-selected="{{ $selectedClass === $optVal ? 'true' : 'false' }}">
+                    <span>{{ $optLabel }}</span>
+                    <svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  </li>
+                @endforeach
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -525,43 +718,11 @@
 
         <!-- Pilihan Jenis Kelamin (Gender) Siswa -->
         <div class="form-group">
-          <label>Jenis Kelamin Siswa Belajar:</label>
-          <div class="gender-cards-grid">
-            <label class="gender-card-item">
-              <input type="radio" name="gender" value="Laki-laki (MALE)" checked />
-              <div class="gender-card-inner">
-                <div class="gender-icon-wrap">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="10" cy="14" r="5"/>
-                    <line x1="19" y1="5" x2="13.6" y2="10.4"/>
-                    <line x1="19" y1="5" x2="14" y2="5"/>
-                    <line x1="19" y1="5" x2="19" y2="10"/>
-                  </svg>
-                </div>
-                <div>
-                  <span class="gender-title">Laki-laki</span>
-                  <span class="gender-sub">Siswa (MALE)</span>
-                </div>
-              </div>
-            </label>
-
-            <label class="gender-card-item">
-              <input type="radio" name="gender" value="Perempuan (FEMALE)" />
-              <div class="gender-card-inner">
-                <div class="gender-icon-wrap">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="9" r="5"/>
-                    <line x1="12" y1="14" x2="12" y2="21"/>
-                    <line x1="9" y1="18" x2="15" y2="18"/>
-                  </svg>
-                </div>
-                <div>
-                  <span class="gender-title">Perempuan</span>
-                  <span class="gender-sub">Siswi (FEMALE)</span>
-                </div>
-              </div>
-            </label>
-          </div>
+          <label for="reg-gender-radio">Jenis Kelamin Siswa Belajar:</label>
+          <sakuga-radio id="reg-gender-radio" name="gender" label="Jenis Kelamin Siswa Belajar" value="{{ old('gender', 'Laki-laki (MALE)') }}">
+            <option value="Laki-laki (MALE)" {{ old('gender', 'Laki-laki (MALE)') === 'Laki-laki (MALE)' ? 'selected' : '' }}>Laki-laki (Siswa)</option>
+            <option value="Perempuan (FEMALE)" {{ old('gender') === 'Perempuan (FEMALE)' ? 'selected' : '' }}>Perempuan (Siswi)</option>
+          </sakuga-radio>
         </div>
 
         <!-- Foto Profil Siswa (Opsional - Default Anonim) -->
@@ -614,10 +775,9 @@
         </div>
         <div id="pass-match-indicator" class="pass-match-msg"></div>
 
-        <button type="submit" class="btn-submit" id="btn-submit-reg">
-          <span>Daftar Akun Siswa Baru</span>
-          <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
+        <div style="display:flex; justify-content:center; margin-top:8px;">
+          <sakuga-button type="submit" id="btn-submit-reg">Daftar Akun Siswa Baru</sakuga-button>
+        </div>
       </form>
 
       <!-- Informasi Hak Akses Guru Pengajar -->
@@ -703,6 +863,85 @@
       const previewImg = document.getElementById('upload-avatar-preview-img');
       if (previewImg) previewImg.src = "{{ asset('img/avatar_default.svg') }}";
     }
+  </script>
+  <script src="{{ asset('js/button.js') }}?v=4" defer></script>
+  <script src="{{ asset('js/radio.js') }}?v=1" defer></script>
+  <script>
+    (function() {
+      const form = document.querySelector('.register-card form');
+      const btn = document.getElementById('btn-submit-reg');
+      if (form && btn) {
+        form.addEventListener('submit', function() {
+          if (form.checkValidity() && typeof btn.done === 'function') btn.done();
+        });
+      }
+
+      // Custom Washi & Ink Select (Kelas / Rombel)
+      const selectWrap = document.getElementById('reg-class-select');
+      const trigger = document.getElementById('reg-class-trigger');
+      const menu = document.getElementById('reg-class-menu');
+      const hiddenInput = document.getElementById('reg-class');
+      const valueText = document.getElementById('reg-class-value');
+      if (selectWrap && trigger && menu && hiddenInput && valueText) {
+        const options = Array.from(menu.querySelectorAll('.sij-select-option'));
+        const setOpen = (open) => {
+          selectWrap.classList.toggle('is-open', open);
+          trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+          menu.hidden = !open;
+        };
+        const chooseOption = (opt) => {
+          if (!opt) return;
+          const val = opt.getAttribute('data-value') || '';
+          const label = opt.querySelector('span')?.textContent || val;
+          hiddenInput.value = val;
+          valueText.textContent = label;
+          options.forEach(o => o.setAttribute('aria-selected', o === opt ? 'true' : 'false'));
+          setOpen(false);
+          trigger.focus();
+        };
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setOpen(menu.hidden);
+        });
+        options.forEach(opt => {
+          opt.addEventListener('click', (e) => {
+            e.stopPropagation();
+            chooseOption(opt);
+          });
+        });
+        trigger.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setOpen(true);
+            const idx = Math.max(0, options.findIndex(o => o.getAttribute('aria-selected') === 'true'));
+            options.forEach((o, i) => o.classList.toggle('is-focused', i === idx));
+            menu.focus();
+          }
+        });
+        menu.addEventListener('keydown', (e) => {
+          const cur = Math.max(0, options.findIndex(o => o.classList.contains('is-focused') || o.getAttribute('aria-selected') === 'true'));
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            const next = (cur + 1) % options.length;
+            options.forEach((o, i) => o.classList.toggle('is-focused', i === next));
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            const prev = (cur - 1 + options.length) % options.length;
+            options.forEach((o, i) => o.classList.toggle('is-focused', i === prev));
+          } else if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            chooseOption(options[cur]);
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            setOpen(false);
+            trigger.focus();
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (!selectWrap.contains(e.target)) setOpen(false);
+        });
+      }
+    })();
   </script>
 </body>
 </html>

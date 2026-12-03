@@ -41,9 +41,11 @@
     @endif
   </script>
 
+  <script src="{{ asset('js/button.js') }}?v=4" defer></script>
+  <script src="{{ asset('js/radio.js') }}?v=1" defer></script>
   <script src="{{ asset('js/data.js') }}?v=30" defer></script>
   <script src="{{ asset('js/app.js') }}?v=40" defer></script>
-  <script src="{{ asset('js/materi.js') }}?v=37" defer></script>
+  <script src="{{ asset('js/materi.js') }}?v=41" defer></script>
   <script src="{{ asset('js/auth.js') }}?v=30" defer></script>
   @stack('scripts')
   <script>

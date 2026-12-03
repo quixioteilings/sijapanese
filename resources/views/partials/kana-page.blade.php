@@ -73,9 +73,7 @@
       <span class="kana-action-heading">Latihan</span>
       <span class="kana-action-meta" id="{{ $kanaType }}-action-meta">Dasar · 46 huruf</span>
     </div>
-    <button type="button" class="btn-start-practice" id="{{ $kanaType }}-btn-open-sheet" onclick="openKanaPracticeSheet('{{ $kanaType }}')">
-      Mulai Latihan
-    </button>
+    <sakuga-button id="{{ $kanaType }}-btn-open-sheet" onclick="openKanaPracticeSheet('{{ $kanaType }}')">Mulai Latihan</sakuga-button>
   </aside>
 
   <!-- PRACTICE CONFIG BOTTOM SHEET MODAL -->
