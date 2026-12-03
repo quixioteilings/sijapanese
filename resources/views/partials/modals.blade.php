@@ -42,5 +42,13 @@
 {{-- TOAST NOTIFICATION --}}
 <div class="toast-container" id="toast-container"></div>
 
+{{-- ROUTE LOADING POPUP (Sakuga Progress) --}}
+<div id="sij-nav-loading-popup" class="sij-nav-loading-popup" role="dialog" aria-modal="true" aria-labelledby="sij-nav-loading-title" hidden>
+  <div class="sij-nav-loading-card">
+    <div class="sij-nav-loading-title" id="sij-nav-loading-title">Memuat halaman...</div>
+    <sakuga-progress id="sij-nav-progress" label="Memuat halaman pembelajaran" done-label="Siap"></sakuga-progress>
+  </div>
+</div>
+
 {{-- SAVE FILE INPUT (hidden) --}}
 <input type="file" id="save-file-input" accept=".json" style="display:none" onchange="handleImportSave(event)" />

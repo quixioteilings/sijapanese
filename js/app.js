@@ -707,7 +707,7 @@ function runPageInit(page) {
   }
 }
 
-async function navigateToPage(page, targetUrl = null, fromPopState = false) {
+async function navigateToPage(page, targetUrl = null, fromPopState = false, options = null) {
   const currentPath = (typeof window !== 'undefined' && window.location) ? window.location.pathname : '';
   if (currentPath.includes('/guru') || currentPath.endsWith('guru.html') || currentPath.includes('/login') || currentPath.includes('/register')) {
     return;
@@ -759,13 +759,39 @@ async function navigateToPage(page, targetUrl = null, fromPopState = false) {
 
   const thisRequestId = ++currentNavRequestId;
 
+  const navPopup = document.getElementById('sij-nav-loading-popup');
+  const navProg = document.getElementById('sij-nav-progress');
+  const navTitle = document.getElementById('sij-nav-loading-title');
+  const pageLabels = {
+    home: 'Beranda',
+    materi: 'Materi Pembelajaran',
+    aksara: 'Aksara Jepang',
+    hiragana: 'Hiragana',
+    katakana: 'Katakana',
+    vocabulary: 'Kosakata',
+    games: 'Mini Games',
+    monster: 'Sky Atk Defense',
+  };
+  const skipNavLoading = !!(options && options.skipLoading);
+  const canUseSakugaNavPopup = !!(!skipNavLoading && navPopup && navProg && typeof navProg.set === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (canUseSakugaNavPopup) {
+    const targetLabel = pageLabels[page] || 'Halaman';
+    if (navTitle) navTitle.textContent = 'Membuka ' + targetLabel;
+    navProg.setAttribute('label', 'Memuat ' + targetLabel);
+    if (typeof navProg.reset === 'function') navProg.reset();
+    navPopup.hidden = false;
+    navProg.set(0.32);
+  }
+
   let pageEl = document.getElementById(route.id);
   let pageTitle = route.title;
 
   if (!pageEl) {
     if (isMultiPageMode) {
+      if (canUseSakugaNavPopup) navProg.set(0.62);
       const result = await fetchAndMountPage(page, urlToUse);
       if (!result || thisRequestId !== currentNavRequestId) {
+        if (navPopup) navPopup.hidden = true;
         return;
       }
       pageEl = result.el;
@@ -776,7 +802,39 @@ async function navigateToPage(page, targetUrl = null, fromPopState = false) {
     }
   }
 
-  if (thisRequestId !== currentNavRequestId) return;
+  if (thisRequestId !== currentNavRequestId) {
+    if (navPopup) navPopup.hidden = true;
+    return;
+  }
+
+  if (canUseSakugaNavPopup) {
+    await new Promise(resolve => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(fallbackTimer);
+        navProg.removeEventListener('sakuga:done', onDone);
+        resolve();
+      };
+      const onDone = () => setTimeout(finish, 300);
+      const fallbackTimer = setTimeout(() => {
+        navProg.set(1, true);
+        setTimeout(finish, 180);
+      }, 2500);
+      if (navProg.done) {
+        onDone();
+      } else {
+        navProg.addEventListener('sakuga:done', onDone);
+        navProg.set(1);
+      }
+    });
+    if (typeof navProg.reset === 'function') navProg.reset();
+    navPopup.hidden = true;
+    if (thisRequestId !== currentNavRequestId) {
+      return;
+    }
+  }
 
   // Manage history stack
   if (currentSpaPage && currentSpaPage !== page && !fromPopState) {
@@ -801,8 +859,20 @@ async function navigateToPage(page, targetUrl = null, fromPopState = false) {
     clearInterval(gameTimer);
   }
 
-  // Deactivate all pages and activate target
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Deactivate all pages and activate target with brief settled entrance
+  const prevPageEl = document.querySelector('.page.active');
+  const shouldAnimateSwitch = !!(prevPageEl && pageEl && prevPageEl !== pageEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (shouldAnimateSwitch) {
+    prevPageEl.classList.add('is-leaving');
+    await new Promise(resolve => setTimeout(resolve, 110));
+    if (thisRequestId !== currentNavRequestId) {
+      prevPageEl.classList.remove('is-leaving');
+      return;
+    }
+    prevPageEl.classList.remove('is-leaving');
+  }
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active', 'is-leaving'));
   if (pageEl) {
     void pageEl.offsetWidth;
     pageEl.classList.add('active');
@@ -905,8 +975,8 @@ function syncPageNav(page, customTrailHtml = null) {
 }
 window.syncPageNav = syncPageNav;
 
-function showPage(page, fromPopState = false) {
-  return navigateToPage(page, null, fromPopState);
+function showPage(page, fromPopState = false, options = null) {
+  return navigateToPage(page, null, fromPopState, options);
 }
 window.showPage = showPage;
 window.navigateToPage = navigateToPage;
@@ -995,9 +1065,10 @@ function initSeamlessNavigation() {
     }
 
     const targetPage = anchor.dataset.page || getPageNameFromUrl(targetUrl.href);
+    const isFromShellNav = !!anchor.closest('.navbar, .nav-links, .sij-bottom-nav, .mobile-bottom-nav');
     if (targetPage && APP_ROUTES[targetPage]) {
       e.preventDefault();
-      navigateToPage(targetPage, targetUrl.pathname + targetUrl.search);
+      navigateToPage(targetPage, targetUrl.pathname + targetUrl.search, false, { skipLoading: !isFromShellNav });
     }
   });
 
@@ -8408,7 +8479,7 @@ async function exitMonsterGame() {
   if (track) track.innerHTML = '';
   document.getElementById('ms-gameover-modal').classList.add('hidden');
   initMonsterLobby();
-  showPage('games');
+  showPage('games', false, { skipLoading: true });
 }
 
 // ===== HERO KANA CARDS (STATIC & AUDIO ON CLICK, NO DRAG / NO FLOAT) =====

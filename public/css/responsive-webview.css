@@ -1543,9 +1543,37 @@ body:has(#sij-page-nav:not([hidden])) #materi-lesson-view .lesson-nav-top {
   }
 }
 
+.page.is-leaving {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 110ms cubic-bezier(0.22, 1, 0.36, 1), transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+@keyframes sijPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .page.active {
-  animation: none !important;
-  transform: none !important;
+  animation: sijPageEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page.is-leaving {
+    transition: none;
+    transform: none;
+  }
+  .page.active {
+    animation: none !important;
+  }
 }
 
 .kana-quiz-fullscreen,
@@ -3291,4 +3319,48 @@ body.game-locked #page-monster .shell-page-header {
   font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
+}
+
+/* 13. ROUTE LOADING POPUP (Sakuga Progress Washi & Ink) */
+.sij-nav-loading-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  background: rgba(43, 33, 30, 0.28);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.sij-nav-loading-popup[hidden] {
+  display: none !important;
+}
+.sij-nav-loading-card {
+  background: #FFFFFF;
+  border: 1px solid #E5DCD2;
+  border-radius: 18px;
+  padding: 22px 24px 28px;
+  box-shadow: 0 12px 32px rgba(43, 33, 30, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+.sij-nav-loading-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #2B211E;
+  margin-bottom: 4px;
+  text-align: center;
+}
+sakuga-progress#sij-nav-progress {
+  --sk-progress-width: 280px;
+  --sk-card: #FAF7F2;
+  --sk-ink: #2B211E;
+  --sk-fill: #B33E2B;
+  --sk-acc: #B33E2B;
+  --sk-soft: #E5DCD2;
+  color: #2B211E;
 }
