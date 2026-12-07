@@ -5613,7 +5613,7 @@ function updateSushiOrderBox() {
   const avatarEl = document.getElementById('sushi-customer-avatar');
 
   if (avatarEl) {
-    avatarEl.innerHTML = `<img src="${cust.avatarImg}" alt="${cust.name}" class="sushi-customer-img" onerror="this.outerHTML='<span class=\\'sushi-customer-initial\\'>${cust.initial}</span>'" />`;
+    avatarEl.innerHTML = `<img src="${cust.avatarImg}" alt="${cust.name}" class="sushi-customer-img" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=\\'sushi-customer-initial\\'>${cust.initial}</span>'" />`;
   }
   if (leadEl) leadEl.textContent = `${cust.name} (${cust.role}): "${cust.phrase}"`;
   if (targetEl) {
@@ -5681,7 +5681,7 @@ function renderSushiScreen() {
         <div class="sushi-noren-banner"></div>
 
         <div class="sushi-customer-row">
-          <div class="sushi-chef-customer" id="sushi-customer-avatar"><img src="${cust.avatarImg}" alt="${cust.name}" class="sushi-customer-img" onerror="this.outerHTML='<span class=\'sushi-customer-initial\'>${cust.initial}</span>'" /></div>
+          <div class="sushi-chef-customer" id="sushi-customer-avatar"><img src="${cust.avatarImg}" alt="${cust.name}" class="sushi-customer-img" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=\'sushi-customer-initial\'>${cust.initial}</span>'" /></div>
           <div class="sushi-order-bubble">
             <div class="sushi-order-info">
               <span class="sushi-order-lead" id="sushi-order-lead">${cust.name} (${cust.role}): "${cust.phrase}"</span>

@@ -678,7 +678,7 @@
                             <!-- Catatan Penjelasan Sensei Tanaka (Matching Screenshot 2) -->
               <div class="manga-teacher-note">
                 <div class="manga-teacher-avatar">
-                  <img src="/img/avatar_tanaka.svg" alt="Sensei Tanaka" />
+                  <img src="/img/avatar_tanaka.svg" alt="Sensei Tanaka" loading="lazy" decoding="async" />
                 </div>
                 <div class="manga-teacher-body">
                   <div class="manga-teacher-title">Catatan Sensei Tanaka</div>
@@ -1203,7 +1203,7 @@
               <!-- Soal Quest Bersih Terpadu Scroll ke Bawah -->
               <div class="quest-card quest-box" data-quest-id="1" data-explanation="Dalam percakapan, Sensei Tanaka menjelaskan bahwa kata 東京 ditulis dengan Kanji, sedangkan ラーメン ditulis dengan Katakana." data-points="25">
                 <div class="quest-illustration-card">
-                  <img src="/img/comic_station.svg" class="quest-illustration-img" alt="Papan Stasiun Tokyo" draggable="false" />
+                  <img src="/img/comic_station.svg" class="quest-illustration-img" alt="Papan Stasiun Tokyo" draggable="false" loading="lazy" decoding="async" />
                 </div>
                 <div class="quest-card-header">
                   <span class="quest-q-num">Soal 1</span>

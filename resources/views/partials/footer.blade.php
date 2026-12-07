@@ -4,7 +4,7 @@
       <div class="footer-col footer-col-brand">
         <div class="footer-brand-header">
           <span class="footer-crest-svg" aria-hidden="true">
-            <img src="{{ asset('img/logo-sijapanese.jpg') }}" alt="SIJapanese" class="logo-crest-img" />
+            <img src="{{ asset('img/logo-sijapanese.jpg') }}" alt="SIJapanese" class="logo-crest-img" width="32" height="32" loading="lazy" decoding="async" />
           </span>
           <span class="footer-brand-name">SIJapanese</span>
         </div>

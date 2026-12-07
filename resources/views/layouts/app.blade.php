@@ -63,9 +63,9 @@
     <script src="{{ asset('js/progress.js') }}?v=3" defer></script>
   @endif
   <script src="{{ asset('js/data.js') }}?v=30" defer></script>
-  <script src="{{ asset('js/app.js') }}?v=45" defer></script>
-  <script src="{{ asset('js/materi.js') }}?v=41" defer></script>
-  <script src="{{ asset('js/auth.js') }}?v=33" defer></script>
+  <script src="{{ asset('js/app.js') }}?v=46" defer></script>
+  <script src="{{ asset('js/materi.js') }}?v=42" defer></script>
+  <script src="{{ asset('js/auth.js') }}?v=34" defer></script>
   @stack('scripts')
   <script>
     // Multi-page init: call the right init function based on current page

@@ -6,7 +6,6 @@
 <link rel="icon" type="image/jpeg" href="{{ asset('img/logo-sijapanese.jpg') }}" />
 <link rel="apple-touch-icon" href="{{ asset('img/logo-sijapanese.jpg') }}" />
 <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-<link rel="dns-prefetch" href="https://fonts.googleapis.com" />
 <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

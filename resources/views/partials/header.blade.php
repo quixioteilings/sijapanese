@@ -4,7 +4,7 @@
 <nav class="navbar" id="navbar">
   <a href="{{ route('home') }}" class="nav-logo" title="Ke beranda" aria-label="Ke beranda">
     <span class="logo-crest" aria-hidden="true">
-      <img src="{{ asset('img/logo-sijapanese.jpg') }}" alt="SIJapanese" class="logo-crest-img" />
+      <img src="{{ asset('img/logo-sijapanese.jpg') }}" alt="SIJapanese" class="logo-crest-img" width="32" height="32" decoding="async" fetchpriority="high" />
     </span>
     <span class="logo-text">SI<span class="logo-accent">Japanese</span></span>
   </a>

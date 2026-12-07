@@ -130,7 +130,7 @@
       <div class="profile-dialog-head">
         <div class="profile-avatar-container">
           <div class="profile-avatar-circle-88" onclick="triggerGuruPhotoUpload()" role="button" tabindex="0" title="Klik untuk mengganti foto profil" aria-label="Ganti foto profil" onkeydown="if(event.key==='Enter'||event.key===' ') triggerGuruPhotoUpload()">
-            <img id="guru-profile-avatar-preview" src="{{ $previewSrc }}" alt="{{ $userName }}" />
+            <img id="guru-profile-avatar-preview" src="{{ $previewSrc }}" alt="{{ $userName }}" loading="lazy" decoding="async" />
             <button type="button" class="profile-avatar-badge-btn" onclick="event.stopPropagation(); triggerGuruPhotoUpload();" aria-label="Upload foto baru" title="Upload foto">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             </button>

@@ -782,7 +782,7 @@
             <input type="file" name="avatar_file" id="reg-avatar-file" accept="image/jpeg,image/png,image/webp,image/jpg" style="display:none;" onchange="handleRegisterPhotoUpload(this)" />
             <div class="upload-avatar-row">
               <div class="upload-avatar-preview">
-                <img id="upload-avatar-preview-img" src="{{ asset('img/avatar_default.svg') }}" alt="Foto Profil Siswa" />
+                <img id="upload-avatar-preview-img" src="{{ asset('img/avatar_default.svg') }}" alt="Foto Profil Siswa" loading="lazy" decoding="async" />
               </div>
               <div class="upload-avatar-info">
                 <div class="upload-avatar-title">Foto Profil Anonim (Default)</div>

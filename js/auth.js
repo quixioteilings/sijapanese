@@ -135,7 +135,7 @@ function normalizeAvatarSrc(avatar) {
 // Helper untuk render elemen avatar (Mendukung SVG / PNG / JPG / WebP gambar, Base64 maupun teks)
 function renderAvatarHtml(avatar, altText = 'Avatar', extraClass = '') {
   if (!avatar) {
-    return `<img src="/img/avatar_default.svg" alt="${escapeHtml(altText)}" class="${extraClass}" width="40" height="40" style="object-fit:cover;" />`;
+    return `<img src="/img/avatar_default.svg" alt="${escapeHtml(altText)}" class="${extraClass}" width="40" height="40" loading="lazy" decoding="async" style="object-fit:cover;" />`;
   }
   const resolved = normalizeAvatarSrc(avatar);
   const isImage = resolved.startsWith('/') || 
@@ -145,7 +145,7 @@ function renderAvatarHtml(avatar, altText = 'Avatar', extraClass = '') {
                   /\.(svg|png|jpg|jpeg|webp|gif)(\?.*)?$/i.test(resolved);
 
   if (isImage) {
-    return `<img src="${resolved}" alt="${escapeHtml(altText)}" class="${extraClass}" width="40" height="40" style="object-fit:cover;" onerror="this.onerror=null;this.src='/img/avatar_default.svg';" />`;
+    return `<img src="${resolved}" alt="${escapeHtml(altText)}" class="${extraClass}" width="40" height="40" loading="lazy" decoding="async" style="object-fit:cover;" onerror="this.onerror=null;this.src='/img/avatar_default.svg';" />`;
   }
   return `<span class="${extraClass}">${escapeHtml(avatar)}</span>`;
 }
@@ -292,7 +292,7 @@ function showLoadingOverlay(title, sub, avatar, duration = 650) {
   const avatarContainer = document.getElementById('sij-loading-avatar');
   if (avatarContainer) {
     if (avatar && (avatar.startsWith('img/') || avatar.startsWith('uploads/') || avatar.startsWith('/') || avatar.endsWith('.svg') || avatar.endsWith('.png'))) {
-      avatarContainer.innerHTML = `<img src="${normalizeAvatarSrc(avatar)}" alt="Avatar" style="width:38px;height:38px;border-radius:50%;object-fit:cover;display:block;" onerror="this.onerror=null;this.src='/img/avatar_default.svg';" />`;
+      avatarContainer.innerHTML = `<img src="${normalizeAvatarSrc(avatar)}" alt="Avatar" loading="lazy" decoding="async" style="width:38px;height:38px;border-radius:50%;object-fit:cover;display:block;" onerror="this.onerror=null;this.src='/img/avatar_default.svg';" />`;
     } else {
       avatarContainer.innerHTML = `<svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:#D9383A;"><circle cx="12" cy="12" r="10"/></svg>`;
     }

@@ -4176,7 +4176,7 @@ function renderStepMulai(lesson) {
         );
         return coverSrc ? `
           <div class="step-cover-banner-wrap" style="margin-bottom:1.4rem; border-radius:14px; overflow:hidden; border:1px solid var(--surface-border, #E8DEC8); background:var(--surface-subtle, #FAF7F2); box-shadow:0 3px 12px rgba(45,37,32,0.05); aspect-ratio:16/9; max-height:360px;">
-            <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(lesson.title)}" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.parentElement.style.display='none';" />
+            <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(lesson.title)}" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.parentElement.style.display='none';" />
           </div>
         ` : '';
       })()}
@@ -4243,7 +4243,7 @@ function renderStepKomik(lesson) {
             <span style="font-weight:700; color:var(--ink-soft, #5C554E); font-size:0.8rem;">${escapeHtml(p.speaker || '')}</span>
           </div>
           <div class="manga-panel-art-wrap">
-            <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.alt || 'Panel ' + panelNum)}" class="manga-panel-img" onerror="this.onerror=null; this.src='images/placeholder.webp';" />
+            <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.alt || 'Panel ' + panelNum)}" class="manga-panel-img" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='images/placeholder.webp';" />
             <div class="manga-panel-num-tag">${panelNum}</div>
           </div>
           <div class="manga-panel-dialog-box">
@@ -4327,19 +4327,19 @@ function renderStepKomik(lesson) {
 
       // Ganti gambar Panel 1 jika ada upload kustom
       if (panel1 && artWraps[0]) {
-        artWraps[0].innerHTML = `<img src="${escapeHtml(panel1)}" alt="Panel 1" class="manga-panel-img" /><div class="manga-panel-num-tag">1</div>`;
+        artWraps[0].innerHTML = `<img src="${escapeHtml(panel1)}" alt="Panel 1" class="manga-panel-img" loading="lazy" decoding="async" /><div class="manga-panel-num-tag">1</div>`;
       }
       // Ganti gambar Panel 2 jika ada upload kustom
       if (panel2 && artWraps[1]) {
-        artWraps[1].innerHTML = `<img src="${escapeHtml(panel2)}" alt="Panel 2" class="manga-panel-img" /><div class="manga-panel-num-tag">2</div>`;
+        artWraps[1].innerHTML = `<img src="${escapeHtml(panel2)}" alt="Panel 2" class="manga-panel-img" loading="lazy" decoding="async" /><div class="manga-panel-num-tag">2</div>`;
       }
       // Ganti gambar Panel 3 jika ada upload kustom
       if (panel3 && artWraps[2]) {
-        artWraps[2].innerHTML = `<img src="${escapeHtml(panel3)}" alt="Panel 3" class="manga-panel-img" /><div class="manga-panel-num-tag">3</div>`;
+        artWraps[2].innerHTML = `<img src="${escapeHtml(panel3)}" alt="Panel 3" class="manga-panel-img" loading="lazy" decoding="async" /><div class="manga-panel-num-tag">3</div>`;
       }
       // Ganti gambar Panel 4 jika ada upload kustom
       if (panel4 && artWraps[3]) {
-        artWraps[3].innerHTML = `<img src="${escapeHtml(panel4)}" alt="Panel 4" class="manga-panel-img" /><div class="manga-panel-num-tag">4</div>`;
+        artWraps[3].innerHTML = `<img src="${escapeHtml(panel4)}" alt="Panel 4" class="manga-panel-img" loading="lazy" decoding="async" /><div class="manga-panel-num-tag">4</div>`;
       }
 
       comicHtml = clone.innerHTML;
@@ -4384,7 +4384,7 @@ function renderStepKomik(lesson) {
       <div class="nihongo-study-card">
         <div class="manga-custom-comic-box" style="background:#FFFFFF; border:2px solid #E2E8F0; border-radius:12px; padding:1.2rem; text-align:center; box-shadow:0 4px 16px rgba(15,23,42,0.06);">
           <div style="margin-bottom:1rem; border-radius:14px; overflow:hidden; border:1px solid #CBD5E1; background:#F8FAFC;">
-            <img src="${escapeHtml(singleImg)}" alt="Komik Materi" style="width:100%; max-width:850px; height:auto; display:block; margin:0 auto; object-fit:contain;" />
+            <img src="${escapeHtml(singleImg)}" alt="Komik Materi" loading="lazy" decoding="async" style="width:100%; max-width:850px; height:auto; display:block; margin:0 auto; object-fit:contain;" />
           </div>
 
           ${audioText ? `
