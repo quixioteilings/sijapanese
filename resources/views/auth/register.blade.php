@@ -161,6 +161,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.85rem;
+      align-items: end;
     }
     .form-group label {
       font-size: 0.86rem;
@@ -313,6 +314,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.75rem;
+      align-items: stretch;
     }
     sakuga-radio::part(option) {
       background: var(--card-warm);
@@ -324,6 +326,9 @@
       color: var(--text);
       box-shadow: 0 1px 4px rgba(43, 33, 30, 0.08);
       min-height: 46px;
+      height: 100%;
+      display: flex;
+      align-items: center;
     }
     sakuga-radio::part(dot) {
       width: 22px;
@@ -530,6 +535,7 @@
     }
   </style>
   <style>
+    html, body { overflow-x: clip; }
     sakuga-button { width: 100%; max-width: 100%; display: block; }
     sakuga-button::part(button) {
       width: 100%;
@@ -552,7 +558,7 @@
     }
     .sij-select-trigger {
       width: 100%;
-      min-height: 46px;
+      min-height: 49px;
       padding: 0.72rem 0.95rem;
       border-radius: 12px;
       border: 1.5px solid var(--border);
@@ -825,7 +831,7 @@
 
         <div class="form-row-2">
           <div class="form-group">
-            <label for="reg-pass">Kata Sandi (Min. 6 Karakter)</label>
+            <label for="reg-pass">Kata Sandi</label>
             <div class="input-pass-wrap">
               <input type="password" name="password" id="reg-pass" placeholder="Minimal 6 karakter..." required minlength="6" autocomplete="new-password" oninput="checkPassMatch()" />
               <button type="button" class="btn-toggle-pass" onclick="togglePassVisibility('reg-pass', this)" title="Lihat/Sembunyikan Sandi">
