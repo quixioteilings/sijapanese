@@ -354,16 +354,16 @@ function injectAuthModals() {
 
         <div class="sij-modal-body">
           <!-- Informasi Akun Pengguna -->
-          <div id="prof-role-banner" style="background:var(--card-inner, #FDFCFA); border:1px solid var(--border, #E8E0D5); border-radius:14px; padding:0.75rem 1rem; margin-bottom:1.15rem; display:flex; align-items:center; justify-content:space-between; gap:0.75rem;">
+          <div id="prof-role-banner" style="background:#F3ECE2; border:1px solid #E5DCD2; border-radius:14px; padding:0.75rem 1rem; margin-bottom:1.15rem; display:flex; align-items:center; justify-content:space-between; gap:0.75rem;">
             <div style="display:flex; align-items:center; gap:0.75rem;">
-              <div id="prof-role-icon-wrap" style="width:38px; height:38px; border-radius:50%; overflow:hidden; border:1px solid var(--border, #E8E0D5); display:flex; align-items:center; justify-content:center;"></div>
+              <div id="prof-role-icon-wrap" style="width:38px; height:38px; border-radius:50%; overflow:hidden; border:1px solid #DFD7C8; background:#FAF4EE; display:flex; align-items:center; justify-content:center;"></div>
               <div>
-                <strong id="prof-role-title" style="font-size:0.88rem; color:var(--text, #2D2520); display:block;">Akun Pengguna</strong>
-                <small id="prof-role-email" style="color:var(--text-soft, #786C62); font-size:0.75rem;"></small>
+                <strong id="prof-role-title" style="font-size:0.88rem; color:#2B211E; display:block;">Akun Pengguna</strong>
+                <small id="prof-role-email" style="color:#6E6157; font-size:0.75rem;"></small>
               </div>
             </div>
             <div>
-              <span id="prof-role-badge" style="font-size:0.75rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:50px; border:1px solid var(--border, #E8E0D5); background:#F8FAFC; color:#475569;">
+              <span id="prof-role-badge" style="font-size:0.75rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:50px; border:1px solid #DFD7C8; background:#FAF4EE; color:#4A3E37;">
                 Siswa
               </span>
             </div>
@@ -379,41 +379,83 @@ function injectAuthModals() {
               
               <div class="sij-pasfoto-buttons">
                 <input type="file" id="modal-photo-input" accept="image/jpeg,image/png,image/webp,image/jpg" style="display:none;" onchange="handleModalPhotoSelected(event)" />
-                <button type="button" class="btn-pasfoto-upload" onclick="triggerProfilePhotoUpload()" style="background:var(--red, #BA5444); color:#FFFFFF; border:none;">
+                <button type="button" class="btn-pasfoto-upload" onclick="triggerProfilePhotoUpload()" style="background:#B33E2B; color:#FFFFFF; border:none;">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                   <span>Upload Foto</span>
                 </button>
-                <button type="button" class="btn-pasfoto-anonim" onclick="setAnonymousAvatar()">
+                <button type="button" class="btn-pasfoto-anonim" onclick="setAnonymousAvatar()" style="background:#F3ECE2; color:#4A3E37; border:1px solid #DFD7C8;">
                   <span>Foto Anonim</span>
                 </button>
               </div>
             </div>
 
-            <!-- Form Data Peserta -->
+            <!-- Form Data Peserta / Biodata -->
+            <div id="prof-form-error" style="display:none; background:#FAF1EE; border:1px solid #E5B8AE; color:#9A3F31; border-radius:10px; padding:0.65rem 0.85rem; font-size:0.82rem; font-weight:600; margin-bottom:0.85rem;" role="alert"></div>
+
             <div class="sij-form-group">
               <label for="prof-nama">Nama Lengkap:</label>
-              <input type="text" id="prof-nama" class="sij-form-input" required />
+              <input type="text" id="prof-nama" class="sij-form-input" maxlength="100" required />
             </div>
-            <!-- Hidden school-form fields retained for background compatibility -->
-            <input type="hidden" id="prof-reg" value="" />
-            <input type="hidden" id="prof-class" value="Umum" />
-            <input type="hidden" id="prof-gender" value="Laki-laki (MALE)" />
+
+            <div class="sij-form-group">
+              <label for="prof-email">Alamat Email:</label>
+              <input type="email" id="prof-email" class="sij-form-input" maxlength="255" required />
+            </div>
+
+            <div class="sij-form-row-2" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:0.75rem;">
+              <div class="sij-form-group">
+                <label for="prof-reg" id="prof-reg-label">NIS / NISN:</label>
+                <input type="text" id="prof-reg" class="sij-form-input" maxlength="50" placeholder="contoh: 2026001234" />
+              </div>
+              <div class="sij-form-group">
+                <label for="prof-class-trigger" id="prof-class-label">Kelas / Rombel:</label>
+                <input type="hidden" id="prof-class" value="Kelas X" />
+                <div class="sij-select" id="prof-class-select">
+                  <button type="button" class="sij-select-trigger" id="prof-class-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="prof-class-menu">
+                    <span id="prof-class-value">Kelas X</span>
+                    <svg class="sij-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <ul class="sij-select-menu" id="prof-class-menu" role="listbox" tabindex="-1" hidden>
+                    <li class="sij-select-option" role="option" data-value="Kelas X" aria-selected="true"><span>Kelas X</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                    <li class="sij-select-option" role="option" data-value="Kelas XI" aria-selected="false"><span>Kelas XI</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                    <li class="sij-select-option" role="option" data-value="Kelas XII" aria-selected="false"><span>Kelas XII</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                    <li class="sij-select-option" role="option" data-value="Siswa Umum" aria-selected="false"><span>Siswa Umum</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                    <li class="sij-select-option" role="option" data-value="Guru" aria-selected="false"><span>Guru</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="sij-form-group">
+              <label for="prof-gender-trigger">Jenis Kelamin:</label>
+              <input type="hidden" id="prof-gender" value="Laki-laki (MALE)" />
+              <div class="sij-select is-up" id="prof-gender-select">
+                <button type="button" class="sij-select-trigger" id="prof-gender-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="prof-gender-menu">
+                  <span id="prof-gender-value">Laki-laki (Siswa)</span>
+                  <svg class="sij-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <ul class="sij-select-menu" id="prof-gender-menu" role="listbox" tabindex="-1" hidden>
+                  <li class="sij-select-option" role="option" data-value="Laki-laki (MALE)" aria-selected="true"><span>Laki-laki (Siswa)</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                  <li class="sij-select-option" role="option" data-value="Perempuan (FEMALE)" aria-selected="false"><span>Perempuan (Siswi)</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                </ul>
+              </div>
+            </div>
 
             <!-- Akses Guru: tombol navigasi bersih -->
             <div id="guru-shortcut-area" style="display:none; margin-bottom:14px;">
-              <a href="${guruUrl}" class="btn-sij-guru-clean" style="display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; border-radius:12px; background:var(--card-inner); border:1px solid var(--border); color:var(--text); font-weight:700; font-size:0.86rem; text-decoration:none;">
+              <a href="${guruUrl}" class="btn-sij-guru-clean" style="display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; border-radius:12px; background:#F3ECE2; border:1px solid #DFD7C8; color:#2B211E; font-weight:700; font-size:0.86rem; text-decoration:none;">
                 <span>Masuk ke Dashboard Guru</span> &rarr;
               </a>
             </div>
 
-            <button type="submit" class="btn-sij-save-profile" style="background:var(--red, #BA5444); color:#FFFFFF; border:none; border-radius:12px; padding:12px; font-weight:700; width:100%; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer;">
+            <button type="submit" class="btn-sij-save-profile" style="background:#B33E2B; color:#FFFFFF; border:none; border-radius:12px; padding:12px; font-weight:700; width:100%; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer;">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
               <span>Simpan Profil</span>
             </button>
           </form>
 
           <div class="modal-actions-row" style="justify-content:center; padding-top:0.75rem;">
-            <button type="button" class="btn-modal-logout" onclick="logoutFromModal()" style="width:100%; justify-content:center; padding:0.7rem 1rem; border-radius:12px; background:var(--card-inner); border:1px solid var(--border); color:var(--text-soft); cursor:pointer;">
+            <button type="button" class="btn-modal-logout" onclick="logoutFromModal()" style="width:100%; justify-content:center; padding:0.7rem 1rem; border-radius:12px; background:#F3ECE2; border:1px solid #DFD7C8; color:#4A3E37; cursor:pointer;">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
               <span>Keluar dari Akun (Logout)</span>
             </button>
@@ -424,6 +466,127 @@ function injectAuthModals() {
   `;
 
   document.body.insertAdjacentHTML('beforeend', modalHtml);
+  initCustomSelect('prof-class-select', 'prof-class');
+  initCustomSelect('prof-gender-select', 'prof-gender');
+}
+
+function initCustomSelect(wrapId, hiddenId) {
+  const wrap = document.getElementById(wrapId);
+  const hidden = document.getElementById(hiddenId);
+  if (!wrap || !hidden || wrap.dataset.bound === '1') return;
+  wrap.dataset.bound = '1';
+
+  const trigger = wrap.querySelector('.sij-select-trigger');
+  const menu = wrap.querySelector('.sij-select-menu');
+  const valueText = trigger ? trigger.querySelector('span') : null;
+  if (!trigger || !menu || !valueText) return;
+
+  const getOptions = () => Array.from(menu.querySelectorAll('.sij-select-option'));
+  const setOpen = (open) => {
+    if (open) {
+      document.querySelectorAll('.sij-select.is-open').forEach((other) => {
+        if (other !== wrap) {
+          other.classList.remove('is-open');
+          const t = other.querySelector('.sij-select-trigger');
+          const m = other.querySelector('.sij-select-menu');
+          if (t) t.setAttribute('aria-expanded', 'false');
+          if (m) m.hidden = true;
+        }
+      });
+    }
+    wrap.classList.toggle('is-open', open);
+    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.hidden = !open;
+  };
+  const chooseOption = (opt) => {
+    if (!opt) return;
+    const val = opt.getAttribute('data-value') || '';
+    const label = opt.querySelector('span')?.textContent || val;
+    hidden.value = val;
+    valueText.textContent = label;
+    getOptions().forEach((o) => o.setAttribute('aria-selected', o === opt ? 'true' : 'false'));
+    setOpen(false);
+    trigger.focus();
+  };
+
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(menu.hidden);
+  });
+  menu.addEventListener('click', (e) => {
+    const opt = e.target.closest('.sij-select-option');
+    if (opt) {
+      e.stopPropagation();
+      chooseOption(opt);
+    }
+  });
+  trigger.addEventListener('keydown', (e) => {
+    const options = getOptions();
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setOpen(true);
+      const idx = Math.max(0, options.findIndex((o) => o.getAttribute('aria-selected') === 'true'));
+      options.forEach((o, i) => o.classList.toggle('is-focused', i === idx));
+      menu.focus();
+    }
+  });
+  menu.addEventListener('keydown', (e) => {
+    const options = getOptions();
+    const cur = Math.max(0, options.findIndex((o) => o.classList.contains('is-focused') || o.getAttribute('aria-selected') === 'true'));
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      const next = (cur + 1) % options.length;
+      options.forEach((o, i) => o.classList.toggle('is-focused', i === next));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      const prev = (cur - 1 + options.length) % options.length;
+      options.forEach((o, i) => o.classList.toggle('is-focused', i === prev));
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      chooseOption(options[cur]);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      setOpen(false);
+      trigger.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target)) setOpen(false);
+  });
+}
+
+function setCustomSelectValue(wrapId, hiddenId, val) {
+  const wrap = document.getElementById(wrapId);
+  const hidden = document.getElementById(hiddenId);
+  if (!wrap || !hidden) return;
+  const menu = wrap.querySelector('.sij-select-menu');
+  const valueText = wrap.querySelector('.sij-select-trigger span');
+  if (!menu || !valueText) return;
+
+  let options = Array.from(menu.querySelectorAll('.sij-select-option'));
+  let match = options.find((o) => o.getAttribute('data-value') === val);
+  if (!match && val) {
+    const li = document.createElement('li');
+    li.className = 'sij-select-option';
+    li.setAttribute('role', 'option');
+    li.setAttribute('data-value', val);
+    li.setAttribute('aria-selected', 'false');
+    const span = document.createElement('span');
+    span.textContent = val;
+    li.appendChild(span);
+    li.insertAdjacentHTML('beforeend', '<svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>');
+    menu.appendChild(li);
+    options = Array.from(menu.querySelectorAll('.sij-select-option'));
+    match = li;
+  }
+  if (!match && options.length) match = options[0];
+  if (match) {
+    hidden.value = match.getAttribute('data-value') || '';
+    valueText.textContent = match.querySelector('span')?.textContent || hidden.value;
+    options.forEach((o) => o.setAttribute('aria-selected', o === match ? 'true' : 'false'));
+  }
+  wrap.classList.remove('is-open');
+  menu.hidden = true;
 }
 
 // ====================================================
@@ -476,7 +639,7 @@ function openProfileModal() {
     const link = document.createElement("link");
     link.id = "auth-css-link";
     link.rel = "stylesheet";
-    link.href = "/css/auth.css?v=25";
+    link.href = "/css/auth.css?v=26";
     document.head.appendChild(link);
   }
   if (!currentUser) {
@@ -488,35 +651,29 @@ function openProfileModal() {
 
   const isGuru = currentUser.role === 'guru';
 
+  const errEl = document.getElementById('prof-form-error');
+  if (errEl) {
+    errEl.textContent = '';
+    errEl.style.display = 'none';
+  }
+
   const nameEl = document.getElementById('prof-nama');
   if (nameEl) nameEl.value = currentUser.name || '';
 
-  const regEl = document.getElementById('prof-reg');
-  if (regEl) regEl.value = currentUser.reg_no || (isGuru ? 'SIJ-2026-GURU01' : 'JFT-2026-51720');
+  const emailEl = document.getElementById('prof-email');
+  if (emailEl) emailEl.value = currentUser.email || '';
 
-  const genEl = document.getElementById('prof-gender');
-  if (genEl) genEl.value = currentUser.gender || 'Laki-laki (MALE)';
-  
-  const classField = document.getElementById('prof-class');
-  if (classField) {
-    const targetClass = currentUser.class_room || (isGuru ? 'Guru' : 'Kelas X-A');
-    if (classField.tagName === 'SELECT' && classField.options) {
-      let exists = false;
-      for (let i = 0; i < classField.options.length; i++) {
-        if (classField.options[i].value === targetClass) {
-          exists = true;
-          break;
-        }
-      }
-      if (!exists) {
-        const opt = document.createElement('option');
-        opt.value = targetClass;
-        opt.textContent = targetClass;
-        classField.appendChild(opt);
-      }
-    }
-    classField.value = targetClass;
-  }
+  const regLabel = document.getElementById('prof-reg-label');
+  if (regLabel) regLabel.textContent = isGuru ? 'NIP / ID Guru:' : 'NIS / NISN:';
+
+  const classLabel = document.getElementById('prof-class-label');
+  if (classLabel) classLabel.textContent = isGuru ? 'Unit / Kelas:' : 'Kelas / Rombel:';
+
+  const regEl = document.getElementById('prof-reg');
+  if (regEl) regEl.value = currentUser.reg_no || (isGuru ? 'SIJ-2026-GURU01' : '');
+
+  setCustomSelectValue('prof-gender-select', 'prof-gender', currentUser.gender || 'Laki-laki (MALE)');
+  setCustomSelectValue('prof-class-select', 'prof-class', currentUser.class_room || (isGuru ? 'Guru' : 'Kelas X'));
 
   const avatarBox = document.getElementById('profile-avatar-display-box');
   if (avatarBox) {
@@ -535,9 +692,9 @@ function openProfileModal() {
   if (roleEmail) roleEmail.textContent = currentUser.email || '';
   if (roleBadge) {
     roleBadge.textContent = isGuru ? 'Guru' : 'Siswa';
-    roleBadge.style.background = isGuru ? '#FEF2F2' : '#F8FAFC';
-    roleBadge.style.color = isGuru ? '#BA5444' : '#475569';
-    roleBadge.style.borderColor = isGuru ? '#FECACA' : '#E2E8F0';
+    roleBadge.style.background = isGuru ? '#FAF1EE' : '#FAF4EE';
+    roleBadge.style.color = isGuru ? '#B33E2B' : '#4A3E37';
+    roleBadge.style.borderColor = isGuru ? '#E5B8AE' : '#DFD7C8';
   }
 
   const guruBox = document.getElementById('guru-shortcut-area');
@@ -591,8 +748,17 @@ async function saveProfileModal(e) {
   if (e && e.preventDefault) e.preventDefault();
   if (!currentUser) return;
 
+  const errEl = document.getElementById('prof-form-error');
+  if (errEl) {
+    errEl.textContent = '';
+    errEl.style.display = 'none';
+  }
+
   const nameEl = document.getElementById('prof-nama');
   if (nameEl) currentUser.name = nameEl.value.trim();
+
+  const emailEl = document.getElementById('prof-email');
+  if (emailEl && emailEl.value.trim()) currentUser.email = emailEl.value.trim();
 
   const regEl = document.getElementById('prof-reg');
   if (regEl) currentUser.reg_no = regEl.value.trim();
@@ -603,12 +769,10 @@ async function saveProfileModal(e) {
   const classField = document.getElementById('prof-class');
   if (classField) currentUser.class_room = classField.value.trim();
 
-  saveUser(currentUser);
-
   // Sync ke backend Laravel jika sesi terautentikasi
   try {
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-    await fetch('/api/auth/profile', {
+    const res = await fetch('/api/auth/profile', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -617,13 +781,34 @@ async function saveProfileModal(e) {
       },
       body: JSON.stringify({
         name: currentUser.name,
+        email: currentUser.email,
         avatar: currentUser.avatar,
         gender: currentUser.gender,
         reg_no: currentUser.reg_no,
         class_room: currentUser.class_room
       })
     });
+    if (res && !res.ok) {
+      const data = await res.json().catch(() => ({}));
+      const msg = data.message || (data.errors ? Object.values(data.errors).flat().join(', ') : 'Gagal memperbarui profil.');
+      if (errEl) {
+        errEl.textContent = msg;
+        errEl.style.display = 'block';
+      }
+      return;
+    }
+    if (res && res.ok) {
+      const data = await res.json().catch(() => ({}));
+      if (data && data.user) {
+        currentUser = { ...currentUser, ...data.user };
+        if (typeof window !== 'undefined' && window.LARAVEL_USER) {
+          window.LARAVEL_USER = { ...window.LARAVEL_USER, ...data.user };
+        }
+      }
+    }
   } catch (err) {}
+
+  saveUser(currentUser);
 
   closeProfileModal();
   await showLoadingOverlay('Menyimpan Profil...', 'Memperbarui data identitas...', currentUser.avatar, 500);

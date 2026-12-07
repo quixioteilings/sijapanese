@@ -1564,6 +1564,16 @@ body:has(#sij-page-nav:not([hidden])) #materi-lesson-view .lesson-nav-top {
 .page.active {
   animation: sijPageEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
   transform: none;
+  overflow-y: visible !important;
+  overflow-x: clip !important;
+}
+#app {
+  overflow-y: visible !important;
+  overflow-x: clip !important;
+}
+body:not(.game-locked) {
+  overflow-y: visible !important;
+  overflow-x: clip !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3321,23 +3331,33 @@ body.game-locked #page-monster .shell-page-header {
   cursor: pointer;
 }
 
-/* 13. ROUTE LOADING POPUP (Sakuga Progress Washi & Ink) */
-.sij-nav-loading-popup {
+/* Post-auth welcome loading popup over landing page */
+body.sij-auth-loading #app,
+body.sij-auth-loading .guru-navbar,
+body.sij-auth-loading .guru-container {
+  filter: blur(14px);
+  -webkit-filter: blur(14px);
+  opacity: 0.25;
+  pointer-events: none;
+  user-select: none;
+  transition: filter 260ms ease, opacity 260ms ease;
+}
+.sij-auth-welcome-popup {
   position: fixed;
   inset: 0;
   z-index: 12000;
-  background: rgba(43, 33, 30, 0.28);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  background: rgba(250, 244, 238, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
 }
-.sij-nav-loading-popup[hidden] {
+.sij-auth-welcome-popup[hidden] {
   display: none !important;
 }
-.sij-nav-loading-card {
+.sij-auth-welcome-card {
   background: #FFFFFF;
   border: 1px solid #E5DCD2;
   border-radius: 18px;
@@ -3348,14 +3368,14 @@ body.game-locked #page-monster .shell-page-header {
   align-items: center;
   max-width: 100%;
 }
-.sij-nav-loading-title {
+.sij-auth-welcome-title {
   font-size: 0.96rem;
   font-weight: 700;
   color: #2B211E;
   margin-bottom: 4px;
   text-align: center;
 }
-sakuga-progress#sij-nav-progress {
+sakuga-progress#sij-auth-welcome-progress {
   --sk-progress-width: 280px;
   --sk-card: #FAF7F2;
   --sk-ink: #2B211E;

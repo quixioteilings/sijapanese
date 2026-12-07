@@ -2,8 +2,24 @@
 <html lang="id">
 <head>
   @include('partials.head')
+  @if(session('auth_welcome_loading'))
+  <style id="sij-auth-loading-critical">
+    body.sij-auth-loading {
+      overflow: hidden;
+    }
+    body.sij-auth-loading #app {
+      filter: blur(14px);
+      -webkit-filter: blur(14px);
+      opacity: 0.25;
+      pointer-events: none;
+      user-select: none;
+      transition: filter 260ms ease, opacity 260ms ease;
+    }
+  </style>
+  @endif
 </head>
-<body data-page="{{ $currentPage ?? 'home' }}" @if(isset($kanaType)) data-kana-type="{{ $kanaType }}" @endif data-home-layout="flat-v6">
+<body class="{{ session('auth_welcome_loading') ? 'sij-auth-loading' : '' }}" data-page="{{ $currentPage ?? 'home' }}" @if(isset($kanaType)) data-kana-type="{{ $kanaType }}" @endif data-home-layout="flat-v6">
+  @include('partials.auth-welcome-popup')
 
   <div id="app">
     @include('partials.header', ['currentPage' => $currentPage ?? 'home'])
@@ -43,11 +59,13 @@
 
   <script src="{{ asset('js/button.js') }}?v=4" defer></script>
   <script src="{{ asset('js/radio.js') }}?v=1" defer></script>
-  <script src="{{ asset('js/progress.js') }}?v=2" defer></script>
+  @if(session('auth_welcome_loading'))
+    <script src="{{ asset('js/progress.js') }}?v=3" defer></script>
+  @endif
   <script src="{{ asset('js/data.js') }}?v=30" defer></script>
-  <script src="{{ asset('js/app.js') }}?v=43" defer></script>
+  <script src="{{ asset('js/app.js') }}?v=45" defer></script>
   <script src="{{ asset('js/materi.js') }}?v=41" defer></script>
-  <script src="{{ asset('js/auth.js') }}?v=31" defer></script>
+  <script src="{{ asset('js/auth.js') }}?v=33" defer></script>
   @stack('scripts')
   <script>
     // Multi-page init: call the right init function based on current page
@@ -98,20 +116,6 @@
 
       // Store active page for sessionStorage compat
       try { sessionStorage.setItem('sijapanese_active_page', page); } catch(e) {}
-
-      // Top route progress feedback on internal link navigation
-      var progressBar = document.getElementById('sij-route-progress');
-      if (progressBar) {
-        document.addEventListener('click', function(ev) {
-          var anchor = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
-          if (!anchor) return;
-          var href = anchor.getAttribute('href') || '';
-          if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0 || anchor.target === '_blank') return;
-          if (anchor.origin && anchor.origin === window.location.origin) {
-            progressBar.classList.add('is-active');
-          }
-        });
-      }
     });
   </script>
 </body>

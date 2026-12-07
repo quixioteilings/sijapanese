@@ -67,6 +67,7 @@
       padding: 0;
     }
     html {
+      overflow-x: clip;
       -webkit-tap-highlight-color: transparent;
       -webkit-text-size-adjust: 100%;
       overscroll-behavior-y: none;
@@ -462,6 +463,11 @@
     .btn-submit:active {
       transform: translateY(0);
     }
+    .btn-submit:disabled {
+      opacity: 0.72;
+      cursor: wait;
+      transform: none;
+    }
     .bottom-links {
       margin-top: 1.8rem;
       padding-top: 1.25rem;
@@ -524,7 +530,7 @@
     }
   </style>
   <style>
-    sakuga-button { width: 100%; display: block; }
+    sakuga-button { width: 100%; max-width: 100%; display: block; }
     sakuga-button::part(button) {
       width: 100%;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -641,6 +647,49 @@
     }
     .sij-select-option[aria-selected="true"] .sij-select-check {
       opacity: 1;
+    }
+
+    .sij-auth-loading-popup {
+      position: fixed;
+      inset: 0;
+      z-index: 12000;
+      background: rgba(43, 33, 30, 0.28);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .sij-auth-loading-popup[hidden] {
+      display: none !important;
+    }
+    .sij-auth-loading-card {
+      background: #FFFFFF;
+      border: 1px solid #E5DCD2;
+      border-radius: 18px;
+      padding: 22px 24px 28px;
+      box-shadow: 0 12px 32px rgba(43, 33, 30, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 100%;
+    }
+    .sij-auth-loading-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #2B211E;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+    sakuga-progress#sij-auth-progress {
+      --sk-progress-width: 280px;
+      --sk-card: #FAF7F2;
+      --sk-ink: #2B211E;
+      --sk-fill: #B33E2B;
+      --sk-acc: #B33E2B;
+      --sk-soft: #E5DCD2;
+      color: #2B211E;
     }
   </style>
 </head>
@@ -864,15 +913,27 @@
       if (previewImg) previewImg.src = "{{ asset('img/avatar_default.svg') }}";
     }
   </script>
-  <script src="{{ asset('js/button.js') }}?v=4" defer></script>
+  <script src="{{ asset('js/button.js') }}?v=5"></script>
   <script src="{{ asset('js/radio.js') }}?v=1" defer></script>
   <script>
     (function() {
       const form = document.querySelector('.register-card form');
       const btn = document.getElementById('btn-submit-reg');
+      let submitting = false;
       if (form && btn) {
-        form.addEventListener('submit', function() {
-          if (form.checkValidity() && typeof btn.done === 'function') btn.done();
+        form.addEventListener('submit', function(e) {
+          if (submitting) {
+            e.preventDefault();
+            return;
+          }
+          if (!form.checkValidity()) return;
+          e.preventDefault();
+          submitting = true;
+          btn.style.pointerEvents = 'none';
+          if (typeof btn.done === 'function') btn.done();
+          setTimeout(function() {
+            HTMLFormElement.prototype.submit.call(form);
+          }, 420);
         });
       }
 

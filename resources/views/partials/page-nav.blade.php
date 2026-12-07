@@ -21,7 +21,6 @@
     : ($currentKey === 'monster' ? 'Sky Atk Defense' : null);
 @endphp
 
-<div id="sij-route-progress" class="sij-route-progress" aria-hidden="true"></div>
 <nav class="sij-page-nav" id="sij-page-nav" aria-label="Navigasi Halaman" @if($normalizedKey === 'home') hidden @endif>
   <div class="sij-page-nav-inner">
     <div class="sij-breadcrumb" id="sij-breadcrumb">

@@ -759,39 +759,13 @@ async function navigateToPage(page, targetUrl = null, fromPopState = false, opti
 
   const thisRequestId = ++currentNavRequestId;
 
-  const navPopup = document.getElementById('sij-nav-loading-popup');
-  const navProg = document.getElementById('sij-nav-progress');
-  const navTitle = document.getElementById('sij-nav-loading-title');
-  const pageLabels = {
-    home: 'Beranda',
-    materi: 'Materi Pembelajaran',
-    aksara: 'Aksara Jepang',
-    hiragana: 'Hiragana',
-    katakana: 'Katakana',
-    vocabulary: 'Kosakata',
-    games: 'Mini Games',
-    monster: 'Sky Atk Defense',
-  };
-  const skipNavLoading = !!(options && options.skipLoading);
-  const canUseSakugaNavPopup = !!(!skipNavLoading && navPopup && navProg && typeof navProg.set === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  if (canUseSakugaNavPopup) {
-    const targetLabel = pageLabels[page] || 'Halaman';
-    if (navTitle) navTitle.textContent = 'Membuka ' + targetLabel;
-    navProg.setAttribute('label', 'Memuat ' + targetLabel);
-    if (typeof navProg.reset === 'function') navProg.reset();
-    navPopup.hidden = false;
-    navProg.set(0.32);
-  }
-
   let pageEl = document.getElementById(route.id);
   let pageTitle = route.title;
 
   if (!pageEl) {
     if (isMultiPageMode) {
-      if (canUseSakugaNavPopup) navProg.set(0.62);
       const result = await fetchAndMountPage(page, urlToUse);
       if (!result || thisRequestId !== currentNavRequestId) {
-        if (navPopup) navPopup.hidden = true;
         return;
       }
       pageEl = result.el;
@@ -802,39 +776,7 @@ async function navigateToPage(page, targetUrl = null, fromPopState = false, opti
     }
   }
 
-  if (thisRequestId !== currentNavRequestId) {
-    if (navPopup) navPopup.hidden = true;
-    return;
-  }
-
-  if (canUseSakugaNavPopup) {
-    await new Promise(resolve => {
-      let settled = false;
-      const finish = () => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(fallbackTimer);
-        navProg.removeEventListener('sakuga:done', onDone);
-        resolve();
-      };
-      const onDone = () => setTimeout(finish, 300);
-      const fallbackTimer = setTimeout(() => {
-        navProg.set(1, true);
-        setTimeout(finish, 180);
-      }, 2500);
-      if (navProg.done) {
-        onDone();
-      } else {
-        navProg.addEventListener('sakuga:done', onDone);
-        navProg.set(1);
-      }
-    });
-    if (typeof navProg.reset === 'function') navProg.reset();
-    navPopup.hidden = true;
-    if (thisRequestId !== currentNavRequestId) {
-      return;
-    }
-  }
+  if (thisRequestId !== currentNavRequestId) return;
 
   // Manage history stack
   if (currentSpaPage && currentSpaPage !== page && !fromPopState) {
@@ -903,10 +845,6 @@ async function navigateToPage(page, targetUrl = null, fromPopState = false, opti
   // Sync subpage breadcrumb navigation bar (never show on landing page)
   if (typeof syncPageNav === 'function') {
     syncPageNav(page);
-  }
-  const routeProg = document.getElementById('sij-route-progress');
-  if (routeProg) {
-    routeProg.classList.remove('is-active');
   }
 
   // History pushState

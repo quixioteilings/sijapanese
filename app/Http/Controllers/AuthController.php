@@ -36,6 +36,9 @@ class AuthController extends Controller
                     'email' => Auth::user()->email,
                     'role' => Auth::user()->role,
                     'avatar' => Auth::user()->avatar,
+                    'reg_no' => Auth::user()->reg_no,
+                    'class_room' => Auth::user()->class_room,
+                    'gender' => Auth::user()->gender,
                     'score' => Auth::user()->score,
                     'completed_lessons' => Auth::user()->completed_lessons ?? [],
                     'is_guru' => Auth::user()->isGuru(),
@@ -96,7 +99,10 @@ class AuthController extends Controller
 
             return $user->isGuru()
                 ? redirect()->route('guru.dashboard')
-                : redirect()->route('home')->with('success', 'Selamat datang kembali, '.$user->name.'!');
+                    ->with('auth_welcome_loading', 'Membuka Panel Guru...')
+                : redirect()->route('home')
+                    ->with('success', 'Selamat datang kembali, '.$user->name.'!')
+                    ->with('auth_welcome_loading', 'Selamat datang kembali, '.$user->name);
         }
 
         $errMsg = 'Email/NISN atau kata sandi tidak sesuai. Silakan periksa kembali.';
@@ -275,7 +281,9 @@ class AuthController extends Controller
             ]);
         }
 
-        return redirect($redirectUrl)->with('success', 'Akun Siswa '.$user->name.' berhasil dibuat. Selamat belajar!');
+        return redirect($redirectUrl)
+            ->with('success', 'Akun Siswa '.$user->name.' berhasil dibuat. Selamat belajar!')
+            ->with('auth_welcome_loading', 'Menyiapkan Ruang Belajar...');
     }
 
     // Logout
@@ -325,11 +333,11 @@ class AuthController extends Controller
         if (! empty($validated['gender'])) {
             $user->gender = trim($validated['gender']);
         }
-        if (! empty($validated['reg_no'])) {
-            $user->reg_no = trim($validated['reg_no']);
+        if ($request->has('reg_no')) {
+            $user->reg_no = trim((string) ($validated['reg_no'] ?? ''));
         }
-        if (! empty($validated['class_room'])) {
-            $user->class_room = trim($validated['class_room']);
+        if ($request->has('class_room')) {
+            $user->class_room = trim((string) ($validated['class_room'] ?? ''));
         }
         if ($request->hasFile('avatar_file') || $request->hasFile('avatar') || ! empty($validated['avatar'])) {
             $user->avatar = $this->handleAvatarUpload($request, $user->avatar ?: 'img/avatar_default.svg');
