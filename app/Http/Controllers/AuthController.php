@@ -38,6 +38,7 @@ class AuthController extends Controller
                     'avatar' => Auth::user()->avatar,
                     'reg_no' => Auth::user()->reg_no,
                     'class_room' => Auth::user()->class_room,
+                    'major' => Auth::user()->major,
                     'gender' => Auth::user()->gender,
                     'score' => Auth::user()->score,
                     'completed_lessons' => Auth::user()->completed_lessons ?? [],
@@ -226,6 +227,7 @@ class AuthController extends Controller
             'avatar_file' => ['nullable', 'file', 'mimes:jpeg,png,jpg,webp,svg', 'max:3072'],
             'reg_no' => ['nullable', 'string', 'max:50'],
             'class_room' => ['nullable', 'string', 'max:50'],
+            'major' => ['nullable', 'string', 'max:60'],
         ];
 
         if ($request->filled('password_confirmation')) {
@@ -259,7 +261,8 @@ class AuthController extends Controller
             'role' => $role,
             'avatar' => $avatarPath,
             'reg_no' => $regNo,
-            'class_room' => $validated['class_room'] ?? 'Siswa Umum',
+            'class_room' => $validated['class_room'] ?? 'Kelas 10',
+            'major' => $validated['major'] ?? 'RPL',
             'gender' => ! empty($validated['gender']) ? trim($validated['gender']) : 'Laki-laki (MALE)',
             'score' => 0,
             'completed_lessons' => [],
@@ -318,6 +321,7 @@ class AuthController extends Controller
             'gender' => ['nullable', 'string', 'max:30'],
             'reg_no' => ['nullable', 'string', 'max:50'],
             'class_room' => ['nullable', 'string', 'max:50'],
+            'major' => ['nullable', 'string', 'max:60'],
         ];
 
         if ($request->filled('password')) {
@@ -338,6 +342,9 @@ class AuthController extends Controller
         }
         if ($request->has('class_room')) {
             $user->class_room = trim((string) ($validated['class_room'] ?? ''));
+        }
+        if ($request->has('major')) {
+            $user->major = trim((string) ($validated['major'] ?? ''));
         }
         if ($request->hasFile('avatar_file') || $request->hasFile('avatar') || ! empty($validated['avatar'])) {
             $user->avatar = $this->handleAvatarUpload($request, $user->avatar ?: 'img/avatar_default.svg');

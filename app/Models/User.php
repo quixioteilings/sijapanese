@@ -3,13 +3,35 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Schema;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
+
+    public const CLASS_OPTIONS = [
+        'Kelas 10',
+        'Kelas 11',
+        'Kelas 12',
+        'Kelas 13',
+    ];
+
+    public const MAJOR_OPTIONS = [
+        'RPL' => 'Rekayasa Perangkat Lunak (RPL)',
+        'TKJ' => 'Teknik Komputer dan Jaringan (TKJ)',
+        'SIJA' => 'Sistem Informasi Jaringan dan Aplikasi (SIJA)',
+        'DKV' => 'Desain Komunikasi Visual (DKV)',
+        'TP' => 'Teknik Pemesinan (TP)',
+        'TFLM' => 'Teknik Fabrikasi Logam dan Manufaktur (TFLM)',
+        'TKR' => 'Teknik Kendaraan Ringan (TKR / TKRO)',
+        'TOI' => 'Teknik Otomasi Industri (TOI)',
+        'DPIB' => 'Desain Pemodelan dan Informasi Bangunan (DPIB)',
+        'TKP' => 'Teknik Konstruksi dan Perumahan (TKP)',
+    ];
 
     protected $fillable = [
         'name',
@@ -19,6 +41,7 @@ class User extends Authenticatable
         'avatar',
         'reg_no',
         'class_room',
+        'major',
         'gender',
         'score',
         'completed_lessons',
@@ -57,7 +80,7 @@ class User extends Authenticatable
 
     public function getAvatarAttribute($value): string
     {
-        return !empty($value) ? $value : 'img/avatar_default.svg';
+        return ! empty($value) ? $value : 'img/avatar_default.svg';
     }
 
     public function assessments()
@@ -69,6 +92,7 @@ class User extends Authenticatable
     {
         StudentAssessment::ensureTableExists();
         $avg = $this->assessments()->avg('score');
+
         return $avg !== null ? (int) round($avg) : null;
     }
 
@@ -78,15 +102,18 @@ class User extends Authenticatable
     public static function ensureSchemaReady(): void
     {
         try {
-            if (\Illuminate\Support\Facades\Schema::hasTable('users')) {
-                \Illuminate\Support\Facades\Schema::table('users', function (\Illuminate\Database\Schema\Blueprint $table) {
-                    if (!\Illuminate\Support\Facades\Schema::hasColumn('users', 'reg_no')) {
+            if (Schema::hasTable('users')) {
+                Schema::table('users', function (Blueprint $table) {
+                    if (! Schema::hasColumn('users', 'reg_no')) {
                         $table->string('reg_no')->nullable();
                     }
-                    if (!\Illuminate\Support\Facades\Schema::hasColumn('users', 'class_room')) {
+                    if (! Schema::hasColumn('users', 'class_room')) {
                         $table->string('class_room')->nullable();
                     }
-                    if (!\Illuminate\Support\Facades\Schema::hasColumn('users', 'gender')) {
+                    if (! Schema::hasColumn('users', 'major')) {
+                        $table->string('major', 60)->nullable();
+                    }
+                    if (! Schema::hasColumn('users', 'gender')) {
                         $table->string('gender', 30)->nullable();
                     }
                 });

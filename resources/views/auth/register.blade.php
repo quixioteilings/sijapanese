@@ -729,18 +729,16 @@
           </div>
 
           <div class="form-group">
-            <label id="reg-class-label" for="reg-class-trigger">Kelas / Rombel</label>
+            <label id="reg-class-label" for="reg-class-trigger">Kelas</label>
             @php
               $classOptions = [
-                'Kelas X-A' => 'Kelas X-A',
-                'Kelas X-B' => 'Kelas X-B',
-                'Kelas XI-A' => 'Kelas XI-A',
-                'Kelas XI-B' => 'Kelas XI-B',
-                'Kelas XII' => 'Kelas XII',
-                'Siswa Umum' => 'Siswa Umum / Mandiri',
+                'Kelas 10' => 'Kelas 10',
+                'Kelas 11' => 'Kelas 11',
+                'Kelas 12' => 'Kelas 12',
+                'Kelas 13' => 'Kelas 13',
               ];
-              $selectedClass = old('class_room', 'Kelas X-A');
-              $selectedClassLabel = $classOptions[$selectedClass] ?? 'Kelas X-A';
+              $selectedClass = old('class_room', 'Kelas 10');
+              $selectedClassLabel = $classOptions[$selectedClass] ?? 'Kelas 10';
             @endphp
             <div class="sij-select" id="reg-class-select">
               <input type="hidden" name="class_room" id="reg-class" value="{{ $selectedClass }}" />
@@ -757,6 +755,30 @@
                 @endforeach
               </ul>
             </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="reg-major-label" for="reg-major-trigger">Jurusan / Konsentrasi Keahlian</label>
+          @php
+            $majorOptions = \App\Models\User::MAJOR_OPTIONS;
+            $selectedMajor = old('major', 'RPL');
+            $selectedMajorLabel = $majorOptions[$selectedMajor] ?? 'Rekayasa Perangkat Lunak (RPL)';
+          @endphp
+          <div class="sij-select" id="reg-major-select">
+            <input type="hidden" name="major" id="reg-major" value="{{ $selectedMajor }}" />
+            <button type="button" class="sij-select-trigger" id="reg-major-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="reg-major-label reg-major-value">
+              <span id="reg-major-value">{{ $selectedMajorLabel }}</span>
+              <svg class="sij-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul class="sij-select-menu" id="reg-major-menu" role="listbox" tabindex="-1" hidden>
+              @foreach($majorOptions as $mCode => $mLabel)
+                <li class="sij-select-option" role="option" data-value="{{ $mCode }}" aria-selected="{{ $selectedMajor === $mCode ? 'true' : 'false' }}">
+                  <span>{{ $mLabel }}</span>
+                  <svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </li>
+              @endforeach
+            </ul>
           </div>
         </div>
 
@@ -937,15 +959,27 @@
         });
       }
 
-      // Custom Washi & Ink Select (Kelas / Rombel)
-      const selectWrap = document.getElementById('reg-class-select');
-      const trigger = document.getElementById('reg-class-trigger');
-      const menu = document.getElementById('reg-class-menu');
-      const hiddenInput = document.getElementById('reg-class');
-      const valueText = document.getElementById('reg-class-value');
-      if (selectWrap && trigger && menu && hiddenInput && valueText) {
+      // Custom Washi & Ink Select helper
+      const bindSijaSelect = (wrapId, triggerId, menuId, hiddenId, valueId) => {
+        const selectWrap = document.getElementById(wrapId);
+        const trigger = document.getElementById(triggerId);
+        const menu = document.getElementById(menuId);
+        const hiddenInput = document.getElementById(hiddenId);
+        const valueText = document.getElementById(valueId);
+        if (!selectWrap || !trigger || !menu || !hiddenInput || !valueText) return;
         const options = Array.from(menu.querySelectorAll('.sij-select-option'));
         const setOpen = (open) => {
+          if (open) {
+            document.querySelectorAll('.sij-select.is-open').forEach((other) => {
+              if (other !== selectWrap) {
+                other.classList.remove('is-open');
+                const t = other.querySelector('.sij-select-trigger');
+                const m = other.querySelector('.sij-select-menu');
+                if (t) t.setAttribute('aria-expanded', 'false');
+                if (m) m.hidden = true;
+              }
+            });
+          }
           selectWrap.classList.toggle('is-open', open);
           trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
           menu.hidden = !open;
@@ -1001,7 +1035,10 @@
         document.addEventListener('click', (e) => {
           if (!selectWrap.contains(e.target)) setOpen(false);
         });
-      }
+      };
+
+      bindSijaSelect('reg-class-select', 'reg-class-trigger', 'reg-class-menu', 'reg-class', 'reg-class-value');
+      bindSijaSelect('reg-major-select', 'reg-major-trigger', 'reg-major-menu', 'reg-major', 'reg-major-value');
     })();
   </script>
 </body>

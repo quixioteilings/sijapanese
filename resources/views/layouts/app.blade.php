@@ -48,7 +48,8 @@
         avatar: {!! json_encode($avatarUrl) !!},
         score: {{ $authUser->score ?? 0 }},
         reg_no: {!! json_encode($authUser->reg_no ?: ($authUser->isGuru() ? 'SIJ-2026-GURU01' : 'JFT-2026-51720')) !!},
-        class_room: {!! json_encode($authUser->class_room ?: ($authUser->isGuru() ? 'Guru' : 'Kelas X-A')) !!},
+        class_room: {!! json_encode($authUser->class_room ?: ($authUser->isGuru() ? 'Guru' : 'Kelas 10')) !!},
+        major: {!! json_encode($authUser->major ?: ($authUser->isGuru() ? '' : 'RPL')) !!},
         gender: {!! json_encode($authUser->gender ?: 'Laki-laki (MALE)') !!},
         birthdate: {!! json_encode($authUser->birthdate ?: '2007-09-16') !!}
       };
@@ -65,7 +66,7 @@
   <script src="{{ asset('js/data.js') }}?v=30" defer></script>
   <script src="{{ asset('js/app.js') }}?v=46" defer></script>
   <script src="{{ asset('js/materi.js') }}?v=42" defer></script>
-  <script src="{{ asset('js/auth.js') }}?v=34" defer></script>
+  <script src="{{ asset('js/auth.js') }}?v=35" defer></script>
   @stack('scripts')
   <script>
     // Multi-page init: call the right init function based on current page

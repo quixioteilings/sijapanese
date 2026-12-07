@@ -641,37 +641,13 @@
       const panelStd = document.getElementById('subpanel-students');
 
       if (tab === 'assessments') {
-        if (btnAss) {
-          btnAss.classList.add('active');
-          btnAss.style.background = 'var(--guru-primary)';
-          btnAss.style.color = '#FFFFFF';
-          btnAss.style.borderColor = 'var(--guru-primary)';
-          btnAss.style.boxShadow = '0 3px 10px rgba(198, 83, 62, 0.25)';
-        }
-        if (btnStd) {
-          btnStd.classList.remove('active');
-          btnStd.style.background = '#FAF8F5';
-          btnStd.style.color = 'var(--guru-text-soft)';
-          btnStd.style.borderColor = 'var(--guru-border)';
-          btnStd.style.boxShadow = 'none';
-        }
+        if (btnAss) btnAss.classList.add('is-active');
+        if (btnStd) btnStd.classList.remove('is-active');
         if (panelAss) panelAss.style.display = 'block';
         if (panelStd) panelStd.style.display = 'none';
       } else {
-        if (btnStd) {
-          btnStd.classList.add('active');
-          btnStd.style.background = 'var(--guru-primary)';
-          btnStd.style.color = '#FFFFFF';
-          btnStd.style.borderColor = 'var(--guru-primary)';
-          btnStd.style.boxShadow = '0 3px 10px rgba(198, 83, 62, 0.25)';
-        }
-        if (btnAss) {
-          btnAss.classList.remove('active');
-          btnAss.style.background = '#FAF8F5';
-          btnAss.style.color = 'var(--guru-text-soft)';
-          btnAss.style.borderColor = 'var(--guru-border)';
-          btnAss.style.boxShadow = 'none';
-        }
+        if (btnStd) btnStd.classList.add('is-active');
+        if (btnAss) btnAss.classList.remove('is-active');
         if (panelAss) panelAss.style.display = 'none';
         if (panelStd) panelStd.style.display = 'block';
       }
@@ -727,11 +703,31 @@
       if (countEl) countEl.textContent = visibleCount;
     }
 
+    function normalizeStudentClass(raw) {
+      const val = String(raw || '').trim();
+      if (/13|xiii/i.test(val)) return 'Kelas 13';
+      if (/12|xii/i.test(val)) return 'Kelas 12';
+      if (/11|xi/i.test(val)) return 'Kelas 11';
+      return 'Kelas 10';
+    }
+
+    function normalizeStudentMajor(rawMajor, rawClass) {
+      const m = String(rawMajor || '').trim().toUpperCase();
+      const valid = ['RPL', 'TKJ', 'SIJA', 'DKV', 'TP', 'TFLM', 'TKR', 'TOI', 'DPIB', 'TKP'];
+      if (valid.includes(m)) return m;
+      const c = String(rawClass || '').toUpperCase();
+      for (const code of valid) {
+        if (c.includes(code)) return code;
+      }
+      return 'RPL';
+    }
+
     // Filter & Sort Students Table
     function filterStudentsTable() {
       const kw = (document.getElementById('search-student-input')?.value || '').trim().toLowerCase();
-      const sortMode = document.getElementById('sort-student-select')?.value || 'score-desc';
-      const statusFilter = document.getElementById('filter-student-status')?.value || 'all';
+      const classFilter = document.getElementById('filter-student-class')?.value || 'all';
+      const majorFilter = document.getElementById('filter-student-major')?.value || 'all';
+      const sortMode = document.getElementById('sort-student-select')?.value || 'class-major';
       const rows = Array.from(document.querySelectorAll('.student-table-row'));
       const tbody = document.getElementById('students-table-body');
       const countEl = document.getElementById('student-count-display');
@@ -740,16 +736,16 @@
       rows.forEach(row => {
         const name = row.getAttribute('data-name') || '';
         const email = row.getAttribute('data-email') || '';
-        const score = parseInt(row.getAttribute('data-score') || '0', 10);
-        const lessons = parseInt(row.getAttribute('data-lessons') || '0', 10);
+        const reg = row.getAttribute('data-reg') || '';
+        const rawCls = row.getAttribute('data-class') || '';
+        const normCls = normalizeStudentClass(rawCls);
+        const major = row.getAttribute('data-major') || '';
 
-        let matchKw = !kw || name.includes(kw) || email.includes(kw);
-        let matchStatus = true;
-        if (statusFilter === 'has-score') matchStatus = score > 0;
-        if (statusFilter === 'zero-score') matchStatus = score === 0;
-        if (statusFilter === 'has-lesson') matchStatus = lessons > 0;
+        const matchKw = !kw || name.includes(kw) || email.includes(kw) || reg.includes(kw);
+        const matchClass = (classFilter === 'all') || (rawCls === classFilter) || (normCls === classFilter);
+        const matchMajor = (majorFilter === 'all') || (major === majorFilter);
 
-        if (matchKw && matchStatus) {
+        if (matchKw && matchClass && matchMajor) {
           row.style.display = '';
           visibleCount++;
         } else {
@@ -757,27 +753,159 @@
         }
       });
 
-      // Sort rows
+      const classOrder = { 'Kelas 10': 10, 'Kelas 11': 11, 'Kelas 12': 12, 'Kelas 13': 13 };
       rows.sort((a, b) => {
-        const scoreA = parseInt(a.getAttribute('data-score') || '0', 10);
-        const scoreB = parseInt(b.getAttribute('data-score') || '0', 10);
         const nameA = a.getAttribute('data-name') || '';
         const nameB = b.getAttribute('data-name') || '';
+        const clsA = normalizeStudentClass(a.getAttribute('data-class') || '');
+        const clsB = normalizeStudentClass(b.getAttribute('data-class') || '');
+        const majA = a.getAttribute('data-major') || '';
+        const majB = b.getAttribute('data-major') || '';
+        const assA = parseInt(a.getAttribute('data-assessments') || '0', 10);
+        const assB = parseInt(b.getAttribute('data-assessments') || '0', 10);
         const lessonsA = parseInt(a.getAttribute('data-lessons') || '0', 10);
         const lessonsB = parseInt(b.getAttribute('data-lessons') || '0', 10);
 
-        if (sortMode === 'score-desc') return scoreB - scoreA;
-        if (sortMode === 'score-asc') return scoreA - scoreB;
+        if (sortMode === 'class-major') {
+          const cDiff = (classOrder[clsA] || 99) - (classOrder[clsB] || 99);
+          if (cDiff !== 0) return cDiff;
+          const mDiff = majA.localeCompare(majB);
+          if (mDiff !== 0) return mDiff;
+          return nameA.localeCompare(nameB);
+        }
         if (sortMode === 'name-asc') return nameA.localeCompare(nameB);
         if (sortMode === 'name-desc') return nameB.localeCompare(nameA);
+        if (sortMode === 'assessments-desc') return assB - assA;
         if (sortMode === 'lessons-desc') return lessonsB - lessonsA;
         return 0;
       });
 
       if (tbody) {
-        rows.forEach(row => tbody.appendChild(row));
+        let num = 1;
+        rows.forEach(row => {
+          tbody.appendChild(row);
+          if (row.style.display !== 'none') {
+            const numCell = row.querySelector('.student-row-num strong');
+            if (numCell) numCell.textContent = '#' + (num++);
+          }
+        });
       }
       if (countEl) countEl.textContent = visibleCount;
+    }
+
+    function openAddStudentModal() {
+      const form = document.getElementById('form-student-crud');
+      const title = document.getElementById('modal-student-crud-title');
+      const methodEl = document.getElementById('student-crud-method');
+      const passEl = document.getElementById('student-crud-password');
+      const passLabel = document.getElementById('student-crud-pass-label');
+      const errEl = document.getElementById('student-crud-error');
+      if (!form) return;
+
+      if (errEl) { errEl.textContent = ''; errEl.style.display = 'none'; }
+      form.action = "{{ route('guru.students.store') }}";
+      if (methodEl) methodEl.value = 'POST';
+      if (title) title.textContent = 'Tambah Akun Siswa';
+      document.getElementById('student-crud-name').value = '';
+      document.getElementById('student-crud-email').value = '';
+      document.getElementById('student-crud-reg').value = '';
+      document.getElementById('student-crud-class').value = 'Kelas 10';
+      document.getElementById('student-crud-major').value = 'RPL';
+      document.getElementById('student-crud-gender').value = 'Laki-laki (MALE)';
+      if (passEl) {
+        passEl.value = '';
+        passEl.required = true;
+        passEl.placeholder = 'Minimal 6 karakter';
+      }
+      if (passLabel) passLabel.textContent = 'Kata Sandi:';
+      openModal('modal-student-crud');
+    }
+
+    function openEditStudentModal(btn) {
+      const id = btn.getAttribute('data-id');
+      const form = document.getElementById('form-student-crud');
+      const title = document.getElementById('modal-student-crud-title');
+      const methodEl = document.getElementById('student-crud-method');
+      const passEl = document.getElementById('student-crud-password');
+      const passLabel = document.getElementById('student-crud-pass-label');
+      const errEl = document.getElementById('student-crud-error');
+      if (!form || !id) return;
+
+      if (errEl) { errEl.textContent = ''; errEl.style.display = 'none'; }
+      const rawClass = btn.getAttribute('data-class') || '';
+      const rawMajor = btn.getAttribute('data-major') || '';
+      const rawGender = btn.getAttribute('data-gender') || '';
+
+      form.action = "{{ url('/guru/students') }}/" + id;
+      if (methodEl) methodEl.value = 'PUT';
+      if (title) title.textContent = 'Edit Biodata Siswa';
+      document.getElementById('student-crud-name').value = btn.getAttribute('data-name') || '';
+      document.getElementById('student-crud-email').value = btn.getAttribute('data-email') || '';
+      document.getElementById('student-crud-reg').value = btn.getAttribute('data-reg') || '';
+      document.getElementById('student-crud-class').value = normalizeStudentClass(rawClass);
+      document.getElementById('student-crud-major').value = normalizeStudentMajor(rawMajor, rawClass);
+      document.getElementById('student-crud-gender').value = rawGender.toLowerCase().includes('female') || rawGender.toLowerCase().includes('perempuan')
+        ? 'Perempuan (FEMALE)'
+        : 'Laki-laki (MALE)';
+      if (passEl) {
+        passEl.value = '';
+        passEl.required = false;
+        passEl.placeholder = 'Kosongkan jika tidak diubah';
+      }
+      if (passLabel) passLabel.textContent = 'Kata Sandi Baru (Opsional):';
+      openModal('modal-student-crud');
+    }
+
+    async function submitStudentCrudForm(e) {
+      e.preventDefault();
+      const form = document.getElementById('form-student-crud');
+      const errEl = document.getElementById('student-crud-error');
+      const submitBtn = document.getElementById('student-crud-submit-btn');
+      if (!form) return;
+      if (errEl) { errEl.textContent = ''; errEl.style.display = 'none'; }
+
+      const prevText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Menyimpan...';
+      }
+      try {
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+            ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {})
+          },
+          body: new FormData(form)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          const msg = data.message || (data.errors ? Object.values(data.errors).flat().join(', ') : 'Gagal menyimpan data siswa.');
+          if (errEl) {
+            errEl.textContent = msg;
+            errEl.style.display = 'block';
+          }
+          return;
+        }
+        window.location.reload();
+      } catch (err) {
+        form.submit();
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = prevText;
+        }
+      }
+    }
+
+    function deleteStudent(id, name) {
+      if (!confirm('Hapus akun siswa "' + name + '"? Data latihan siswa ini juga akan dihapus.')) return;
+      const form = document.getElementById('form-delete-student');
+      if (!form) return;
+      form.action = "{{ url('/guru/students') }}/" + id;
+      form.submit();
     }
 
     // Filter & Sort Lessons Table
@@ -1662,7 +1790,7 @@ function updateSubmodeDropdownForModal() {
       } catch (err) {}
     }
 
-    @if(session('profile_updated') || session('success'))
+    @if(session('profile_updated'))
       document.addEventListener('DOMContentLoaded', function() {
         openModal('modal-profile-success');
       });

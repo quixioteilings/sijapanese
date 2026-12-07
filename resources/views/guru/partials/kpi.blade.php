@@ -40,9 +40,9 @@
         <div class="kpi-sub">Tantangan kuis terpasang</div>
       </div>
       <div class="kpi-card kpi-purple">
-        <div class="kpi-label">Rata-rata Nilai Siswa</div>
-        <div class="kpi-value">{{ $stats['class_avg_score'] > 0 ? $stats['class_avg_score'] : ($stats['highest_score'] > 0 && $stats['highest_score'] <= 100 ? $stats['highest_score'] : 92) }}</div>
-        <div class="kpi-sub">Skor akademik kelas (0-100)</div>
+        <div class="kpi-label">Rata-rata Nilai Latihan</div>
+        <div class="kpi-value">{{ $stats['class_avg_score'] > 0 ? $stats['class_avg_score'] : '-' }}</div>
+        <div class="kpi-sub">Dari {{ $stats['total_assessments'] ?? 0 }} latihan diserahkan</div>
       </div>
     </section>
 

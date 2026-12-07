@@ -408,21 +408,45 @@ function injectAuthModals() {
                 <input type="text" id="prof-reg" class="sij-form-input" maxlength="50" placeholder="contoh: 2026001234" />
               </div>
               <div class="sij-form-group">
-                <label for="prof-class-trigger" id="prof-class-label">Kelas / Rombel:</label>
-                <input type="hidden" id="prof-class" value="Kelas X" />
+                <label for="prof-class-trigger" id="prof-class-label">Kelas:</label>
+                <input type="hidden" id="prof-class" value="Kelas 10" />
                 <div class="sij-select" id="prof-class-select">
                   <button type="button" class="sij-select-trigger" id="prof-class-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="prof-class-menu">
-                    <span id="prof-class-value">Kelas X</span>
+                    <span id="prof-class-value">Kelas 10</span>
                     <svg class="sij-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                   </button>
                   <ul class="sij-select-menu" id="prof-class-menu" role="listbox" tabindex="-1" hidden>
-                    <li class="sij-select-option" role="option" data-value="Kelas X" aria-selected="true"><span>Kelas X</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
-                    <li class="sij-select-option" role="option" data-value="Kelas XI" aria-selected="false"><span>Kelas XI</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
-                    <li class="sij-select-option" role="option" data-value="Kelas XII" aria-selected="false"><span>Kelas XII</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                    <li class="sij-select-option" role="option" data-value="Kelas 10" aria-selected="true"><span>Kelas 10</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                    <li class="sij-select-option" role="option" data-value="Kelas 11" aria-selected="false"><span>Kelas 11</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                    <li class="sij-select-option" role="option" data-value="Kelas 12" aria-selected="false"><span>Kelas 12</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                    <li class="sij-select-option" role="option" data-value="Kelas 13" aria-selected="false"><span>Kelas 13</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
                     <li class="sij-select-option" role="option" data-value="Siswa Umum" aria-selected="false"><span>Siswa Umum</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
                     <li class="sij-select-option" role="option" data-value="Guru" aria-selected="false"><span>Guru</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
                   </ul>
                 </div>
+              </div>
+            </div>
+
+            <div class="sij-form-group" id="prof-major-group">
+              <label for="prof-major-trigger">Jurusan / Konsentrasi Keahlian:</label>
+              <input type="hidden" id="prof-major" value="RPL" />
+              <div class="sij-select" id="prof-major-select">
+                <button type="button" class="sij-select-trigger" id="prof-major-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="prof-major-menu">
+                  <span id="prof-major-value">Rekayasa Perangkat Lunak (RPL)</span>
+                  <svg class="sij-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <ul class="sij-select-menu" id="prof-major-menu" role="listbox" tabindex="-1" hidden>
+                  <li class="sij-select-option" role="option" data-value="RPL" aria-selected="true"><span>Rekayasa Perangkat Lunak (RPL)</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                  <li class="sij-select-option" role="option" data-value="TKJ" aria-selected="false"><span>Teknik Komputer dan Jaringan (TKJ)</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                  <li class="sij-select-option" role="option" data-value="SIJA" aria-selected="false"><span>Sistem Informasi Jaringan dan Aplikasi (SIJA)</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                  <li class="sij-select-option" role="option" data-value="DKV" aria-selected="false"><span>Desain Komunikasi Visual (DKV)</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                  <li class="sij-select-option" role="option" data-value="TP" aria-selected="false"><span>Teknik Pemesinan (TP)</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                  <li class="sij-select-option" role="option" data-value="TFLM" aria-selected="false"><span>Teknik Fabrikasi Logam dan Manufaktur (TFLM)</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                  <li class="sij-select-option" role="option" data-value="TKR" aria-selected="false"><span>Teknik Kendaraan Ringan (TKR / TKRO)</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                  <li class="sij-select-option" role="option" data-value="TOI" aria-selected="false"><span>Teknik Otomasi Industri (TOI)</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                  <li class="sij-select-option" role="option" data-value="DPIB" aria-selected="false"><span>Desain Pemodelan dan Informasi Bangunan (DPIB)</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                  <li class="sij-select-option" role="option" data-value="TKP" aria-selected="false"><span>Teknik Konstruksi dan Perumahan (TKP)</span><svg class="sij-select-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></li>
+                </ul>
               </div>
             </div>
 
@@ -467,6 +491,7 @@ function injectAuthModals() {
 
   document.body.insertAdjacentHTML('beforeend', modalHtml);
   initCustomSelect('prof-class-select', 'prof-class');
+  initCustomSelect('prof-major-select', 'prof-major');
   initCustomSelect('prof-gender-select', 'prof-gender');
 }
 
@@ -673,7 +698,10 @@ function openProfileModal() {
   if (regEl) regEl.value = currentUser.reg_no || (isGuru ? 'SIJ-2026-GURU01' : '');
 
   setCustomSelectValue('prof-gender-select', 'prof-gender', currentUser.gender || 'Laki-laki (MALE)');
-  setCustomSelectValue('prof-class-select', 'prof-class', currentUser.class_room || (isGuru ? 'Guru' : 'Kelas X'));
+  setCustomSelectValue('prof-class-select', 'prof-class', currentUser.class_room || (isGuru ? 'Guru' : 'Kelas 10'));
+  setCustomSelectValue('prof-major-select', 'prof-major', currentUser.major || 'RPL');
+  const majorGroup = document.getElementById('prof-major-group');
+  if (majorGroup) majorGroup.style.display = isGuru ? 'none' : '';
 
   const avatarBox = document.getElementById('profile-avatar-display-box');
   if (avatarBox) {
@@ -769,6 +797,9 @@ async function saveProfileModal(e) {
   const classField = document.getElementById('prof-class');
   if (classField) currentUser.class_room = classField.value.trim();
 
+  const majorField = document.getElementById('prof-major');
+  if (majorField) currentUser.major = majorField.value.trim();
+
   // Sync ke backend Laravel jika sesi terautentikasi
   try {
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
@@ -785,7 +816,8 @@ async function saveProfileModal(e) {
         avatar: currentUser.avatar,
         gender: currentUser.gender,
         reg_no: currentUser.reg_no,
-        class_room: currentUser.class_room
+        class_room: currentUser.class_room,
+        major: currentUser.major
       })
     });
     if (res && !res.ok) {

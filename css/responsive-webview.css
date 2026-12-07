@@ -1373,6 +1373,82 @@ body:has(#sij-page-nav:not([hidden])) #materi-lesson-view .lesson-nav-top {
     gap: 6px !important;
   }
 
+  .kana-section-panel .gojuon-header-row {
+    display: grid !important;
+    grid-template-columns: 36px repeat(5, minmax(0, 1fr)) !important;
+    justify-content: stretch !important;
+    gap: 6px !important;
+    align-items: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .kana-section-panel .gojuon-header-row.header-combo {
+    grid-template-columns: 36px repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .kana-section-panel .gojuon-head-col {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: none !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .kana-section-panel .gojuon-head-col.label-head {
+    text-align: left !important;
+    justify-content: flex-start !important;
+  }
+
+  .kana-section-panel .gojuon-head-col:not(.label-head) {
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  .kana-section-panel .gojuon-row {
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr) !important;
+    gap: 6px !important;
+    align-items: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .kana-section-panel .gojuon-row-badge {
+    width: 36px !important;
+    min-width: 36px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+
+  .kana-section-panel .gojuon-cells-grid.cells-standard {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .kana-section-panel .gojuon-cells-grid.cells-combo {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .kana-table-unified .char-card {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
   .char-card {
     min-height: 48px;
     min-width: 0;

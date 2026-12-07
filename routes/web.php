@@ -91,6 +91,10 @@ Route::prefix('guru')->middleware(['web', 'is.guru'])->group(function () {
     Route::put('/quests/{id}', [GuruMasterController::class, 'updateQuest'])->name('guru.quests.update');
     Route::delete('/quests/{id}', [GuruMasterController::class, 'destroyQuest'])->name('guru.quests.destroy');
 
+    Route::post('/students', [GuruMasterController::class, 'storeStudent'])->name('guru.students.store');
+    Route::put('/students/{id}', [GuruMasterController::class, 'updateStudent'])->name('guru.students.update');
+    Route::delete('/students/{id}', [GuruMasterController::class, 'destroyStudent'])->name('guru.students.destroy');
+
     // CRUD Minigames & Bank Soal Kosakata
     Route::post('/minigames/questions', [GuruMasterController::class, 'storeMinigameQuestion'])->name('guru.minigames.questions.store');
     Route::put('/minigames/questions/{id}', [GuruMasterController::class, 'updateMinigameQuestion'])->name('guru.minigames.questions.update');

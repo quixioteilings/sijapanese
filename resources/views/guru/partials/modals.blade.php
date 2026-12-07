@@ -795,6 +795,7 @@
         </div>
       </form>
     </div>
+  </div>
   <!-- ==============================================
        MODAL: TAMBAH SUB-MODE MINIGAME BARU
        ============================================== -->
@@ -872,4 +873,82 @@
       </form>
     </div>
   </div>
+
+  <!-- ==============================================
+       MODAL: TAMBAH / EDIT AKUN SISWA
+       ============================================== -->
+  <div class="guru-modal-backdrop" id="modal-student-crud">
+    <div class="guru-modal-box" style="max-width:520px;">
+      <div class="guru-modal-header">
+        <h3 id="modal-student-crud-title">Tambah Akun Siswa</h3>
+        <button type="button" class="btn-close-modal" onclick="closeModal('modal-student-crud')">&times;</button>
+      </div>
+
+      <form id="form-student-crud" method="POST" action="{{ route('guru.students.store') }}" onsubmit="submitStudentCrudForm(event)">
+        @csrf
+        <input type="hidden" name="_method" id="student-crud-method" value="POST" />
+
+        <div id="student-crud-error" style="display:none; background:#FAF1EE; border:1px solid #E5B8AE; color:#9A3F31; border-radius:10px; padding:0.65rem 0.85rem; font-size:0.82rem; font-weight:600; margin-bottom:0.9rem;" role="alert"></div>
+
+        <div class="form-group">
+          <label for="student-crud-name">Nama Lengkap Siswa:</label>
+          <input type="text" name="name" id="student-crud-name" class="form-control" maxlength="100" required />
+        </div>
+
+        <div class="form-group">
+          <label for="student-crud-email">Alamat Email:</label>
+          <input type="email" name="email" id="student-crud-email" class="form-control" maxlength="255" required />
+        </div>
+
+        <div class="student-crud-row-2">
+          <div class="form-group">
+            <label for="student-crud-reg">NIS / NISN:</label>
+            <input type="text" name="reg_no" id="student-crud-reg" class="form-control" maxlength="50" placeholder="contoh: 2026001234" />
+          </div>
+          <div class="form-group">
+            <label for="student-crud-class">Kelas:</label>
+            <select name="class_room" id="student-crud-class" class="form-control" required>
+              <option value="Kelas 10">Kelas 10</option>
+              <option value="Kelas 11">Kelas 11</option>
+              <option value="Kelas 12">Kelas 12</option>
+              <option value="Kelas 13">Kelas 13</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="student-crud-major">Jurusan / Konsentrasi Keahlian:</label>
+          <select name="major" id="student-crud-major" class="form-control" required>
+            @foreach(\App\Models\User::MAJOR_OPTIONS as $mCode => $mLabel)
+            <option value="{{ $mCode }}">{{ $mLabel }}</option>
+            @endforeach
+          </select>
+        </div>
+
+        <div class="student-crud-row-2">
+          <div class="form-group">
+            <label for="student-crud-gender">Jenis Kelamin:</label>
+            <select name="gender" id="student-crud-gender" class="form-control" required>
+              <option value="Laki-laki (MALE)">Laki-laki (Siswa)</option>
+              <option value="Perempuan (FEMALE)">Perempuan (Siswi)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="student-crud-password" id="student-crud-pass-label">Kata Sandi:</label>
+            <input type="password" name="password" id="student-crud-password" class="form-control" minlength="6" placeholder="Minimal 6 karakter" />
+          </div>
+        </div>
+
+        <div class="modal-btn-row">
+          <button type="button" class="btn-cancel" onclick="closeModal('modal-student-crud')">Batal</button>
+          <button type="submit" class="btn-guru-primary" id="student-crud-submit-btn">Simpan Akun Siswa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <form id="form-delete-student" method="POST" style="display:none;">
+    @csrf
+    @method('DELETE')
+  </form>
 

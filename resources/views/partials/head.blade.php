@@ -13,7 +13,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Shippori+Mincho:wght@500;700&family=Klee+One:wght@400;600&display=swap" /></noscript>
 <link rel="preload" href="{{ asset('css/bundle.min.css') }}?v=6" as="style" />
 <link rel="stylesheet" href="{{ asset('css/bundle.min.css') }}?v=6" />
-<link rel="stylesheet" href="{{ asset('css/responsive-webview.css') }}?v=91" />
+<link rel="stylesheet" href="{{ asset('css/responsive-webview.css') }}?v=92" />
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <style>
   .sij-modal-backdrop, .sij-loading-overlay {

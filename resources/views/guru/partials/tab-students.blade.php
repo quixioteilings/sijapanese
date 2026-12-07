@@ -11,12 +11,12 @@
         </div>
 
         <!-- SUB-NAVIGASI PENILAIAN & SISWA -->
-        <div style="display:flex; gap:0.6rem; margin-bottom:1.4rem; border-bottom:1px solid var(--guru-border); padding-bottom:0.9rem; flex-wrap:wrap;">
-          <button type="button" class="btn-preset active" id="btn-subnav-assessments" onclick="switchStudentSubTab('assessments')" style="font-size:0.88rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:8px; display:inline-flex; align-items:center; gap:0.5rem; background:var(--guru-primary); color:#FFF; border-color:var(--guru-primary); box-shadow:0 1px 4px rgba(179,62,43,0.15);">
-            <span>Rekap Hasil Penilaian Latihan (Benar/Salah)</span>
+        <div class="guru-subtabs-bar" role="tablist">
+          <button type="button" class="guru-subtab-btn is-active" id="btn-subnav-assessments" role="tab" onclick="switchStudentSubTab('assessments')">
+            <span>Rekap Penilaian</span>
           </button>
-          <button type="button" class="btn-preset" id="btn-subnav-students" onclick="switchStudentSubTab('students')" style="font-size:0.88rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:8px; display:inline-flex; align-items:center; gap:0.5rem; background:#FAF8F5; color:var(--guru-text-soft); border-color:var(--guru-border);">
-            <span>Daftar Akun Siswa &amp; Leaderboard</span>
+          <button type="button" class="guru-subtab-btn" id="btn-subnav-students" role="tab" onclick="switchStudentSubTab('students')">
+            <span>Daftar &amp; Biodata Siswa</span>
           </button>
         </div>
 
@@ -97,7 +97,7 @@
                   <th style="text-align:center;">Hasil Jawaban (Benar / Salah)</th>
                   <th style="text-align:center; width:110px;">Nilai Akhir</th>
                   <th style="text-align:center; width:90px;">Grade</th>
-                  <th style="text-align:center; width:110px;">Status Evaluasi</th>
+                  <th style="text-align:center; width:130px;">Status Evaluasi</th>
                 </tr>
               </thead>
               <tbody id="assessments-table-body">
@@ -158,11 +158,11 @@
                       {{ $asm->grade }}
                     </span>
                   </td>
-                  <td style="text-align:center;">
+                  <td style="text-align:center; white-space:nowrap;">
                     @if($asm->status === 'lulus')
-                      <span class="level-status-pill status-active" style="padding:0.3rem 0.8rem; font-size:0.78rem;">Lulus KKM</span>
+                      <span style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; padding:0.3rem 0.8rem; font-size:0.78rem; font-weight:700; border-radius:8px; background:#F0F6F2; color:#437856; border:1px solid #D0E4D7;">Lulus KKM</span>
                     @else
-                      <span style="display:inline-block; padding:0.3rem 0.8rem; font-size:0.78rem; font-weight:700; border-radius:8px; background:#FEF2F2; color:#DC2626; border:1px solid #FECACA;">Remedial</span>
+                      <span style="display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; padding:0.3rem 0.8rem; font-size:0.78rem; font-weight:700; border-radius:8px; background:#FAF1EE; color:#9A3F31; border:1px solid #E5B8AE;">Remedial</span>
                     @endif
                   </td>
                 </tr>
@@ -180,35 +180,53 @@
         </div>
 
         <!-- ==============================================
-             SUB-PANEL 2: DAFTAR AKUN SISWA & LEADERBOARD
+             SUB-PANEL 2: DAFTAR AKUN SISWA & KELOLA BIODATA
              ============================================== -->
         <div id="subpanel-students" style="display:none;">
-          <!-- TOOLBAR PENCARIAN & SORTIR SISWA -->
-          <div class="master-toolbar-row">
-            <div class="toolbar-search-box">
-              <input type="text" id="search-student-input" class="form-control" placeholder="Cari nama siswa, email murid..." oninput="filterStudentsTable()" />
+          <!-- TOOLBAR PENCARIAN, FILTER KELAS/JURUSAN & TAMBAH SISWA -->
+          <div class="students-crud-toolbar">
+            <div class="students-toolbar-grid">
+              <div class="students-toolbar-field">
+                <label for="search-student-input">Cari Siswa</label>
+                <input type="text" id="search-student-input" class="form-control" placeholder="Nama, email, atau NIS..." oninput="filterStudentsTable()" />
+              </div>
+              <div class="students-toolbar-field">
+                <label for="filter-student-class">Kelas</label>
+                <select id="filter-student-class" class="form-control" onchange="filterStudentsTable()">
+                  <option value="all">Semua Kelas</option>
+                  <option value="Kelas 10">Kelas 10</option>
+                  <option value="Kelas 11">Kelas 11</option>
+                  <option value="Kelas 12">Kelas 12</option>
+                  <option value="Kelas 13">Kelas 13</option>
+                </select>
+              </div>
+              <div class="students-toolbar-field">
+                <label for="filter-student-major">Jurusan</label>
+                <select id="filter-student-major" class="form-control" onchange="filterStudentsTable()">
+                  <option value="all">Semua Jurusan</option>
+                  @foreach(\App\Models\User::MAJOR_OPTIONS as $mCode => $mLabel)
+                  <option value="{{ $mCode }}">{{ $mCode }} - {{ preg_replace('/\s*\([^)]*\)$/', '', $mLabel) }}</option>
+                  @endforeach
+                </select>
+              </div>
+              <div class="students-toolbar-field">
+                <label for="sort-student-select">Sortir</label>
+                <select id="sort-student-select" class="form-control" onchange="filterStudentsTable()">
+                  <option value="class-major">Kelas &amp; Jurusan</option>
+                  <option value="name-asc">Nama Siswa (A - Z)</option>
+                  <option value="name-desc">Nama Siswa (Z - A)</option>
+                  <option value="assessments-desc">Latihan Terbanyak</option>
+                  <option value="lessons-desc">Materi Selesai Terbanyak</option>
+                </select>
+              </div>
             </div>
-            <div class="toolbar-filter-group">
-              <label>Sortir:</label>
-              <select id="sort-student-select" class="form-control" onchange="filterStudentsTable()">
-                <option value="score-desc">Nilai Tertinggi (100 - 0)</option>
-                <option value="score-asc">Nilai Terendah</option>
-                <option value="name-asc">Nama Siswa (A - Z)</option>
-                <option value="name-desc">Nama Siswa (Z - A)</option>
-                <option value="lessons-desc">Modul Selesai Terbanyak</option>
-              </select>
-            </div>
-            <div class="toolbar-filter-group">
-              <label>Status Nilai:</label>
-              <select id="filter-student-status" class="form-control" onchange="filterStudentsTable()">
-                <option value="all">Semua Siswa</option>
-                <option value="has-score">Sudah Punya Poin (&gt; 0)</option>
-                <option value="zero-score">Belum Ada Nilai</option>
-                <option value="has-lesson">Sudah Selesai Modul</option>
-              </select>
-            </div>
-            <div class="toolbar-count-badge">
-              Menampilkan <span id="student-count-display">{{ $students->count() }}</span> Siswa
+            <div class="students-toolbar-actions">
+              <div class="toolbar-count-badge">
+                Menampilkan <span id="student-count-display">{{ $students->count() }}</span> Siswa
+              </div>
+              <button type="button" class="btn-guru-primary" id="btn-add-student" onclick="openAddStudentModal()" style="padding:0.55rem 1.05rem; font-size:0.84rem; border-radius:8px;">
+                + Tambah Siswa
+              </button>
             </div>
           </div>
 
@@ -216,14 +234,13 @@
             <table class="guru-table" id="students-table">
               <thead>
                 <tr>
-                  <th style="width:60px;">Peringkat</th>
+                  <th style="width:52px;">No</th>
                   <th>Siswa</th>
-                  <th>Email</th>
-                  <th>Rata-rata Nilai</th>
-                  <th>Latihan Dikerjakan</th>
-                  <th>Nilai Evaluasi</th>
+                  <th>NIS / NISN</th>
+                  <th>Kelas &amp; Jurusan</th>
+                  <th>Latihan &amp; Nilai</th>
                   <th>Materi Selesai</th>
-                  <th>Status</th>
+                  <th style="width:150px; text-align:right;">Aksi</th>
                 </tr>
               </thead>
               <tbody id="students-table-body">
@@ -231,9 +248,22 @@
                 @php
                   $stdAvg = $std->average_assessment_score;
                   $stdAssCount = $std->assessments ? $std->assessments->count() : 0;
+                  $stdClass = $std->class_room ?: 'Kelas 10';
+                  $stdMajor = $std->major ?: '';
+                  $stdLessonsCount = is_array($std->completed_lessons) ? count($std->completed_lessons) : 0;
                 @endphp
-                <tr class="student-table-row" data-rank="{{ $idx + 1 }}" data-name="{{ strtolower($std->name) }}" data-email="{{ strtolower($std->email) }}" data-score="{{ $std->score }}" data-lessons="{{ is_array($std->completed_lessons) ? count($std->completed_lessons) : 0 }}">
-                  <td>
+                <tr class="student-table-row"
+                    data-rank="{{ $idx + 1 }}"
+                    data-id="{{ $std->id }}"
+                    data-name="{{ strtolower($std->name) }}"
+                    data-email="{{ strtolower($std->email) }}"
+                    data-reg="{{ strtolower($std->reg_no ?? '') }}"
+                    data-class="{{ $stdClass }}"
+                    data-major="{{ $stdMajor }}"
+                    data-score="{{ $stdAvg ?? 0 }}"
+                    data-assessments="{{ $stdAssCount }}"
+                    data-lessons="{{ $stdLessonsCount }}">
+                  <td class="student-row-num">
                     <strong>#{{ $idx + 1 }}</strong>
                   </td>
                   <td>
@@ -243,44 +273,72 @@
                           $stdAv = $std->avatar ?? 'img/avatar_default.svg';
                         @endphp
                         @if(str_contains($stdAv, '/') || str_contains($stdAv, '.svg') || str_contains($stdAv, '.png'))
-                          <img src="{{ asset($stdAv) }}" alt="{{ $std->name }}" style="width:100%; height:100%; object-fit:cover;" />
+                          <img src="{{ asset($stdAv) }}" alt="{{ $std->name }}" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;" />
                         @else
                           <span>{{ $stdAv }}</span>
                         @endif
                       </div>
                       <div>
-                        <strong style="color:var(--guru-text);">{{ $std->name }}</strong>
+                        <strong style="color:var(--guru-text); display:block;">{{ $std->name }}</strong>
+                        <span style="font-size:0.78rem; color:var(--guru-text-soft);">{{ $std->email }}</span>
                       </div>
                     </div>
                   </td>
-                  <td style="color:var(--guru-text-soft);">{{ $std->email }}</td>
-                  <td>
-                    @if($stdAvg !== null)
-                      <span style="background:{{ $stdAvg >= 70 ? '#F0F6F2' : '#FDF7EF' }}; color:{{ $stdAvg >= 70 ? 'var(--guru-matcha)' : 'var(--guru-amber)' }}; border:1px solid {{ $stdAvg >= 70 ? '#D4E5D9' : '#F5E0C9' }}; font-weight:700; font-size:0.85rem; padding:0.25rem 0.65rem; border-radius:8px;">
-                        {{ $stdAvg }} / 100
-                      </span>
-                    @else
-                      <span style="color:var(--guru-text-muted); font-size:0.8rem;">Belum ada nilai</span>
-                    @endif
+                  <td style="color:var(--guru-text-soft); font-size:0.84rem; font-weight:600;">
+                    {{ $std->reg_no ?: '-' }}
                   </td>
                   <td>
-                    <strong style="color:var(--guru-text);">{{ $stdAssCount }}</strong> <span style="color:var(--guru-text-soft);">Selesai</span>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.35rem; align-items:center;">
+                      <span style="background:#FAF4EE; color:#2B211E; border:1px solid #DFD7C8; font-size:0.76rem; font-weight:700; padding:0.2rem 0.55rem; border-radius:6px;">{{ $stdClass }}</span>
+                      @if($stdMajor)
+                        <span style="background:#EFF4F8; color:#2E5169; border:1px solid #D1DFE9; font-size:0.76rem; font-weight:700; padding:0.2rem 0.55rem; border-radius:6px;">{{ $stdMajor }}</span>
+                      @else
+                        <span style="color:var(--guru-text-muted); font-size:0.76rem;">-</span>
+                      @endif
+                    </div>
                   </td>
                   <td>
-                    <span style="background:#F0F6F2; color:var(--guru-matcha); border:1px solid #D4E5D9; font-weight:700; font-size:0.85rem; padding:0.25rem 0.75rem; border-radius:8px;">
-                      {{ $stdAvg ?? ($std->score <= 100 && $std->score > 0 ? $std->score : 85) }} / 100
-                    </span>
+                    <div style="display:flex; flex-direction:column; gap:0.2rem;">
+                      <span style="font-size:0.82rem; color:var(--guru-text);"><strong>{{ $stdAssCount }}</strong> Selesai</span>
+                      @if($stdAvg !== null)
+                        <span style="display:inline-block; width:fit-content; background:{{ $stdAvg >= 70 ? '#F0F6F2' : '#FDF7EF' }}; color:{{ $stdAvg >= 70 ? 'var(--guru-matcha)' : 'var(--guru-amber)' }}; border:1px solid {{ $stdAvg >= 70 ? '#D4E5D9' : '#F5E0C9' }}; font-weight:700; font-size:0.76rem; padding:0.12rem 0.5rem; border-radius:6px;">
+                          Rata-rata {{ $stdAvg }} / 100
+                        </span>
+                      @else
+                        <span style="color:var(--guru-text-muted); font-size:0.76rem;">Belum ada latihan</span>
+                      @endif
+                    </div>
                   </td>
                   <td>
-                    <strong>{{ is_array($std->completed_lessons) ? count($std->completed_lessons) : 0 }}</strong> Modul
+                    <strong>{{ $stdLessonsCount }}</strong> Modul
                   </td>
-                  <td>
-                    <span class="level-status-pill status-active">Aktif Belajar</span>
+                  <td style="text-align:right; white-space:nowrap;">
+                    <div style="display:inline-flex; gap:0.4rem; justify-content:flex-end;">
+                      <button type="button"
+                              class="btn-preset"
+                              style="padding:0.35rem 0.7rem; font-size:0.78rem; border-radius:7px;"
+                              data-id="{{ $std->id }}"
+                              data-name="{{ $std->name }}"
+                              data-email="{{ $std->email }}"
+                              data-reg="{{ $std->reg_no ?? '' }}"
+                              data-class="{{ $stdClass }}"
+                              data-major="{{ $stdMajor ?: 'RPL' }}"
+                              data-gender="{{ $std->gender ?: 'Laki-laki (MALE)' }}"
+                              onclick="openEditStudentModal(this)">
+                        Edit
+                      </button>
+                      <button type="button"
+                              class="btn-preset"
+                              style="padding:0.35rem 0.7rem; font-size:0.78rem; border-radius:7px; color:#9A3F31; border-color:#E5B8AE; background:#FAF1EE;"
+                              onclick="deleteStudent({{ $std->id }}, '{{ addslashes($std->name) }}')">
+                        Hapus
+                      </button>
+                    </div>
                   </td>
                 </tr>
                 @empty
                 <tr>
-                  <td colspan="8" style="text-align:center; padding:2rem; color:#94A3B8;">
+                  <td colspan="7" style="text-align:center; padding:2rem; color:#94A3B8;">
                     Belum ada murid yang terdaftar.
                   </td>
                 </tr>

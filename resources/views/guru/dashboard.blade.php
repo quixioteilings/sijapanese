@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=20261119_v21_irodori_pages" />
   <link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=20261119_v21_irodori_pages" />
   <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=20261119_v21_irodori_pages" />
-  <link rel="stylesheet" href="{{ asset('css/guru.css') }}?v=20261126_v2" />
+  <link rel="stylesheet" href="{{ asset('css/guru.css') }}?v=20261207_v5" />
   <link rel="stylesheet" href="{{ asset('css/responsive-webview.css') }}?v=91" />
   @if(session('auth_welcome_loading'))
   <style id="sij-auth-loading-critical">

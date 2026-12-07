@@ -11,8 +11,11 @@ use App\Models\StudentAssessment;
 use App\Models\User;
 use Database\Seeders\MinigameSeeder;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 
 class GuruMasterController extends Controller
 {
@@ -25,6 +28,7 @@ class GuruMasterController extends Controller
     // Dashboard Utama Master Guru
     public function index()
     {
+        User::ensureSchemaReady();
         StudentAssessment::ensureTableExists();
 
         $levels = MateriLevel::with(['lessons' => function ($q) {
@@ -88,7 +92,7 @@ class GuruMasterController extends Controller
 
         $avgScore = $assessments->isNotEmpty()
             ? (int) round($assessments->avg('score'))
-            : ($students->isNotEmpty() && $students->avg('score') > 0 && $students->avg('score') <= 100 ? (int) round($students->avg('score')) : 88);
+            : 0;
         $passedCount = $assessments->where('status', 'lulus')->count();
         $remedialCount = $assessments->where('status', 'remedial')->count();
         $passRate = $assessments->isNotEmpty() ? round(($passedCount / $assessments->count()) * 100) : 100;
@@ -864,5 +868,107 @@ class GuruMasterController extends Controller
             'success' => true,
             'message' => 'Bank soal kosakata (kasa, neko, dll.) dan kanji berhasil direset ke database!',
         ]);
+    }
+
+    public function storeStudent(Request $request): JsonResponse|RedirectResponse
+    {
+        User::ensureSchemaReady();
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'reg_no' => ['nullable', 'string', 'max:50'],
+            'class_room' => ['required', 'string', 'max:50'],
+            'major' => ['required', 'string', 'max:60'],
+            'gender' => ['required', 'string', 'max:30'],
+            'password' => ['required', 'string', 'min:6'],
+        ]);
+
+        $student = User::query()->create([
+            'name' => trim($validated['name']),
+            'email' => strtolower(trim($validated['email'])),
+            'password' => Hash::make($validated['password']),
+            'role' => 'siswa',
+            'avatar' => 'img/avatar_default.svg',
+            'reg_no' => ! empty($validated['reg_no']) ? trim($validated['reg_no']) : ('NIS-'.date('Y').'-'.rand(1000, 9999)),
+            'class_room' => trim($validated['class_room']),
+            'major' => trim($validated['major']),
+            'gender' => trim($validated['gender']),
+            'score' => 0,
+            'completed_lessons' => [],
+        ]);
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Akun siswa '.$student->name.' berhasil ditambahkan!',
+                'student' => $student,
+            ]);
+        }
+
+        return back()->with('success', 'Akun siswa '.$student->name.' berhasil ditambahkan!');
+    }
+
+    public function updateStudent(Request $request, int $id): JsonResponse|RedirectResponse
+    {
+        User::ensureSchemaReady();
+
+        $student = User::query()->where('role', 'siswa')->findOrFail($id);
+
+        $rules = [
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($student->id)],
+            'reg_no' => ['nullable', 'string', 'max:50'],
+            'class_room' => ['required', 'string', 'max:50'],
+            'major' => ['required', 'string', 'max:60'],
+            'gender' => ['required', 'string', 'max:30'],
+        ];
+
+        if ($request->filled('password')) {
+            $rules['password'] = ['string', 'min:6'];
+        }
+
+        $validated = $request->validate($rules);
+
+        $student->name = trim($validated['name']);
+        $student->email = strtolower(trim($validated['email']));
+        $student->reg_no = trim((string) ($validated['reg_no'] ?? ''));
+        $student->class_room = trim($validated['class_room']);
+        $student->major = trim($validated['major']);
+        $student->gender = trim($validated['gender']);
+
+        if (! empty($validated['password'])) {
+            $student->password = Hash::make($validated['password']);
+        }
+
+        $student->save();
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Data siswa '.$student->name.' berhasil diperbarui!',
+                'student' => $student,
+            ]);
+        }
+
+        return back()->with('success', 'Data siswa '.$student->name.' berhasil diperbarui!');
+    }
+
+    public function destroyStudent(Request $request, int $id): JsonResponse|RedirectResponse
+    {
+        $student = User::query()->where('role', 'siswa')->findOrFail($id);
+        $name = $student->name;
+
+        StudentAssessment::query()->where('user_id', $student->id)->delete();
+        $student->delete();
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Akun siswa '.$name.' berhasil dihapus.',
+            ]);
+        }
+
+        return back()->with('success', 'Akun siswa '.$name.' berhasil dihapus.');
     }
 }
