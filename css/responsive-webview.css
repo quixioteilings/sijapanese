@@ -1449,6 +1449,18 @@ body:has(#sij-page-nav:not([hidden])) #materi-lesson-view .lesson-nav-top {
     box-sizing: border-box !important;
   }
 
+  .char-learned-check {
+    top: 3px;
+    right: 3px;
+    width: 13px;
+    height: 13px;
+  }
+
+  .char-learned-check svg {
+    width: 8px;
+    height: 8px;
+  }
+
   .char-card {
     min-height: 48px;
     min-width: 0;
@@ -1477,6 +1489,49 @@ body:has(#sij-page-nav:not([hidden])) #materi-lesson-view .lesson-nav-top {
     max-height: 88dvh;
     padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
+}
+
+/* Kana mastered visual state (Matcha Washi & Ink) */
+.kana-section-panel .char-card,
+.kana-table-unified .char-card {
+  position: relative;
+}
+
+.kana-section-panel .char-card.learned,
+.kana-table-unified .char-card.learned {
+  background: #F0F6F2 !important;
+  border-color: #9BC2A8 !important;
+}
+
+.kana-section-panel .char-card.learned:hover,
+.kana-table-unified .char-card.learned:hover {
+  background: #E5F0E8 !important;
+  border-color: #437856 !important;
+}
+
+.kana-section-panel .char-card.learned .char-main,
+.kana-table-unified .char-card.learned .char-main {
+  color: #264A33 !important;
+}
+
+.kana-section-panel .char-card.learned .char-romaji,
+.kana-table-unified .char-card.learned .char-romaji {
+  color: #437856 !important;
+}
+
+.char-learned-check {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #437856;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
 }
 
 .kana-section-panel .shell-section-badge {

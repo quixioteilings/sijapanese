@@ -1225,8 +1225,9 @@ function renderKanaCardHtml(c, type, learned) {
   return `
     <button type="button"
             class="char-card ${isLearned ? 'learned' : ''} ${isCombo ? 'card-combo' : ''}"
-            aria-label="${c.char}, ${c.romaji}"
+            aria-label="${c.char}, ${c.romaji}${isLearned ? ', sudah hafal' : ''}"
             onclick="handleKanaCellClick(this, '${c.char}', '${type}')">
+      ${isLearned ? '<span class="char-learned-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>' : ''}
       <span class="char-main ${isCombo ? 'char-combo' : ''}">${c.char}</span>
       <span class="char-romaji">${c.romaji}</span>
     </button>
